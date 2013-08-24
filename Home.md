@@ -23,4 +23,4 @@ To allow Users to Sign On to your Website you can add...
 * [Twitter Integration](https://github.com/YAFNET/YAFNET/wiki/Twitter-Integration)
 
 ##Support
-* [Support](https://github.com/YAFNET/YAFNET/wiki/Support)
+* [Support](https://github.com/YAFNET/YAFNET/wiki/Yet-Another-Forum-Community-Support)
