@@ -1,17 +1,25 @@
-## Upgrade Installation
-
 ### STEP 1. BACKUP &amp; REMOVE
 
 1.  Backup all your existing installation YAF files remove the following directories from your forum root directory:
 
-    *   _\bin_*   _\classes_*   _\controls_*   _\defs_*   _\editors_*   _\install_*   _\language_*   _\pages_*   _\template_*   _\themes_*   _\Web References_
+* _\bin_
+* _\classes_
+* _\controls_
+* _\defs_
+* _\editors_
+* _\install_
+* _\language_
+* _\pages_
+* _\template_
+* _\themes_
+* _\Web References_
 
-2.  Be careful not to delete the /images or /upload directory.3.  <span>**BACKUP YOUR DATABASE**</span>
+2.  Be careful not to delete the /images or /upload directory.
+3.  **BACKUP YOUR DATABASE**
 
 ### STEP 2. UNZIP
 
-1.  Unzip the file structure YAF-BIN ZIP archive to the folder you want to run YAF to run inside. The YAF \Bin directory
-**must** be in your application root.
+1.  Unzip the file structure YAF-BIN ZIP archive to the folder you want to run YAF to run inside. The YAF \Bin directory **must** be in your application root.
 
 ### STEP 3. Upgrade - The WEB.CONFIG FILE
 
@@ -119,6 +127,5 @@ to
 ### STEP 4. UPGRADE Wizard:
 
 1.  Open the file &lt;YAF.AppRoot&gt;install/default.aspx on your web site. If you are testing on your local computer, under a directory called YetAnotherForum.Net, the address should be:
-[http://localhost/yetanotherforum.net/install/](http://localhost/yetanotherforum.net/install/)
-
+http://localhost/yetanotherforum.net/install/
 2.  The wizard will guide you through the upgrade process.
