@@ -17,6 +17,7 @@ Everything you need to know can be found on the Facebook Developer Portal (Of Co
 `
 <add key="YAF.FacebookAPIKey" value="XXXX" />
 `
+
 `
 <add key="YAF.FacebookSecretKey" value="XXXX" />
 `
