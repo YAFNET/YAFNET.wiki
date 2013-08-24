@@ -32,56 +32,58 @@ You need to MERGE the changes for the recommended-web.config or the v191-upgrade
 **IMPORTANT**: Remove the Lines if you Upgrade from YAF Version bellow 1.9.5.5
 
 
-`&lt;add tagPrefix=&quot;DotNetAge&quot; namespace=&quot;DNA.UI.JQuery&quot; assembly=&quot;DNA.UI.JQuery&quot;/&gt;
+`
+<add tagPrefix="DotNetAge" namespace="DNA.UI.JQuery" assembly="DNA.UI.JQuery"/>
 `
 
 `
-&lt;add tagPrefix=&quot;DotNetAge&quot; namespace=&quot;DNA.UI&quot; assembly=&quot;DNA&quot;/&gt;``
-
-* * *
-
-`&lt;add tagPrefix=&quot;YAF&quot; namespace=&quot;YAF.Classes.UI&quot; assembly=&quot;YAF.Classes.UI&quot;/&gt;
-`
+<add tagPrefix="DotNetAge" namespace="DNA.UI" assembly="DNA"/>``
 
 * * *
 
-`&lt;add tagPrefix=&quot;YAF&quot; namespace=&quot;YAF.Classes.Utils&quot; assembly=&quot;YAF.Classes.Utils&quot;/&gt;
-`
-
-`
-&lt;add tagPrefix=&quot;YAF&quot; namespace=&quot;YAF.Classes.Core&quot; assembly=&quot;YAF.Classes.Core&quot;/&gt;
-`
-
-`
-&lt;add tagPrefix=&quot;YAF&quot; namespace=&quot;YAF.Classes.Data&quot; assembly=&quot;YAF.Classes.Data&quot;/&gt;
+`<add tagPrefix="YAF" namespace="YAF.Classes.UI" assembly="YAF.Classes.UI"/>
 `
 
 * * *
 
 `
-&lt;add namespace=&quot;YAF&quot;/&gt;
+<add tagPrefix="YAF" namespace="YAF.Classes.Utils" assembly="YAF.Classes.Utils"/>
 `
 
 `
-&lt;add namespace=&quot;YAF.Classes.Utils&quot;/&gt;
+<add tagPrefix="YAF" namespace="YAF.Classes.Core" assembly="YAF.Classes.Core"/>
 `
 
 `
-&lt;add namespace=&quot;YAF.Classes.Core&quot;/&gt;
-`
-
-`
-&lt;add namespace=&quot;YAF.Controls&quot;/&gt;
-`
-
-`
-&lt;add namespace=&quot;YAF.Classes.Data&quot;/&gt;
+<add tagPrefix="YAF" namespace="YAF.Classes.Data" assembly="YAF.Classes.Data"/>
 `
 
 * * *
 
 `
-&lt;add namespace=&quot;YAF.Classes.UI&quot;/&gt;
+<add namespace="YAF"/>
+`
+
+`
+<add namespace="YAF.Classes.Utils"/>
+`
+
+`
+<add namespace="YAF.Classes.Core"/>
+`
+
+`
+<add namespace="YAF.Controls"/>
+`
+
+`
+<add namespace="YAF.Classes.Data"/>
+`
+
+* * *
+
+`
+<add namespace="YAF.Classes.UI"/>
 `
 
 **IMPORTANT**: Update this following lines if you Upgrade from a YAF Version bellow 1.9.5.5
@@ -89,63 +91,61 @@ You need to MERGE the changes for the recommended-web.config or the v191-upgrade
 Change the Line from....
 
 `
-&lt;add name=&quot;YafTaskModule&quot; type=&quot;YAF.Classes.Core.YafTaskModule, YAF.Classes.Core&quot;/&gt;
+<add name="YafTaskModule" type="YAF.Classes.Core.YafTaskModule, YAF.Classes.Core"/>
 `
 
 to
 
 `
-&lt;add name=&quot;YafTaskModule&quot; type=&quot;YAF.Core.YafTaskModule, YAF.Core&quot;/&gt;
+<add name="YafTaskModule" type="YAF.Core.YafTaskModule, YAF.Core"/>
 `
 Change the Line from....
 
 `
-&lt;add name=&quot;YafTaskModule&quot; type=&quot;YAF.Classes.Core.YafTaskModule, YAF.Classes.Core&quot; preCondition=&quot;managedHandler&quot;/&gt;
+<add name="YafTaskModule" type="YAF.Classes.Core.YafTaskModule, YAF.Classes.Core" preCondition="managedHandler"/>
 `
 
 to
 
 `
-&lt;add name=&quot;YafTaskModule&quot; type=&quot;YAF.Core.YafTaskModule, YAF.Core&quot; preCondition=&quot;managedHandler&quot;/&gt;
-`
-
-Change the Line from....
-
-`
-&lt;profile enabled=&quot;true&quot; defaultProvider=&quot;YafProfileProvider&quot; inherits=&quot;YAF.Classes.Utils.YafUserProfile&quot;&gt;
-`
-
-to
-
-`
-&lt;profile enabled=&quot;true&quot; defaultProvider=&quot;YafProfileProvider&quot; inherits=&quot;YAF.Utils.YafUserProfile&quot;&gt;
+<add name="YafTaskModule" type="YAF.Core.YafTaskModule, YAF.Core" preCondition="managedHandler"/>
 `
 
 Change the Line from....
 
 `
-&lt;add verb=&quot;POST,GET,HEAD&quot; path=&quot;ajaxpro/*.ashx&quot; type=&quot;AjaxPro.AjaxHandlerFactory, AjaxPro.2&quot;/&gt;
+<profile enabled="true" defaultProvider="YafProfileProvider" inherits="YAF.Classes.Utils.YafUserProfile">
 `
 
 to
 
 `
-&lt;add verb=&quot;GET&quot; path=&quot;Resource.ashx&quot; type=&quot;YAF.YafResourceHandler, YAF&quot; /&gt;
+<profile enabled="true" defaultProvider="YafProfileProvider" inherits="YAF.Utils.YafUserProfile"/>
 `
 
 Change the Line from....
 
 `
-&lt;add name=&quot;AjaxPro&quot; preCondition=&quot;integratedMode&quot; verb=&quot;POST,GET,HEAD&quot; path=&quot;ajaxpro/*.ashx&quot; type=&quot;AjaxPro.AjaxHandlerFactory, AjaxPro.2&quot; /&gt;
+<add verb="POST,GET,HEAD" path="ajaxpro/*.ashx" type="AjaxPro.AjaxHandlerFactory, AjaxPro.2"/>
 `
 
 to
 
 `
-&lt;add name=&quot;YafHandler&quot; preCondition=&quot;integratedMode&quot; verb=&quot;GET&quot; path=&quot;Resource.ashx&quot; type=&quot;YAF.YafResourceHandler, YAF&quot; /&gt;
+<add verb="GET" path="Resource.ashx" type="YAF.YafResourceHandler, YAF" />
 `
 
-</div>
+Change the Line from....
+
+`
+<add name="AjaxPro" preCondition="integratedMode" verb="POST,GET,HEAD" path="ajaxpro/*.ashx" type="AjaxPro.AjaxHandlerFactory, AjaxPro.2" />
+`
+
+to
+
+`
+<add name="YafHandler" preCondition="integratedMode" verb="GET" path="Resource.ashx" type="YAF.YafResourceHandler, YAF" />
+`
 
 * * *
 
@@ -156,6 +156,6 @@ to
 
 ### STEP 4. UPGRADE Wizard:
 
-1.  Open the file &lt;YAF.AppRoot&gt;install/default.aspx on your web site. If you are testing on your local computer, under a directory called YetAnotherForum.Net, the address should be:
+1.  Open the file &lt;YAF.AppRoot>install/default.aspx on your web site. If you are testing on your local computer, under a directory called YetAnotherForum.Net, the address should be:
 http://localhost/yetanotherforum.net/install/
 2.  The wizard will guide you through the upgrade process.
