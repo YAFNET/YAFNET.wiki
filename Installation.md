@@ -38,6 +38,7 @@
 `
 <add key="YAF.BaseUrlMask" value="http://yourdomain.com" />
 `
+
 _NOTE: In YAF Version (2.0 or higher)_ this value will be automatically written to the app.config during the installation/upgrade (If your site runs in Full Trust).
 
 ### STEP 4c.(OPTIONAL) MODIFY &quot;mail.config&quot; FILE:
