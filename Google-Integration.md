@@ -17,6 +17,7 @@ http://yourdomain.com/yaf/auth.aspx?auth=google&connectCurrent=true
 `
 http://yourdomain.com/yaf/auth.aspx?auth=google
 `
+
 _Replace "yourdomain.com" with your actual domain name (forum url)_
  
 5. After your Application is created your Client ID/secret are created, which are needed for YAF.NET.
