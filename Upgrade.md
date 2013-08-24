@@ -31,11 +31,13 @@ You need to MERGE the changes for the recommended-web.config or the v191-upgrade
 
 <span>**IMPORTANT**:</span> Remove the Lines if you Upgrade to YAF Version &gt;= 1.9.5.5
 
-<div style="margin-left:30px; border:1px dotted black; padding:5px">
 
 `&lt;add tagPrefix=&quot;DotNetAge&quot; namespace=&quot;DNA.UI.JQuery&quot; assembly=&quot;DNA.UI.JQuery&quot;/&gt;
+`
 
+`
 &lt;add tagPrefix=&quot;DotNetAge&quot; namespace=&quot;DNA.UI&quot; assembly=&quot;DNA&quot;/&gt;`
+`
 
 * * *
 
@@ -45,9 +47,13 @@ You need to MERGE the changes for the recommended-web.config or the v191-upgrade
 * * *
 
 `&lt;add tagPrefix=&quot;YAF&quot; namespace=&quot;YAF.Classes.Utils&quot; assembly=&quot;YAF.Classes.Utils&quot;/&gt;
+`
 
+`
 &lt;add tagPrefix=&quot;YAF&quot; namespace=&quot;YAF.Classes.Core&quot; assembly=&quot;YAF.Classes.Core&quot;/&gt;
+`
 
+`
 &lt;add tagPrefix=&quot;YAF&quot; namespace=&quot;YAF.Classes.Data&quot; assembly=&quot;YAF.Classes.Data&quot;/&gt;
 `
 
@@ -65,9 +71,9 @@ You need to MERGE the changes for the recommended-web.config or the v191-upgrade
 
 * * *
 
-`&lt;add namespace=&quot;YAF.Classes.UI&quot;/&gt;`
-
-</div>
+`
+&lt;add namespace=&quot;YAF.Classes.UI&quot;/&gt;
+`
 
 &nbsp;
 
