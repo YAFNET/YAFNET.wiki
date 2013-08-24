@@ -3,9 +3,9 @@
 _This section is currently in transition. Please bare with us during the transition._
 
 ##Information
-* [About YAF.NET]
-* [YAF.NET Features]
-* [Road Map]
+* [About YAF.NET](https://github.com/YAFNET/YAFNET/wiki/About-YAF.NET)
+* [YAF.NET Features](https://github.com/YAFNET/YAFNET/wiki/YAF.NET-Features)
+* [Road Map](https://github.com/YAFNET/YAFNET/wiki/Road-Map)
 
 ##Installation
 * [Installation] 
