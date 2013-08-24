@@ -1,7 +1,7 @@
 ### STEP 1. UNZIP
 
 1.  The first step after downloading is to Unzip YAF.NET and copy the content of the folder
-**YetAnotherForum.NET** to the physical location where the Application (YAF) will be run from. &nbsp;By default in IIS (Internet Information Server) expects the sites to be located at&nbsp;_c:\Inetpub\wwwroot\..._&nbsp;
+**YetAnotherForum.NET** to the physical location where the Application (YAF) will be run from. &nbsp;By default in IIS (Internet Information Server) expects the sites to be located at _c:\Inetpub\wwwroot\..._
 
 ### STEP 2. Configuring the Appication in IIS (Internet Information Server)
 
