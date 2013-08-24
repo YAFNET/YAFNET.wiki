@@ -8,18 +8,19 @@ _This section is currently in transition. Please bare with us during the transit
 * [Road Map](https://github.com/YAFNET/YAFNET/wiki/Road-Map)
 
 ##Installation
-* [Installation] 
-* [Install YAF with Windows SQL Azure]
-* [YAF.NET Integration in to an existing ASP.NET Application]
-* [Upgrade] 
+* [Installation](https://github.com/YAFNET/YAFNET/wiki/Installation)
+* [Install YAF with Windows SQL Azure](https://github.com/YAFNET/YAFNET/wiki/Install-YAF-with-Windows-SQL-Azure)
+* [YAF.NET Integration in to an existing ASP.NET Application](https://github.com/YAFNET/YAFNET/wiki/YAF.NET-Integration-in-to-an-existing-ASP.NET-Application)
+* [Upgrade](https://github.com/YAFNET/YAFNET/wiki/Upgrade)
 
 ##Configuration
-* [Setup a Private Forum (Admin has to approve new Users)]
+* [Setup a Private Forum (Admin has to approve new Users)](https://github.com/YAFNET/YAFNET/wiki/Setup-a-Private-Forum-(Admin-has-to-approve-new-Users))
  
 ##Single Sign On (SSO) Integration
 To allow Users to Sign On to your Website you can add...
-* [Facebook Integration]
-* [Twitter Integration]
+* [Facebook Integration](https://github.com/YAFNET/YAFNET/wiki/Facebook-Integration)
+* [Google Integration](https://github.com/YAFNET/YAFNET/wiki/Google-Integration)
+* [Twitter Integration](https://github.com/YAFNET/YAFNET/wiki/Twitter-Integration)
 
 ##Support
 * [Support](https://github.com/YAFNET/YAFNET/wiki/Support)
