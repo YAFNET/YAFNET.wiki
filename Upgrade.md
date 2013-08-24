@@ -99,6 +99,7 @@ to
 `
 <add name="YafTaskModule" type="YAF.Core.YafTaskModule, YAF.Core"/>
 `
+
 Change the Line from....
 
 `
