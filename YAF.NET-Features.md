@@ -1,5 +1,3 @@
-# YAF.NET Features
-
 * Written in C# ASP.NET (Microsoft .NET Framework v4 and above)
 * Microsoft SQL Server 2005/2008 database
 * Uses AJAX and jQuery for controls
