@@ -1,5 +1,3 @@
-## <a id="NewInstall" name="NewInstall"></a>New Installation
-
 ### STEP 1. UNZIP
 
 1.  The first step after downloading is to Unzip YAF.NET and copy the content of the folder
@@ -31,22 +29,24 @@
 ### STEP 4b. (OPTIONAL) MODIFY &quot;app.config&quot; FILE:
 
 1.  By default YAF is designed to be installed at the root application on any IIS web server. If you want YAF to be installed off of the main root in a sub folder, you need to modify the root key. Make sure the files in the /bin directory of the YAF zip file
- are copied to /bin directory on the root of your web server. Then open up &quot;app.config&quot; and un comment the &quot;**YAF.AppRoot**&quot; key. Enter the value as the&nbsp; directory to your forum.&nbsp; Example: If you have install the forum in the directory
- &quot;/forum/yaf/&quot; you will need to un comment/add key with name &quot;**YAF.AppRoot**&quot; and value &quot;/forum/yaf/&quot; to app.config.
+ are copied to /bin directory on the root of your web server. Then open up &quot;app.config&quot; and un comment the **YAF.AppRoot** key. Enter the value as the&nbsp; directory to your forum. Example: If you have install the forum in the directory
+ &quot;/forum/yaf/&quot; you will need to un comment/add key with name **YAF.AppRoot** and value &quot;/forum/yaf/&quot; to app.config.
 
 2.  When you want to use the Daily Digest Feature you &nbsp;need to enter your Website Url to the
 **YAF.BaseUrlMask** key.
 
-    <div style="color:black; background-color:white">
-<pre><span style="color:blue">&lt;</span><span style="color:#a31515">add</span> <span style="color:red">key</span><span style="color:blue">=</span><span style="color:black">&quot;</span><span style="color:blue">YAF.BaseUrlMask</span><span style="color:black">&quot;</span> <span style="color:red">value</span><span style="color:blue">=</span><span style="color:black">&quot;</span><span style="color:blue">http://yourdomain.com</span><span style="color:black">&quot;</span> <span style="color:blue">/&gt;</span>
-</pre>
-</div>
+`
+<add key="YAF.BaseUrlMask" value="http://yourdomain.com" />
+`
+_NOTE: In YAF Version (2.0 or higher)_ this value will be automatically written to the app.config during the installation/upgrade (If your site runs in Full Trust).
 
 ### STEP 4c.(OPTIONAL) MODIFY &quot;mail.config&quot; FILE:
 
 1.  Modify the SMTP settings by entering your mail server information. If you SMTP server requires SSL, you must add:
 
-**&lt;add key=&quot;YAF.UseSMTPSSL&quot; value=&quot;true&quot; /&gt; **to your app.config or appSettings.
+**<add key="YAF.UseSMTPSSL" value="true" />**
+
+to your app.config or appSettings.
 
 ### STEP 6. Run The Install Wizard
 
