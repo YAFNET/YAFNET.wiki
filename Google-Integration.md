@@ -21,14 +21,14 @@ http://yourdomain.com/yaf/auth.aspx?auth=google
 _Replace "yourdomain.com" with your actual domain name (forum url)_
  
 5. After your Application is created your Client ID/secret are created, which are needed for YAF.NET.
-6. The Client ID/secre needs to be entered in the app.config in your Forum
+6. The Client ID/secret needs to be entered in the app.config in your Forum
 
 `
 <add key="YAF.GoogleClientID" value="XXXX" />
 `
 
 `
-<add key="YAF.GoogleClientSecre" value="XXXX" />
+<add key="YAF.GoogleClientSecret" value="XXXX" />
 `
 
 When Everything is setup correctly a "Login with Google" Button should occur on the login page.
