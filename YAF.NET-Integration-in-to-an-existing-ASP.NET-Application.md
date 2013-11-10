@@ -1,8 +1,8 @@
 If you want to integrate YAF.NET in to an existing Application there is an Sample Application available 
 
-**[Download YAF.SampleWebApplication - C# Version](https://www.codeplex.com/Download?ProjectName=YAFNET&DownloadId=595622)**
+**[Download YAF.SampleWebApplication - C# Version](https://github.com/YAFNET/YAF.SampleWebApplication/releases/download/7a9ab7622ca3b983b2029fa7bbcbdf32f3f8f3d3/YAF.SampleWebApplication-v2.0-C.zip)**
 
-**[Download YAF.SampleWebApplication - VB.NET Version](https://www.codeplex.com/Download?ProjectName=YAFNET&DownloadId=595623)**
+**[Download YAF.SampleWebApplication - VB.NET Version](https://github.com/YAFNET/YAF.SampleWebApplication/releases/download/7a9ab7622ca3b983b2029fa7bbcbdf32f3f8f3d3/YAF.SampleWebApplication-v2.0-VBNET.zip)**
 
 (Installation wizard password found in app.config)
 
