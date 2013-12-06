@@ -15,6 +15,7 @@ _This section is currently in transition. Please bare with us during the transit
 
 ##Configuration
 * [Setup a Private Forum (Admin has to approve new Users)](https://github.com/YAFNET/YAFNET/wiki/Setup-a-Private-Forum---Admin-has-to-approve-new-Users)
+* [Troubleshooting Common IIS Issues](http://johnnycode.com/2013/05/28/troubleshooting-common-iis-issues)
  
 ##Single Sign On (SSO) Integration
 To allow Users to Sign On to your Website you can add...
