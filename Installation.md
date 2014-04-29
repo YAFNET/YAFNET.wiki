@@ -17,7 +17,7 @@
 
 ### STEP 4. COPY WEB.CONFIG FILE
 
-1.  You need to copy the file **recommended-NET-web.config** to your yaf root Folder and rename it to
+1.  You need to copy the file **recommended.web.config** to your yaf root Folder and rename it to
 **web.config**. Warning: DO NOT edit the web.config unless you know what you're doing.
 
 ### STEP 4a. (OPTIONAL) Generate a Machine Key for your installation.
