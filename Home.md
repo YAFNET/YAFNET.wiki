@@ -13,7 +13,7 @@ _This section is currently in transition. Please bare with us during the transit
 * [YAF.NET Integration in to an existing ASP.NET Application](https://github.com/YAFNET/YAFNET/wiki/YAF.NET-Integration-in-to-an-existing-ASP.NET-Application)
 
 ##Installation
-* [Upgrade (from Version 1.9.1.8 or earlier)](https://github.com/YAFNET/YAFNET/wiki/Upgrade-(from-Version-1.9.1.6-or-earlier))
+* [Upgrade (from Version 1.9.1.8 or earlier)](https://github.com/YAFNET/YAFNET/wiki/Upgrade-(from-Version-1.9.1.8-or-earlier))
 * [Upgrade (from Version 1.9.3-1.9.5 or earlier)](https://github.com/YAFNET/YAFNET/wiki/Upgrade-%28from-Version-1.9.3--1.9.5%29)
 * [Upgrade (from Version 1.9.5.5 or above) ](https://github.com/YAFNET/YAFNET/wiki/Upgrade-(from-Version-1.9.5.5-or-above))
 
