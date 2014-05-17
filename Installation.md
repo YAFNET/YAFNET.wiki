@@ -51,7 +51,9 @@ _NOTE: In YAF Version (2.0 or higher)_ this value will be automatically written 
 
 1.  Modify the SMTP settings by entering your mail server information. If you SMTP server requires SSL, you must add:
 
-**<add key="YAF.UseSMTPSSL" value="true" />**
+`
+<add key="YAF.UseSMTPSSL" value="true" />
+`
 
 to your app.config or appSettings.
 
