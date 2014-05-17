@@ -3,18 +3,14 @@
 1.  Backup all your existing installation YAF files remove the following directories from your forum root directory:
 
 * _\bin_
-* _\classes_
 * _\controls_
-* _\defs_
 * _\editors_
 * _\install_
-* _\language_
+* _\languages_
 * _\pages_
-* _\template_
-* _\themes_
-* _\Web References_
+* _\resources_
 
-2.  Be careful not to delete the /images or /upload directory.
+2.  Be careful not to delete the /images or /Uploads directory.
 3.  **BACKUP YOUR DATABASE**
 
 ### STEP 2. UNZIP
