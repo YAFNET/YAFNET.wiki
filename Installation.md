@@ -1,3 +1,10 @@
+### Installation Requirements
+
+Make sure your server / Host has the following requirements:
+
+* Microsoft .NET Framework 4.0
+* Microsoft SQL Server 2005 or above.
+
 ### STEP 1. UNZIP
 
 1.  The first step after downloading is to Unzip YAF.NET and copy the content to the physical location where the Application (YAF) will be run from. &nbsp;By default in IIS (Internet Information Server) expects the sites to be located at _c:\Inetpub\wwwroot\..._
