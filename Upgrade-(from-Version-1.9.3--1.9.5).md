@@ -1,35 +1,40 @@
-### STEP 1. BACKUP &amp; REMOVE
+### STEP 1. BACKUP
 
-1.  Backup all your existing installation YAF files remove the following directories from your forum root directory:
+1.  **BACKUP YOUR DATABASE**
+2. Backup all your existing installation YAF files
+
+### STEP 2. REMOVE
+
+1.  Remove the following directories from your forum root directory:
 
 * _\bin_
-* _\classes_
 * _\controls_
-* _\defs_
 * _\editors_
 * _\install_
-* _\language_
+* _\languages_
 * _\pages_
-* _\template_
-* _\themes_
-* _\Web References_
+* _\resources_
 
-2.  Be careful not to delete the /images or /upload directory.
-3.  **BACKUP YOUR DATABASE**
+**WARNING:** Be careful not to delete the /images or /Uploads directory.
 
-### STEP 2. UNZIP
+### STEP 3. UNZIP
 
-1.  Unzip the file structure YAF-BIN ZIP archive to the folder you want to run YAF to run inside. The YAF \Bin directory **must** be in your application root.
+1.  Unzip the file structure YAF-vX.X.X.X-Upgrade ZIP archive to the folder you want to run YAF to run inside. The YAF \Bin directory **must** be in your application root.
 
-### STEP 3. Upgrade - The WEB.CONFIG FILE
+### STEP 4. UPGRADE - The WEB.CONFIG FILE
 
 Please follow these important directions:
 
-You need to MERGE the changes for the recommended-web.config or the v191-upgrade-web.config depending on the original web config you used.
+You need to MERGE the changes from the configs\recommended-web.config with your web.config.
+
+**How to merging Web.Config Files:**
+
+1.  A tip to merge web.config files is to download both of them, then use a merge program to combine. WinMerge is a free and excellent merge program which you can download here:
+[http://www.winmerge.org/](http://www.winmerge.org/)
 
 * * *
 
-**IMPORTANT**: Remove the Lines if you Upgrade from YAF Version bellow 1.9.5.5
+**IMPORTANT**: Remove the following lines
 
 
 `
@@ -86,7 +91,7 @@ You need to MERGE the changes for the recommended-web.config or the v191-upgrade
 <add namespace="YAF.Classes.UI"/>
 `
 
-**IMPORTANT**: Update this following lines if you Upgrade from a YAF Version bellow 1.9.5.5
+**IMPORTANT**: Update this following lines 
 
 Change the Line from....
 
@@ -150,12 +155,7 @@ to
 
 * * *
 
-**How to merging Web.Config Files:**
-
-1.  A tip to merge web.config files is to download both of them, then use a merge program to combine. WinMerge is a free and excellent merge program which you can download here:
-[http://www.winmerge.org/](http://www.winmerge.org/)
-
-### STEP 4. UPGRADE Wizard:
+### STEP 5. UPGRADE Wizard:
 
 1.  Open the file &lt;YAF.AppRoot>install/default.aspx on your web site. If you are testing on your local computer, under a directory called YetAnotherForum.Net, the address should be:
 http://localhost/yetanotherforum.net/install/
