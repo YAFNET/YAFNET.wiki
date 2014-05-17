@@ -30,7 +30,22 @@
 
 Please follow these important directions:
 
-You need to MERGE the v1.9.1.upgrade.web.config with your web.config file, or if you unsure rename the v1.9.1.upgrade.web.config to web.config and replace it in the application folder
+1. You need to MERGE the v1.9.1.upgrade.web.config with your web.config file, or if you unsure rename the v1.9.1.upgrade.web.config to web.config and replace it in the application folder
+2. Copy the the configs\db.config to the same folder as the web.config you need to modify the connection string in the db.config. Previously that connection string was set in the yafnet.config under..
+
+`
+<connstr>user id=xxx;pwd=xxx;data source=(local);initial catalog=yafnet;timeout=90</connstr>
+`
+
+that string needs to be entered in the db.config
+
+`
+<add name="yafnet" connectionString="user id=xxx;pwd=xxx;data source=(local);initial catalog=yafnet;timeout=90" providerName="System.Data.SqlClient"/>
+`
+
+3. Also Copy the configs\app.config and configs\mail.config to the same folder as the web.config.
+
+4. Modify the SMTP settings by entering your mail server information In the mail.config.
 
 **How to merging Web.Config Files:**
 
