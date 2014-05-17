@@ -24,7 +24,7 @@
 1.  Unzip the file structure YAF-vX.X.X.X-Upgrade ZIP archive to the folder you want to run YAF to run inside. The YAF \Bin directory **must** be in your application root.
 
 
-### STEP 4. UPGRADE Wizard:
+### STEP 4. UPGRADE Wizard
 
 1.  Open the file &lt;YAF.AppRoot>install/default.aspx on your web site. If you are testing on your local computer, under a directory called YetAnotherForum.Net, the address should be:
 http://localhost/yetanotherforum.net/install/
