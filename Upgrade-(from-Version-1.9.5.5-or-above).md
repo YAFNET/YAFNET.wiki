@@ -5,7 +5,6 @@
 
 ### STEP 2. REMOVE
 
-3.  **BACKUP YOUR DATABASE**
 1.  Remove the following directories from your forum root directory:
 
 * _\bin_
