@@ -11,11 +11,11 @@ To Enable Google Single Sign On Integration in YAF.NET (2.00 or higher is requir
 4. After the Client ID is created you need to "Edit settings" and add two redirect urls to the redirect url list...
 
 `
-http://yourdomain.com/auth.aspx?auth=google&connectCurrent=true
+http://yourdomain.com/forum/auth.aspx?auth=google&connectCurrent=true
 `
 
 `
-http://yourdomain.com/auth.aspx?auth=google
+http://yourdomain.com/forum/auth.aspx?auth=google
 `
 
 _Replace "yourdomain.com" with your actual forum URL_
