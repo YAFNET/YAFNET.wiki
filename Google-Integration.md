@@ -6,7 +6,7 @@ To Enable Google Single Sign On Integration in YAF.NET (2.00 or higher is requir
 ### Register your Website on Googlecom
 
 1. Go to https://code.google.com/apis/console/
-2. Click on "API Access" and then on "Create another client ID
+2. Click on "APIs and Auth" and under "Credentials" and then on "Create another client ID
 3. Completly Fill Out the "Create Client ID" Form. Set Application Type to "Web Application" and enter your website address.
 4. After the Client ID is created you need to "Edit settings" and add two redirect urls to the redirect url list...
 
