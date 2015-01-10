@@ -9,7 +9,6 @@ _This section is currently in transition. Please bare with us during the transit
 
 ##Installation
 * [Installation](https://github.com/YAFNET/YAFNET/wiki/Installation)
-* [Install YAF with Windows SQL Azure](https://github.com/YAFNET/YAFNET/wiki/Install-YAF-with-Windows-SQL-Azure)
 * [YAF.NET Integration in to an existing ASP.NET Application](https://github.com/YAFNET/YAFNET/wiki/YAF.NET-Integration-in-to-an-existing-ASP.NET-Application)
 
 ##Upgrade
