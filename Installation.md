@@ -3,7 +3,7 @@
 Make sure your server / Host has the following requirements:
 
 * Microsoft .NET Framework 4.0
-* Microsoft SQL Server 2005 or above.
+* Microsoft SQL Server 2008 or above.
 
 ### STEP 1. UNZIP
 
