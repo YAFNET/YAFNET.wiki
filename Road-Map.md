@@ -7,4 +7,3 @@ On this Page You find an Overview of what new features will be included in the N
 * Set Visibility for Profile Properties
 * Mark Posts as Answers
 * Move localization for help, admin, install, etc. into separate files.
-* Show related/similar posts
