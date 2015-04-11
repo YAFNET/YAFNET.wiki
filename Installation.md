@@ -29,8 +29,11 @@ Make sure your server / Host has the following requirements:
 
 ### STEP 4a. (OPTIONAL) Generate a Machine Key for your installation.
 
-1.  Open the file web.config and visit the a site that allows generation of a unique machine key for your forum. Such as this site:
-[AspNet Resources Machine Key Generator](http://aspnetresources.com/tools/machineKey). Copy and paste the generated machine key to your web.config in the &lt;system.web&gt; section.
+1.  Open the file web.config and visit our Support Site to...
+
+[Generate a Machine Key](http://yetanotherforum.net/key). 
+
+Copy and paste the generated machine key to your web.config in the &lt;system.web&gt; section.
 
 ### STEP 4b. (OPTIONAL) MODIFY &quot;app.config&quot; FILE:
 
