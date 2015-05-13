@@ -38,8 +38,8 @@ Copy and paste the generated machine key to your web.config in the &lt;system.we
 ### STEP 4b. (OPTIONAL) MODIFY &quot;app.config&quot; FILE:
 
 1.  By default YAF is designed to be installed at the root application on any IIS web server. If you want YAF to be installed off of the main root in a sub folder, you need to modify the root key. Make sure the files in the /bin directory of the YAF zip file
- are copied to /bin directory on the root of your web server. Then open up &quot;app.config&quot; and un comment the **YAF.AppRoot** key. Enter the value as the&nbsp; directory to your forum. Example: If you have install the forum in the directory
- &quot;/forum/yaf/&quot; you will need to un comment/add key with name **YAF.AppRoot** and value &quot;/forum/yaf/&quot; to app.config.
+ are copied to /bin directory on the root of your web server. Then open up &quot;app.config&quot; and uncomment the **YAF.AppRoot** key. Enter the value as the&nbsp; directory to your forum. Example: If you have install the forum in the directory
+ &quot;/forum/yaf/&quot; you will need to uncomment/add key with name **YAF.AppRoot** and value &quot;/forum/yaf/&quot; to app.config.
 
 2.  When you want to use the Daily Digest Feature you &nbsp;need to enter your Website Url to the
 **YAF.BaseUrlMask** key.
