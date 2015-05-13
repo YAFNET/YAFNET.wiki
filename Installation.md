@@ -41,15 +41,6 @@ Copy and paste the generated machine key to your web.config in the &lt;system.we
  are copied to /bin directory on the root of your web server. Then open up &quot;app.config&quot; and uncomment the **YAF.AppRoot** key. Enter the value as the&nbsp; directory to your forum. Example: If you have install the forum in the directory
  &quot;/forum/yaf/&quot; you will need to uncomment/add key with name **YAF.AppRoot** and value &quot;/forum/yaf/&quot; to app.config.
 
-2.  When you want to use the Daily Digest Feature you &nbsp;need to enter your Website Url to the
-**YAF.BaseUrlMask** key.
-
-`
-<add key="YAF.BaseUrlMask" value="http://yourdomain.com" />
-`
-
-_NOTE: In YAF Version (2.0 or higher)_ this value will be automatically written to the app.config during the installation/upgrade (If your site runs in Full Trust).
-
 ### STEP 4c.(OPTIONAL) MODIFY &quot;mail.config&quot; FILE:
 
 1.  Modify the SMTP settings by entering your mail server information. If you SMTP server requires SSL, you must add:
