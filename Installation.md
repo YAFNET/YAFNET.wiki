@@ -51,7 +51,7 @@ Copy and paste the generated machine key to your web.config in the &lt;system.we
 
 to your app.config or appSettings.
 
-### STEP 6. Run The Install Wizard
+### STEP 5. Run The Install Wizard
 
 1.  Open the file install/default.aspx on your web site. If you are testing on your local computer, under a directory called YetAnotherForum.Net, the address should be: http://localhost/yetanotherforum.net/install/
 
