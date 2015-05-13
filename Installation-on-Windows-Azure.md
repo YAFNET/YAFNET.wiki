@@ -1,4 +1,4 @@
-### STEP 1. Setup Azure
+### STEP 1. Setup an Azure Account
 1. If you already have an Azure Account then you can go to the next step. 
 
 Otherwise you need to get an account first, or try the [Free Trial](http://www.windowsazure.com/en-us/pricing/free-trial/)
@@ -7,36 +7,36 @@ Otherwise you need to get an account first, or try the [Free Trial](http://www.w
 
 1.  Sign in to [http://manage.windowsazure.com/](http://manage.windowsazure.com/) - when your account finishes loading, click on the + NEW button in the lower left-hand corner.
 
-![New Button](http://yetanotherforum.net/assets/img/install/sshot-1.png)
+    ![New Button](http://yetanotherforum.net/assets/img/install/sshot-1.png)
 
 2.  Choose Compute > Web App > Custom Create
 
-![Choose Compute](http://yetanotherforum.net/assets/img/install/sshot-2.png)
+    ![Choose Compute](http://yetanotherforum.net/assets/img/install/sshot-2.png)
 
 3.  Make sure that the Application Pool for YAF is set to .NET 4
 
 4. The next step involves setting the configuration of the installation.   Choose carefully as these values are not easy to change or undo.     
 
-![Create new SQL Database Screen](http://yetanotherforum.net/assets/img/install/sshot-3.png)
+    ![Create new SQL Database Screen](http://yetanotherforum.net/assets/img/install/sshot-3.png)
 
-* Select the URL for your site. - This will be pre-pended to .azurewebsites.net to form the URL for the installation [free sites cannot have a 'proper' domain, and will only be available on this domain].
-* Select **Create a new SQL Database** (this will create a new Azure SQL Database for you).   
-* Choose the Azure location you wish your site and database to be created in
-* Select which Azure Subscription you wish to use. 
+    * Select the URL for your site. - This will be pre-pended to .azurewebsites.net to form the URL for the installation [free sites cannot have a 'proper' domain, and will only be available on this domain].
+    * Select **Create a new SQL Database** (this will create a new Azure SQL Database for you).   
+    * Choose the Azure location you wish your site and database to be created in
+    * Select which Azure Subscription you wish to use. 
 
 5. is to create your Azure SQL Database.  Choose a name of your database, and either select an existing server if you have one, or create a new server.
 
-* Whether you create a new server or choose an existing one, note down the name of the server. 
-* You can either accept the default name of the database, or you can create your own. A recommended way is to use the same name as the web app, so it's easy to know which belongs to which.  Note down the database name you choose (or copy/paste the default if you decide to use that)
-* The database needs to be in the same region as the web app
-* Create a sufficiently strong login name and password
-* Check the box for **Advanced database settings**
+    * Whether you create a new server or choose an existing one, note down the name of the server. 
+    * You can either accept the default name of the database, or you can create your own. A recommended way is to use the same name as the web app, so it's easy to know which belongs to which.  Note down the database name you choose (or copy/paste the default if you decide to use that)
+    * The database needs to be in the same region as the web app
+    * Create a sufficiently strong login name and password
+    * Check the box for **Advanced database settings**
 
 6. Set up the advanced database settings 
-![advanced database settings](http://yetanotherforum.net/assets/img/install/sshot-4.png)
-* Choose the database size you need - You can always re-size the database later, so start with 1GB unless you know you're about to load up a sufficiently sized database
-* Web Edition is fine - again, you can change to Business edition later
-* Stick to the standard Collation unless you have a specific reason to change
+    ![advanced database settings](http://yetanotherforum.net/assets/img/install/sshot-4.png)
+    * Choose the database size you need - You can always re-size the database later, so start with 1GB unless you know you're about to load up a sufficiently sized database
+    * Web Edition is fine - again, you can change to Business edition later
+    * Stick to the standard Collation unless you have a specific reason to change
 
 7. Click the final Check Button to create the web app and database. - You'll see the bottom 'status' bar showing a message as well (click on the messages icon to expand and view the current status) 
 
@@ -49,27 +49,27 @@ Otherwise you need to get an account first, or try the [Free Trial](http://www.w
 Warning: DO NOT edit the web.config unless you know what you're doing.
 3. Open the file web.config and visit our Support Site to...
 
-[Generate a Machine Key](http://yetanotherforum.net/key). 
+    [Generate a Machine Key](http://yetanotherforum.net/key). 
 
-Copy and paste the generated machine key to your web.config in the &lt;system.web&gt; section
+    Copy and paste the generated machine key to your web.config in the &lt;system.web&gt; section
 4. Modify the SMTP settings by entering your mail server information. If you SMTP server requires SSL, you must add:
 
-`
-<add key="YAF.UseSMTPSSL" value="true" />
-`
+    `
+    <add key="YAF.UseSMTPSSL" value="true" />
+    `
 
-to your app.config or appSettings.
+    to your app.config or appSettings.
 
 5. Open the db.config to modify the connection string for your azure database. 
 
-You will find the Connection String from within the Azure Dashboard under SQL Databases > Select the Existing Database > **View SQL Database connection strings** the first one for **ADO.NET** is the one you need
+    You will find the Connection String from within the Azure Dashboard under SQL Databases > Select the Existing Database > **View SQL Database connection strings** the first one for **ADO.NET** is the one you need
 
-`
-<connectionStrings>
-  <!-- Connection String for Azure Database -->
-  <add name="yafnet" connectionString="Server={your_azure_server_here};Database={your_database_name_here};User ID={your_username_here};Password={your_password_here};Trusted_Connection=False;Encrypt=True;Connection Timeout=30;" providerName="System.Data.SqlClient" />
-</connectionStrings>
-`
+    `
+    <connectionStrings>
+      <!-- Connection String for Azure Database -->
+      <add name="yafnet" connectionString="Server={your_azure_server_here};Database={your_database_name_here};User ID={your_username_here};Password={your_password_here};Trusted_Connection=False;Encrypt=True;Connection Timeout=30;" providerName="System.Data.SqlClient" />
+    </connectionStrings>
+    `
 
 6. Now open the FTP Application of your choice, and create a new connection to the azure site (The FTP Host Address and Login Name you can find on the Dashboard of the Web App, and the Password is the same as the Azure account).
 7. On the FTP Server navigate to the folder **/site/wwwroot** this is the root folder of the web app
@@ -93,7 +93,7 @@ You will find the Connection String from within the Azure Dashboard under SQL Da
 
 6. After that you are ready to initialize the database and install the board.
 
-**BE AWARE THIS PROCESS AT THE MOMENT TAKES ABOUT 4 MINUTES**
+    **BE AWARE THIS PROCESS AT THE MOMENT TAKES ABOUT 4 MINUTES**
 
 7. On the **Create New Board** you have to fill out the Description of the board and setup the superuser (host)
 
