@@ -1,5 +1,5 @@
 ### STEP 1. Setup an Azure Account
-1. If you already have an Azure Account then you can go to the next step. 
+1. If you already have an Azure Account you can skip this step. 
 
 Otherwise you need to get an account first, or try the [Free Trial](http://www.windowsazure.com/en-us/pricing/free-trial/)
 
