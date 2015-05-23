@@ -56,6 +56,8 @@ YAF.NET provides multiple ways of detecting Spam Bots during registration via...
    
    You can see the list of existing words under  Admin > Spam Protection > **Spam Check Words**, and of course add your own ones (the system supports REGEX).
 
+===================
+
 ## Content Checking
 YAF.NET can also detect spammer's when they are trying to post spam content on the forum. Simliar to the registration process there are multiple external Services available and multiple options of handling positiv detections.
 
