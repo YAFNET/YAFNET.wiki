@@ -2,8 +2,11 @@
 
 Make sure your server / Host has the following requirements:
 
-* Microsoft .NET Framework 4.0
-* Microsoft SQL Server 2008 or above.
+**Minimum Version Supported**
+* Windows 2008 Server (or above)
+* IIS 7.0 (or above)
+* ASP.NET 4.0 (or above)
+* SQL Server 2008 (or above)
 
 ### STEP 1. UNZIP
 
