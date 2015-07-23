@@ -14,8 +14,7 @@ If you want to manually integrate YAF.NET here is an very quick Guide on how to 
 1. Create subdirectory **/forum/** in the root of your application.
 
 Into this directory copy all YAF.NET Files and folders, **EXCEPT**...
-* app_data
-* app_browsers
+* App_Browsers
 * bin
 * and all the .config files
 
