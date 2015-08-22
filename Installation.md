@@ -14,7 +14,7 @@ Make sure your server / Host has the following requirements:
 
 By default in IIS (Internet Information Server) expects the sites to be located at _c:\Inetpub\wwwroot\..._
 
-### STEP 2. Configuring the Appication in IIS (Internet Information Server)
+### STEP 2. Configuring the Application in IIS (Internet Information Server)
 
 1.  In IIS you need to create a new Virtual Directory, if you want to run YAF as application, that points to the physical directory where you extracted YAF in to.
 
