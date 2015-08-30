@@ -19,12 +19,15 @@
 * _\themes_
 * _\Web References_
 
-2.  Be careful not to delete the /images or /upload directory.
-3.  **BACKUP YOUR DATABASE**
+2. Be careful not to delete the /images or /Uploads directory.
+3. If you use a custom Forum Logo Image don't delete the forumlogo.jpg in the root folder
+4.  **BACKUP YOUR DATABASE**
 
 ### STEP 3. UNZIP
 
 1.  Unzip the file structure YAF-vX.X.X.X-Upgrade ZIP archive to the folder you want to run YAF to run inside. The YAF \Bin directory **must** be in your application root.
+
+**WARNING:**  If you use a custom Forum Logo Image don't override the forumlogo.jpg in the root folder
 
 ### STEP 4. UPGRADE - The WEB.CONFIG FILE
 
