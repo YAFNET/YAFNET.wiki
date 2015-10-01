@@ -10,7 +10,7 @@ Make sure your server / Host has the following requirements:
 
 ### STEP 1. UNZIP
 
-1.  The first step after downloading is to Unzip YAF.NET and copy the content to the physical location where the Application (YAF) will be run from. 
+1.  The first step after downloading the Install Package, is to Unzip YAF.NET and copy the content to the physical location where the Application (YAF) will be run from. 
 
 By default in IIS (Internet Information Server) expects the sites to be located at _c:\Inetpub\wwwroot\..._
 
