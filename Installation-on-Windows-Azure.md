@@ -13,9 +13,7 @@ Otherwise you need to get an account first, or try the [Free Trial](http://www.w
 
     ![Choose Compute](http://yetanotherforum.net/assets/img/install/sshot-2.png)
 
-3.  Make sure that the Application Pool for YAF is set to .NET 4
-
-4. The next step involves setting the configuration of the installation.   Choose carefully as these values are not easy to change or undo.     
+3. The next step involves setting the configuration of the installation.   Choose carefully as these values are not easy to change or undo.     
 
     ![Create new SQL Database Screen](http://yetanotherforum.net/assets/img/install/sshot-3.png)
 
@@ -24,7 +22,7 @@ Otherwise you need to get an account first, or try the [Free Trial](http://www.w
     * Choose the Azure location you wish your site and database to be created in
     * Select which Azure Subscription you wish to use. 
 
-5. is to create your Azure SQL Database.  Choose a name of your database, and either select an existing server if you have one, or create a new server.
+4. is to create your Azure SQL Database.  Choose a name of your database, and either select an existing server if you have one, or create a new server.
 
     * Whether you create a new server or choose an existing one, note down the name of the server. 
     * You can either accept the default name of the database, or you can create your own. A recommended way is to use the same name as the web app, so it's easy to know which belongs to which.  Note down the database name you choose (or copy/paste the default if you decide to use that)
@@ -32,15 +30,15 @@ Otherwise you need to get an account first, or try the [Free Trial](http://www.w
     * Create a sufficiently strong login name and password
     * Check the box for **Advanced database settings**
 
-6. Set up the advanced database settings 
+5. Set up the advanced database settings 
     ![advanced database settings](http://yetanotherforum.net/assets/img/install/sshot-4.png)
     * Choose the database size you need - You can always re-size the database later, so start with 1GB unless you know you're about to load up a sufficiently sized database
     * Web Edition is fine - again, you can change to Business edition later
     * Stick to the standard Collation unless you have a specific reason to change
 
-7. Click the final Check Button to create the web app and database. - You'll see the bottom 'status' bar showing a message as well (click on the messages icon to expand and view the current status) 
+6. Click the final Check Button to create the web app and database. - You'll see the bottom 'status' bar showing a message as well (click on the messages icon to expand and view the current status) 
 
-8. In the next Steps we will upload the YAF files to the server, in our example we will use an FTP Connection to upload the files to the server
+7. In the next Steps we will upload the YAF files to the server, in our example we will use an FTP Connection to upload the files to the server
 
 ### STEP 2. UNZIP and Copy Files to Server
 
