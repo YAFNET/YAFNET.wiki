@@ -5,14 +5,12 @@ To Enable Google Single Sign On Integration in YAF.NET (2.00 or higher is requir
 
 ### Register your Website on Googlecom
 
-1. Go to https://code.google.com/apis/console/
-2. Click on "APIs and Auth" and under "Credentials" and then on "Create another client ID
-3. Completly Fill Out the "Create Client ID" Form. Set Application Type to "Web Application" and enter your website address.
-4. After the Client ID is created you need to "Edit settings" and add two redirect urls to the redirect url list...
-
-`
-http://yourdomain.com/forum/auth.aspx?auth=google&connectCurrent=true
-`
+1. Go to https://console.developers.google.com/projectselector/apis/credentials
+2. Next Click on "Create a project"
+3. Enter a Name to create and click on "create a project"
+4. In the next Screen "Credentials" select "OAuth client ID" from the "Create credentials" dropdown
+5. In the next Screen select "Web application" as "Application type" 
+6. Next Under restrictions you need to enter the urls for "Authorized JavaScript origins" where you enter the domain for your forum and under Authorized redirect URIs enter...
 
 `
 http://yourdomain.com/forum/auth.aspx?auth=google
@@ -20,8 +18,8 @@ http://yourdomain.com/forum/auth.aspx?auth=google
 
 _Replace "yourdomain.com" with your actual forum URL_
  
-5. After your Application is created your Client ID/secret are created, which are needed for YAF.NET.
-6. The Client ID/secret needs to be entered in the app.config in your Forum
+7. After your Application is created your Client ID/secret are created, which are needed for YAF.NET.
+8. The Client ID/secret needs to be entered in the app.config in your Forum
 
 `
 <add key="YAF.GoogleClientID" value="XXXX" />
