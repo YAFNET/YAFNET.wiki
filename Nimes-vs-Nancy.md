@@ -4,7 +4,7 @@
 
 Nhận định dự đoán Nimes vs Nancy, 01h45 ngày 15-08, Hạng 2 Pháp, Vòng 3. Dựa trên những thống kê, phân tích của chúng tôi về phong độ thi đấu của Nimes vs Nancy, người chơi có thể đưa ra những nhận định, phân tích về tỷ lệ kèo, đồng thời đưa ra những dự đoán chính xác nhất về tỷ số của trận đấu, soi kèo Nimes vs Nancy.
 
-![](https://i11.servimg.com/u/f11/19/74/79/28/210.jpg)
+![](https://i11.servimg.com/u/f11/19/74/79/28/310.jpg)
 
 
 Nhận định bóng đá đêm nay giữa Nimes vs Nancy, dựa trên những nhận định trận đấu, phân tích về lịch sử đối đầu, phong độ thi đấu trên sân nhà, sân khách của hai đội và dự đoán kết quả trận đấu Nimes vs Nancy.
