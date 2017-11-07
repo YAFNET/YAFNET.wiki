@@ -5,7 +5,7 @@ Make sure your server / Host has the following requirements:
 **Minimum Version Supported**
 * Windows 2008 Server (or above)
 * IIS 7.0 (or above)
-* ASP.NET 4.0 (or above)
+* ASP.NET 4.5.2 (or above)
 * SQL Server 2008 (or above)
 
 ### STEP 1. UNZIP
@@ -32,7 +32,7 @@ By default in IIS (Internet Information Server) expects the sites to be located 
 1.  You need to copy the file **recommended.web.config** to your yaf root Folder and rename it to
 **web.config**. Warning: DO NOT edit the web.config unless you know what you're doing.
 
-### STEP 4a. (OPTIONAL) Generate a Machine Key for your installation.
+### STEP 4a. Generate a Machine Key for your installation.
 
 1.  Open the file web.config and visit our Support Site to...
 
@@ -46,7 +46,7 @@ Copy and paste the generated machine key to your web.config in the &lt;system.we
  are copied to /bin directory on the root of your web server. Then open up &quot;app.config&quot; and uncomment the **YAF.AppRoot** key. Enter the value as the&nbsp; directory to your forum. Example: If you have install the forum in the directory
  &quot;/forum/yaf/&quot; you will need to uncomment/add key with name **YAF.AppRoot** and value &quot;/forum/yaf/&quot; to app.config.
 
-### STEP 4c.(OPTIONAL) MODIFY &quot;mail.config&quot; FILE:
+### STEP 4c. MODIFY &quot;mail.config&quot; FILE:
 
 1.  Modify the SMTP settings by entering your mail server information. If you SMTP server requires SSL, you must add:
 
