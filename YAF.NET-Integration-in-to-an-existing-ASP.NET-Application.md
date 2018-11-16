@@ -1,6 +1,5 @@
 If you want to integrate YAF.NET in to an existing Application there is an Sample Application available 
 
-**[Download YAF.SampleWebApplication]
 https://github.com/YAFNET/YAF.SampleWebApplication/releases
 
 (Installation wizard password found in app.config)
