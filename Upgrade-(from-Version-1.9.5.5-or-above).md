@@ -33,3 +33,5 @@
 1.  Open the file &lt;YAF.AppRoot>install/default.aspx on your web site. If you are testing on your local computer, under a directory called YetAnotherForum.Net, the address should be:
 http://localhost/yetanotherforum.net/install/
 2.  The wizard will guide you through the upgrade process.
+
+_NOTE: The Install Wizard Password can be found in the app.config_under `<add key="YAF.ConfigPassword" value="pass" />`
