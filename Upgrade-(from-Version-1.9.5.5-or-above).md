@@ -34,5 +34,5 @@
 http://localhost/yetanotherforum.net/install/
 2.  The wizard will guide you through the upgrade process.
 
-_NOTE: The Install Wizard Password can be found in the app.config_under_ 
+_NOTE: The Install Wizard Password can be found in the app.config under_ 
 `<add key="YAF.ConfigPassword" value="pass" />`
