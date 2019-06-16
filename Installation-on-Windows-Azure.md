@@ -5,7 +5,7 @@ Otherwise you need to get an account first, or try the [Free Trial](http://www.w
 
 ### STEP 2. Configuring the Web App in Azure
 
-1.  Sign in to [http://manage.windowsazure.com/](http://manage.windowsazure.com/) - when your account finishes loading, click on the + NEW button in the lower left-hand corner.
+1.  Sign in to [http://manage.windowsazure.com/](http://manage.windowsazure.com/) - when your account finishes loading, click on the **+ Create a resource** in the lower left-hand corner.
 
     ![New Button](http://yetanotherforum.net/assets/img/install/sshot-1.png)
 
@@ -62,12 +62,12 @@ Warning: DO NOT edit the web.config unless you know what you're doing.
 
     You will find the Connection String from within the Azure Dashboard under SQL Databases > Select the Existing Database > **View SQL Database connection strings** the first one for **ADO.NET** is the one you need
 
-    `
+    ```xml
     <connectionStrings>
       <!-- Connection String for Azure Database -->
       <add name="yafnet" connectionString="Server={your_azure_server_here};Database={your_database_name_here};User ID={your_username_here};Password={your_password_here};Trusted_Connection=False;Encrypt=True;Connection Timeout=30;" providerName="System.Data.SqlClient" />
     </connectionStrings>
-    `
+    ```
 
 6. Now open the FTP Application of your choice, and create a new connection to the azure site (The FTP Host Address and Login Name you can find on the Dashboard of the Web App, and the Password is the same as the Azure account).
 7. On the FTP Server navigate to the folder **/site/wwwroot** this is the root folder of the web app
