@@ -6,16 +6,8 @@ Otherwise you need to get an account first, or try the [Free Trial](http://www.w
 ### STEP 2. Configuring the Web App in Azure
 
 1.  Sign in to [http://manage.windowsazure.com/](http://manage.windowsazure.com/) - when your account finishes loading, click on the **+ Create a resource** in the lower left-hand corner.
-
-    ![New Button](http://yetanotherforum.net/assets/img/install/sshot-1.png)
-
 2.  Choose Compute > Web App > Custom Create
-
-    ![Choose Compute](http://yetanotherforum.net/assets/img/install/sshot-2.png)
-
 3. The next step involves setting the configuration of the installation.   Choose carefully as these values are not easy to change or undo.     
-
-    ![Create new SQL Database Screen](http://yetanotherforum.net/assets/img/install/sshot-3.png)
 
     * Select the URL for your site. - This will be pre-pended to .azurewebsites.net to form the URL for the installation [free sites cannot have a 'proper' domain, and will only be available on this domain].
     * Select **Create a new SQL Database** (this will create a new Azure SQL Database for you).   
@@ -31,7 +23,6 @@ Otherwise you need to get an account first, or try the [Free Trial](http://www.w
     * Check the box for **Advanced database settings**
 
 5. Set up the advanced database settings 
-    ![advanced database settings](http://yetanotherforum.net/assets/img/install/sshot-4.png)
     * Choose the database size you need - You can always re-size the database later, so start with 1GB unless you know you're about to load up a sufficiently sized database
     * Web Edition is fine - again, you can change to Business edition later
     * Stick to the standard Collation unless you have a specific reason to change
@@ -77,15 +68,13 @@ Warning: DO NOT edit the web.config unless you know what you're doing.
 ### STEP 6. Run The Install Wizard
 
 1. Open the Install Wizard http://{your_siten_name_here}.azurewebsites.net/install/ on your web site.
-![Install Wizard](http://yetanotherforum.net/assets/img/install/sshot-5.png)
 
 2. The wizard will guide you through the Install Process.
 
 3. On the **Create Config Password** Page you will be asked to enter an Password which protects the Upgrade Wizard.
-![Create Config Passwordd](http://yetanotherforum.net/assets/img/install/sshot-6.png)
 
 4. On the Next Page you asked for the **YAF.NET Database Connection**. Since you already setup the connection string you can move to the next screen, or Click on Test Connection to make sure the Connection String is correctly Setup.
-![YAF.NET Database Connection](http://yetanotherforum.net/assets/img/install/sshot-7.png)
+
 
 5. Next you can check if you correctly setup the mail.config by using the **Mail (SMTP) Sending Test*.
 
@@ -103,7 +92,5 @@ Warning: DO NOT edit the web.config unless you know what you're doing.
 * Make sure that **Create New Admin User** is selected, and then fill out the user info for the admin account
 
 After that your board is ready to be used
-
-![Finish Screen](http://yetanotherforum.net/assets/img/install/sshot-8.png)
 
 Click on the Finish Button and you will be redirected to the board main page.
