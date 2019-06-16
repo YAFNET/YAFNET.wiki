@@ -1,7 +1,7 @@
-* Written in C# ASP.NET (Microsoft .NET Framework v4 and above)
-* Microsoft SQL Server 2005/2008 database
+* Written in C# ASP.NET (Microsoft .NET Framework v4.7.2 and above)
+* Microsoft SQL Server 2012 database
 * Uses AJAX and jQuery for controls
-* Source available under GPL
+* Source available under Apache 
 
 ### Main Functions
  
