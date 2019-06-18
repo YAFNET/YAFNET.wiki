@@ -6,7 +6,7 @@ Otherwise you need to get an account first, or try the [Free Trial](http://www.w
 ### STEP 2. Configuring the Web App in Azure
 
 1.  Sign in to [http://manage.windowsazure.com/](http://manage.windowsazure.com/) - when your account finishes loading, click on the **+ Create a resource** in the lower left-hand corner.
-2.  Choose Compute > Web App > Custom Create
+2.  Web > Web App >
 3. The next step involves setting the configuration of the installation.   Choose carefully as these values are not easy to change or undo.     
 
     * Select the URL for your site. - This will be pre-pended to .azurewebsites.net to form the URL for the installation [free sites cannot have a 'proper' domain, and will only be available on this domain].
