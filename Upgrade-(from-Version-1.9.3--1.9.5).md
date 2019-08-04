@@ -41,17 +41,17 @@ You need to MERGE the changes from the configs\recommended-web.config with your 
 **IMPORTANT**: Remove the following lines
 
 
-`
+```xml
 <add tagPrefix="DotNetAge" namespace="DNA.UI.JQuery" assembly="DNA.UI.JQuery"/>
-`
-
-`
-<add tagPrefix="DotNetAge" namespace="DNA.UI" assembly="DNA"/>``
-
+```
 * * *
-
-`<add tagPrefix="YAF" namespace="YAF.Classes.UI" assembly="YAF.Classes.UI"/>
-`
+```xml
+<add tagPrefix="DotNetAge" namespace="DNA.UI" assembly="DNA"/>``
+```
+* * *
+```xml
+<add tagPrefix="YAF" namespace="YAF.Classes.UI" assembly="YAF.Classes.UI"/>
+```
 
 * * *
 
