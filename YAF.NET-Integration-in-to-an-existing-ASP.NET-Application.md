@@ -22,24 +22,24 @@ Into this directory copy all YAF.NET Files and folders, **EXCEPT**...
 * **web.config:** merge the 'recommended' web.config with your existing web.config. 
 * **app.config:** Set the **YAF.FileRoot**, **YAF.AppRoot** and **YAF.BaseUrlMask**. The rest should be handled by the setup application when you browse the site the first time.
 
-``
+```xml
 <add key="YAF.FileRoot" value="~/forum"/>
-``
-``
+```
+```xml
 <add key="YAF.AppRoot" value="~/forum" />
-``
+```
 
 4. If you want the forum in your own page (e.g., masterpage) then create a page with inside the forum directory:
 
-``
-<%@ Register TagPrefix="YAF" Assembly="YAF" Namespace="YAF" %>
-``
+```asp
+<%@ Register TagPrefix="YAF" Namespace="YAF.Web.Controls" Assembly="YAF.Web" %>
+```
 
 at the top and:
 
-``
+```asp
 <YAF:Forum runat="server" ID="forum" BoardID="1" />
-``
+```
 
 where you want the forum to appear on your page. Otherwise, you can just use the existing default.aspx in the /forum/ directory.
 
