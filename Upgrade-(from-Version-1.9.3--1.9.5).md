@@ -39,8 +39,6 @@ You need to MERGE the changes from the configs\recommended-web.config with your 
 * * *
 
 **IMPORTANT**: Remove the following lines
-
-
 ```xml
 <add tagPrefix="DotNetAge" namespace="DNA.UI.JQuery" assembly="DNA.UI.JQuery"/>
 ```
@@ -52,48 +50,40 @@ You need to MERGE the changes from the configs\recommended-web.config with your 
 ```xml
 <add tagPrefix="YAF" namespace="YAF.Classes.UI" assembly="YAF.Classes.UI"/>
 ```
-
 * * *
-
-`
+```xml
 <add tagPrefix="YAF" namespace="YAF.Classes.Utils" assembly="YAF.Classes.Utils"/>
-`
-
-`
+```
+* * *
+```xml
 <add tagPrefix="YAF" namespace="YAF.Classes.Core" assembly="YAF.Classes.Core"/>
-`
-
-`
+```
+* * *
+```xml
 <add tagPrefix="YAF" namespace="YAF.Classes.Data" assembly="YAF.Classes.Data"/>
-`
-
+```
 * * *
-
-`
+```xml
 <add namespace="YAF"/>
-`
-
-`
-<add namespace="YAF.Classes.Utils"/>
-`
-
-`
-<add namespace="YAF.Classes.Core"/>
-`
-
-`
-<add namespace="YAF.Controls"/>
-`
-
-`
-<add namespace="YAF.Classes.Data"/>
-`
-
+```
 * * *
-
-`
+```xml
+<add namespace="YAF.Classes.Utils"/>
+```
+* * *
+```xml
+<add namespace="YAF.Classes.Core"/>
+```
+```xml
+<add namespace="YAF.Controls"/>
+```
+```xml
+<add namespace="YAF.Classes.Data"/>
+```
+* * *
+```xml
 <add namespace="YAF.Classes.UI"/>
-`
+```
 
 **IMPORTANT**: Update this following lines 
 
