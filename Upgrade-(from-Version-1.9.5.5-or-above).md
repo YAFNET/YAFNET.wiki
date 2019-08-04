@@ -26,7 +26,20 @@
 
 **WARNING:**  If you use a custom Forum Logo Image don't override the forumlogo.jpg in the root folder
 
-### STEP 4. UPGRADE Wizard
+### STEP 4. Update the Web.config
+
+Please follow these important directions:
+
+1. You need to MERGE the recommended.web.config with your web.config file, or if you unsure rename the recommended.web.config to web.config and replace it in the application folder
+
+**How to merging Web.Config Files:**
+
+1.  A tip to merge web.config files is to download both of them, then use a merge program to combine. WinMerge is a free and excellent merge program which you can download here:
+[http://www.winmerge.org/](http://www.winmerge.org/)
+
+**WARNING:**  If you use a custom Forum Logo Image don't override the forumlogo.jpg in the root folder
+
+### STEP 5. UPGRADE Wizard
 
 1.  Open the file &lt;YAF.AppRoot>install/default.aspx on your web site. If you are testing on your local computer, under a directory called YetAnotherForum.Net, the address should be:
 http://localhost/yetanotherforum.net/install/
