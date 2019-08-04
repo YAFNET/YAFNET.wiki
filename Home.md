@@ -14,7 +14,7 @@ _This section is currently in transition. Please bear with us during the transit
 
 ## Upgrade
 * [Upgrade versions 1.9.1.8 and earlier](https://github.com/YAFNET/YAFNET/wiki/Upgrade-(from-Version-1.9.1.8-or-earlier))
-* [Upgrade versions between 1.9.3 and 1.9.5](https://github.com/YAFNET/YAFNET/wiki/Upgrade-%28from-Version-1.9.3--1.9.5%29)
+* [Upgrade versions between 1.9.3 and 1.9.5](https://github.com/YAFNET/YAFNET/wiki/Upgrade-(from-Version-1.9.3-1.9.5))
 * [Upgrade versions 1.9.5.5 and later](https://github.com/YAFNET/YAFNET/wiki/Upgrade-(from-Version-1.9.5.5-or-above))
 
 ## Configuration
