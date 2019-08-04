@@ -14,6 +14,7 @@
 * _\languages_
 * _\pages_
 * _\resources_
+* _\themes_
 
 **WARNING:**
 1. Be careful not to delete the /images or /Uploads directory.
