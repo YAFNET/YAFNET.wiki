@@ -1,3 +1,5 @@
+# Upgrade from Version 1.9.5.5 (or above) to YAF.NET v2.30 (or newer)
+
 ### STEP 1. BACKUP
 
 1.  **BACKUP YOUR DATABASE**
