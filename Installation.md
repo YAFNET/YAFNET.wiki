@@ -50,7 +50,9 @@ Copy and paste the generated machine key to your web.config in the &lt;system.we
 
 1.  Modify the SMTP settings by entering your mail server information. If you SMTP server requires SSL, you must add:
 
-`<add key="YAF.UseSMTPSSL" value="true" />`
+```xml
+<add key="YAF.UseSMTPSSL" value="true" />
+```
 
 to your app.config or appSettings.
 
