@@ -20,8 +20,7 @@
 * _\Web References_
 
 2. Be careful not to delete the /images or /Uploads directory.
-3. If you use a custom Forum Logo Image don't delete the forumlogo.jpg in the root folder
-4.  **BACKUP YOUR DATABASE**
+3.  **BACKUP YOUR DATABASE**
 
 ### STEP 3. UNZIP
 
