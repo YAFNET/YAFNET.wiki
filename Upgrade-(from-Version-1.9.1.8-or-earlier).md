@@ -68,5 +68,8 @@ that string needs to be entered in the db.config
 http://localhost/yetanotherforum.net/install/
 2.  The wizard will guide you through the upgrade process.
 
-_NOTE: The Install Wizard Password can be found in the app.config under_ 
-`<add key="YAF.ConfigPassword" value="pass" />`
+_NOTE: The Install Wizard Password can be found in the app.config under_
+ 
+```xml
+<add key="YAF.ConfigPassword" value="pass" />
+```
