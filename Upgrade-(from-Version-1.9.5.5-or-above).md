@@ -38,6 +38,96 @@ Please follow these important directions:
 
 1. You need to MERGE the recommended.web.config with your web.config file, or if you unsure rename the recommended.web.config to web.config and replace it in the application folder
 
+Change the Line from....
+
+```xml
+<section name="rewriter"
+             type="YAF.UrlRewriter.Configuration.RewriterConfigurationSectionHandler, YAF.UrlRewriter"
+             requirePermission="false" />
+```
+
+to
+
+```xml
+<section name="rewriter"
+             type="YAF.UrlRewriter.Configuration.RewriterConfigurationSectionHandler, YAF.UrlRewriter"
+             requirePermission="false" />
+```
+
+* * *
+
+Change the Line from....
+
+```xml
+<add name="UrlRewriter" type="Intelligencia.UrlRewriter.RewriterHttpModule,Intelligencia.UrlRewriter" />
+```
+
+to
+
+```xml
+<add name="UrlRewriter" type="YAF.UrlRewriter.RewriterHttpModule,YAF.UrlRewriter" />
+```
+
+* * *
+
+Change the Line from....
+
+```xml
+<add name="YafHandler" preCondition="integratedMode" verb="GET" path="Resource.ashx"
+           type="YAF.YafResourceHandler, YAF" />
+```
+
+to
+
+```xml
+<add name="YafHandler" preCondition="integratedMode" verb="GET" path="Resource.ashx"
+           type="YAF.Core.Handlers.YafResourceHandler, YAF.Core" />
+```
+
+* * *
+
+Change the Line from....
+
+```xml
+<add verb="GET" path="Resource.ashx" type="YAF.YafResourceHandler, YAF" />
+```
+
+to
+
+```xml
+<add verb="GET" path="Resource.ashx" type="YAF.Core.Handlers.YafResourceHandler, YAF.Core" />
+```
+
+* * *
+
+Change the Line from....
+
+```xml
+<add namespace="YAF.Controls" />
+```
+
+to
+
+```xml
+<add namespace="YAF.Web.Controls" />
+```
+
+* * *
+
+Change the Line from....
+
+```xml
+ <add tagPrefix="YAF" namespace="YAF.Controls" assembly="YAF.Controls" />
+```
+
+to
+
+```xml
+ <add tagPrefix="YAF" namespace="YAF.Web.Controls" assembly="YAF.Web" />
+```
+
+* * *
+
 **How to merging Web.Config Files:**
 
 1.  A tip to merge web.config files is to download both of them, then use a merge program to combine. WinMerge is a free and excellent merge program which you can download here:
