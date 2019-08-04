@@ -13,9 +13,9 @@ _This section is currently in transition. Please bear with us during the transit
 * [YAF.NET Integration in to an existing ASP.NET Application](https://github.com/YAFNET/YAFNET/wiki/YAF.NET-Integration-in-to-an-existing-ASP.NET-Application)
 
 ## Upgrade
-* [Upgrade versions 1.9.1.8 (or earlier) to Version 2.30 BETA](https://github.com/YAFNET/YAFNET/wiki/Upgrade-(from-Version-1.9.1.8-or-earlier))
-* [Upgrade versions between 1.9.3.0-1.9.5.0 to Version 2.30 BETA](https://github.com/YAFNET/YAFNET/wiki/Upgrade-(from-Version-1.9.3-1.9.5))
-* [Upgrade versions 1.9.5.5 (and later) to Version 2.30 BETA](https://github.com/YAFNET/YAFNET/wiki/Upgrade-(from-Version-1.9.5.5-or-above))
+* [Upgrade versions 1.9.1.8 (or earlier) to Version 2.3.0.0 BETA](https://github.com/YAFNET/YAFNET/wiki/Upgrade-(from-Version-1.9.1.8-or-earlier))
+* [Upgrade versions between 1.9.3.0-1.9.5.0 to Version 2.3.0.0 BETA](https://github.com/YAFNET/YAFNET/wiki/Upgrade-(from-Version-1.9.3-1.9.5))
+* [Upgrade versions 1.9.5.5 (and later) to Version 2.3.0.0 BETA](https://github.com/YAFNET/YAFNET/wiki/Upgrade-(from-Version-1.9.5.5-or-above))
 
 ## Configuration
 * [Setup a Private Forum (Admin has to approve new Users)](https://github.com/YAFNET/YAFNET/wiki/Setup-a-Private-Forum---Admin-has-to-approve-new-Users)
