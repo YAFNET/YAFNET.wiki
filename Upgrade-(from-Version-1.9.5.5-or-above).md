@@ -14,13 +14,11 @@
 * _\languages_
 * _\pages_
 * _\resources_
+* _\themes_
 
 **WARNING:** 
 
 1. Be careful not to delete the /images or /Uploads directory.
-2. If you use a custom Forum Logo Image don't delete the forumlogo.jpg in the root folder
-
-
 
 ### STEP 3. UNZIP
 
