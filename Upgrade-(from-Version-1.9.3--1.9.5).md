@@ -89,63 +89,69 @@ You need to MERGE the changes from the configs\recommended-web.config with your 
 
 Change the Line from....
 
-`
+```xml
 <add name="YafTaskModule" type="YAF.Classes.Core.YafTaskModule, YAF.Classes.Core"/>
-`
+```
 
 to
 
-`
+```xml
 <add name="YafTaskModule" type="YAF.Core.YafTaskModule, YAF.Core"/>
-`
+```
+
+* * *
 
 Change the Line from....
 
-`
+```xml
 <add name="YafTaskModule" type="YAF.Classes.Core.YafTaskModule, YAF.Classes.Core" preCondition="managedHandler"/>
-`
+```
 
 to
 
-`
+```xml
 <add name="YafTaskModule" type="YAF.Core.YafTaskModule, YAF.Core" preCondition="managedHandler"/>
-`
+```
+
+* * *
 
 Change the Line from....
 
-`
+```xml
 <profile enabled="true" defaultProvider="YafProfileProvider" inherits="YAF.Classes.Utils.YafUserProfile">
-`
+```
 
 to
 
-`
+```xml
 <profile enabled="true" defaultProvider="YafProfileProvider" inherits="YAF.Utils.YafUserProfile"/>
-`
+```
+* * *
 
 Change the Line from....
 
-`
+```xml
 <add verb="POST,GET,HEAD" path="ajaxpro/*.ashx" type="AjaxPro.AjaxHandlerFactory, AjaxPro.2"/>
-`
+```
 
 to
 
-`
+```xml
 <add verb="GET" path="Resource.ashx" type="YAF.YafResourceHandler, YAF" />
-`
+```
+* * *
 
 Change the Line from....
 
-`
+```xml
 <add name="AjaxPro" preCondition="integratedMode" verb="POST,GET,HEAD" path="ajaxpro/*.ashx" type="AjaxPro.AjaxHandlerFactory, AjaxPro.2" />
-`
+```
 
 to
 
-`
+```xml
 <add name="YafHandler" preCondition="integratedMode" verb="GET" path="Resource.ashx" type="YAF.YafResourceHandler, YAF" />
-`
+```
 
 * * *
 
