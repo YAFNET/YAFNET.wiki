@@ -143,7 +143,7 @@ Change the Line from....
 to
 
 ```xml
-<add verb="GET" path="Resource.ashx" type="YAF.YafResourceHandler, YAF" />
+<add verb="GET" path="Resource.ashx" type="YAF.Core.Handlers.YafResourceHandler, YAF.Core" />
 ```
 * * *
 
@@ -156,10 +156,84 @@ Change the Line from....
 to
 
 ```xml
-<add name="YafHandler" preCondition="integratedMode" verb="GET" path="Resource.ashx" type="YAF.YafResourceHandler, YAF" />
+<add name="YafHandler" preCondition="integratedMode" verb="GET" path="Resource.ashx" type="YAF.Core.Handlers.YafResourceHandler, YAF.Core" />
 ```
 
 * * *
+
+* * *
+
+Change the Line from....
+
+```xml
+<add name="UrlRewriter" type="Intelligencia.UrlRewriter.RewriterHttpModule,Intelligencia.UrlRewriter" />
+```
+
+to
+
+```xml
+<add name="UrlRewriter" type="YAF.UrlRewriter.RewriterHttpModule,YAF.UrlRewriter" />
+```
+
+* * *
+
+Change the Line from....
+
+```xml
+<add name="YafHandler" preCondition="integratedMode" verb="GET" path="Resource.ashx"
+           type="YAF.YafResourceHandler, YAF" />
+```
+
+to
+
+```xml
+<add name="YafHandler" preCondition="integratedMode" verb="GET" path="Resource.ashx"
+           type="YAF.Core.Handlers.YafResourceHandler, YAF.Core" />
+```
+
+* * *
+
+Change the Line from....
+
+```xml
+<add verb="GET" path="Resource.ashx" type="YAF.YafResourceHandler, YAF" />
+```
+
+to
+
+```xml
+<add verb="GET" path="Resource.ashx" type="YAF.Core.Handlers.YafResourceHandler, YAF.Core" />
+```
+
+* * *
+
+Change the Line from....
+
+```xml
+<add namespace="YAF.Controls" />
+```
+
+to
+
+```xml
+<add namespace="YAF.Web.Controls" />
+```
+
+* * *
+
+Change the Line from....
+
+```xml
+ <add tagPrefix="YAF" namespace="YAF.Controls" assembly="YAF.Controls" />
+```
+
+to
+
+```xml
+ <add tagPrefix="YAF" namespace="YAF.Web.Controls" assembly="YAF.Web" />
+```
+
+***
 
 ### STEP 5. UPGRADE Wizard:
 
