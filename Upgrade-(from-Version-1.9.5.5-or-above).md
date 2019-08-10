@@ -128,6 +128,10 @@ to
  <add tagPrefix="YAF" namespace="YAF.Web.Controls" assembly="YAF.Web" />
 ```
 
+Remove line...
+```xml
+<add tagPrefix="YAF" namespace="YAF.Controls.Statistics" assembly="YAF.Controls"/>
+```
 * * *
 
 **How to merging Web.Config Files:**
