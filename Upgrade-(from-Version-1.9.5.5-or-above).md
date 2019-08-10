@@ -128,9 +128,27 @@ to
  <add tagPrefix="YAF" namespace="YAF.Web.Controls" assembly="YAF.Web" />
 ```
 
+* * *
+
 Remove line...
 ```xml
 <add tagPrefix="YAF" namespace="YAF.Controls.Statistics" assembly="YAF.Controls"/>
+```
+* * *
+
+Add the node...
+```xml
+</system.web>
+  <runtime>
+    <assemblyBinding xmlns="urn:schemas-microsoft-com:asm.v1">
+      <probing privatePath="bin;" />
+      <dependentAssembly>
+        <assemblyIdentity name="Newtonsoft.Json" publicKeyToken="30ad4fe6b2a6aeed" />
+        <bindingRedirect oldVersion="0.0.0.0-9.0.0.0" newVersion="12.0.0.0" />
+      </dependentAssembly>
+    </assemblyBinding>
+  </runtime>
+  <system.webServer>
 ```
 * * *
 
