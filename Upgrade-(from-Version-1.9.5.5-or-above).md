@@ -105,6 +105,19 @@ to
 Change the Line from....
 
 ```xml
+<add namespace="YAF.Classes" />
+```
+
+to
+
+```xml
+<add namespace="YAF.Configuration" />
+```
+* * *
+
+Change the Line from....
+
+```xml
 <add namespace="YAF.Controls" />
 ```
 
