@@ -10,7 +10,8 @@ Otherwise you need to get an account first, or try the [Free Trial](http://www.w
 3. The next step involves setting the configuration of the installation.   Choose carefully as these values are not easy to change or undo.     
 
     * Select the URL for your site. - This will be pre-pended to .azurewebsites.net to form the URL for the installation [free sites cannot have a 'proper' domain, and will only be available on this domain].
-    * Select **Create a new SQL Database** (this will create a new Azure SQL Database for you).   
+    * Select **Create a new SQL Database** (this will create a new Azure SQL Database for you).
+    * Select Standard DB not Basic DB   
     * Choose the Azure location you wish your site and database to be created in
     * Select which Azure Subscription you wish to use. 
 
