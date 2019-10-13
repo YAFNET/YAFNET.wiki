@@ -1,26 +1,23 @@
 * Written in C# ASP.NET (Microsoft .NET Framework v4.7.2 and above)
 * Microsoft SQL Server 2012 database
-* Uses AJAX and jQuery for controls
-* Source available under Apache 
-
-### Main Functions
- 
-* Forum
-* Instant Chat System with Fly out
-* Individual user graphic "Album" system with automatic thumbnails feature
-* Polls
+* Source available under Apache
+* Free 
 
 ### General Features
  
+* Forum
+* Individual user graphic "Album" system with automatic thumbnails feature
+* Polls
 * Timestamps are displayed in relative Time that refreshes automatically
 * Multilingual support (also for RTL languages)
 * Unicode (UTF-8) encoding
 * RSS & Atom Feeds for all Pages (e.g. Forums, Topics, Active Discussion)
 * Daily Email Digest
 * Multiple Languages Supported
-* Available as stand-alone application, DotNetNuke and Rainbow Portal Module
+* Available as stand-alone application, DNN Module and Sample Web Forms Application
 * Stable and Secure
-* Great Performance - Even for forums with a large numbers of users and posts,
+* Great Performance - Even for forums with a large numbers of users and posts
+* Instant Full text Search
 
 ### Search Engine Optimization (SEO)
 
@@ -35,10 +32,10 @@
 
 ### Member Management
  
-* True ASP.NET Membership/Role/Profile Provider support -- no depedancies.
+* True ASP.NET Membership/Role/Profile Provider support -- no dependencies.
 * user system with unlimited roles and permissions
 * Rank System (with Rank Images)
-* Group/Role specific features including: Colors, Private Message limitions and signature limitions.
+* Group/Role specific features including: Colors, Private Message- and signature limitations.
 * Login via Username/Display Name/Email and Password
 
 ### Security
@@ -48,11 +45,14 @@
 * SSL Compatible
 * Captcha (Integrated Support for reCaptcha)
 * Email Verification
-* IP Banning and user "kill" system.
+* IP/Email/User Name Banning (Black lists)
 * Bad Word Replacement System
-* SPAM Protection
+
+### SPAM Protection
 * Full support for the Akismet Anti-spam Service for filtering spam messages
-* Full support for the BlogSpam.net Blog & Forum SPAM Detection Service
+* Block Spam Messages and users via Spam Words when trying to post spam content
+* Automatically reject Bots During registration via StopForumSpam.com
+* Automatically reject Bots During registration via BotScout.com
 
 ### Flexibility
  
@@ -61,7 +61,6 @@
 * Custom "BBCode" extension system allowing adding of community features.
 * URL Rewriting
 * Completely Localization (With Integrated Language Editor)
-* Custom "BBCode" extension system
 
 ### Standards Compliance
 
@@ -71,15 +70,14 @@
 ### Editors
  
 * Supports common "Rich Text Editors"
-* CKEditor included as an option.
+* CKEditor included as an option (HTML and BBCode Mode)
 * TinyMCE included as an option.
 * Users can choose between Editor HTML and BBCode Editor.
 
 ### Forums
  
-* Unlimited number of categories & forums
-* Sub Forums
-* Per forum moderators and permissions
+* Unlimited number of categories, forums and sub forums per board
+* Permissions can be set per Roles (Groups) or individual Users
 
 ### Topics
 
@@ -91,10 +89,12 @@
 * Tools to Manage Topics - Edit, Delete, Move, etc.
 * Subscribe the Topic via Atom or RSS Feed
 * Topic Timestamps are displayed in relative Time e.g. "4 minutes ago"
-* Predefined Statuses can be assigned to topics
+* Topic Starter can mark a reply as As Answer
+* Show similar topic titles
 
 ### Posting & Community
 
+* Supports Unicode Emoji              
 * Supports all Common BBCodes
 * Supports Custom BBCodes
 * Supports HTML in post
@@ -109,6 +109,8 @@
 * User post count
 * Thank System
 * Post Timestamps are displayed in relative Time e.g. "4 minutes ago"
+* On-Site Notifications when a user get mentioned or Quoted in a Message
+* Automatically save message draft
 
 ### Member Features
 
@@ -116,13 +118,14 @@
 * Member List (With Search)
 * Optional - Member Theme selection
 * Private Messaging
-* Buddy List
+* Friends List
 * Who's Online
 * Member Signatures
 * Favorite Topics List
 * User Albums
 * Reputation System with unique Reputation Bar
 * User Read Tracking
+* User Info Hover cards
 
 ### Avatar Options
  
@@ -144,6 +147,7 @@
 
 * Multiple attachments and file types (types defined by Admin)
 * Storage type options for attachments (database or file system)
+* Images can be directly attached to a message, via Drag & Drop in the Editor
 
 ### User Settings
 
@@ -164,7 +168,6 @@
 ### Task Manager
 
 * Prune Topics
-* Attachment Management
 * Private Messages Management
 * Event Log
 * Restart Application
