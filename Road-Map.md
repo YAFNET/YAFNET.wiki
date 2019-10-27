@@ -5,4 +5,4 @@ On this Page You find an Overview of what new features will be included in the N
 * Topic Tagging Feature
 * Custom Profile Properties
 * Set Visibility for Profile Properties
-* Move localization for help, admin, install, etc. into separate files.
+* Move localization for help, admin, etc. into separate files.
