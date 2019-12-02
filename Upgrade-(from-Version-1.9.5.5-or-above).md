@@ -167,8 +167,6 @@ Add the node...
 1.  A tip to merge web.config files is to download both of them, then use a merge program to combine. WinMerge is a free and excellent merge program which you can download here:
 [http://www.winmerge.org/](http://www.winmerge.org/)
 
-**WARNING:**  If you use a custom Forum Logo Image don't override the forumlogo.jpg in the root folder
-
 * * *
 
 ### STEP 5. UPGRADE Wizard
