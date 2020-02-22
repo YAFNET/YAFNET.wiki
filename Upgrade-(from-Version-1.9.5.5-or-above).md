@@ -80,7 +80,7 @@ to
 
 ```xml
 <add name="YafHandler" preCondition="integratedMode" verb="GET" path="Resource.ashx"
-           type="YAF.Core.Handlers.YafResourceHandler, YAF.Core" />
+           type="YAF.Core.Handlers.ResourceHandler, YAF.Core" />
 ```
 
 * * *
@@ -94,7 +94,7 @@ Change the Line from....
 to
 
 ```xml
-<add verb="GET" path="Resource.ashx" type="YAF.Core.Handlers.YafResourceHandler, YAF.Core" />
+<add verb="GET" path="Resource.ashx" type="YAF.Core.Handlers.ResourceHandler, YAF.Core" />
 ```
 
 * * *
