@@ -1,4 +1,4 @@
-# Upgrade from Version 1.9.5.5 (or above) to YAF.NET v2.30 (or newer)
+# Upgrade from Version 1.9.5.5 (or above) to YAF.NET v2.31x (or newer)
 
 ### STEP 1. BACKUP
 
@@ -40,31 +40,15 @@ Please follow these important directions:
 Change the Line from....
 
 ```xml
-<section name="rewriter"
-             type="YAF.UrlRewriter.Configuration.RewriterConfigurationSectionHandler, YAF.UrlRewriter"
-             requirePermission="false" />
-```
-
-to
-
-```xml
-<section name="rewriter"
-             type="YAF.UrlRewriter.Configuration.RewriterConfigurationSectionHandler, YAF.UrlRewriter"
-             requirePermission="false" />
-```
-
-* * *
-
-Change the Line from....
-
-```xml
 <add name="UrlRewriter" type="Intelligencia.UrlRewriter.RewriterHttpModule,Intelligencia.UrlRewriter" />
 ```
 
 to
 
 ```xml
-<add name="UrlRewriter" type="YAF.UrlRewriter.RewriterHttpModule,YAF.UrlRewriter" />
+<section name="rewriter"
+             type="YAF.UrlRewriter.Configuration.RewriterConfigurationSectionHandler, YAF.UrlRewriter"
+             requirePermission="false" />
 ```
 
 * * *
