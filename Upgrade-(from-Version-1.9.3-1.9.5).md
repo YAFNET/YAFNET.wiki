@@ -235,6 +235,52 @@ to
 
 ***
 
+Change the Line from....
+
+```xml
+ <probing privatePath="bin;" />
+```
+
+to
+
+```xml
+  <probing privatePath="bin;bin\languages" />
+```
+
+* * *
+```xml
+ <handlers>
+            <add name="YafHandler" preCondition="integratedMode" verb="GET" path="Resource.ashx" type="YAF.Core.Handlers.YafResourceHandler, YAF.Core" />
+          <add name="YafHandler" preCondition="integratedMode"
+               verb="GET"
+               path="Resource.ashx"
+               type="YAF.Core.Handlers.ResourceHandler, YAF.Core" />
+        </handlers>
+```
+
+to
+
+```xml
+  <handlers>
+            <add name="YafHandler" preCondition="integratedMode" verb="GET" path="Resource.ashx" type="YAF.Core.Handlers.YafResourceHandler, YAF.Core" />
+          <add name="YafHandler" preCondition="integratedMode"
+               verb="GET"
+               path="Resource.ashx"
+               type="YAF.Core.Handlers.ResourceHandler, YAF.Core" />
+          <add name="YafSitemapHandler"
+               path="Sitemap.xml" verb="*"
+               type="YAF.Core.Handlers.SiteMapHandler, YAF.Core"
+               preCondition="integratedMode" />
+          <add name="FileUploader"
+               path="FileUploader.ashx"
+               verb="*"
+               type="YAF.Core.Handlers.FileUploader, YAF.Core"
+               preCondition="integratedMode" />
+        </handlers>
+```
+
+* * *
+
 ### STEP 5. UPGRADE Wizard:
 
 1.  Open the file &lt;YAF.AppRoot>install/default.aspx on your web site. If you are testing on your local computer, under a directory called YetAnotherForum.Net, the address should be:
