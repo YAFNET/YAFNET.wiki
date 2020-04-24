@@ -146,6 +146,55 @@ Add the node...
 ```
 * * *
 
+Change the Line from....
+
+```xml
+ <probing privatePath="bin;" />
+```
+
+to
+
+```xml
+  <probing privatePath="bin;bin\languages" />
+```
+
+* * *
+
+Change the Line from....
+
+```xml
+ <handlers>
+            <add name="YafHandler" preCondition="integratedMode" verb="GET" path="Resource.ashx" type="YAF.Core.Handlers.YafResourceHandler, YAF.Core" />
+          <add name="YafHandler" preCondition="integratedMode"
+               verb="GET"
+               path="Resource.ashx"
+               type="YAF.Core.Handlers.ResourceHandler, YAF.Core" />
+        </handlers>
+```
+
+to
+
+```xml
+  <handlers>
+            <add name="YafHandler" preCondition="integratedMode" verb="GET" path="Resource.ashx" type="YAF.Core.Handlers.YafResourceHandler, YAF.Core" />
+          <add name="YafHandler" preCondition="integratedMode"
+               verb="GET"
+               path="Resource.ashx"
+               type="YAF.Core.Handlers.ResourceHandler, YAF.Core" />
+          <add name="YafSitemapHandler"
+               path="Sitemap.xml" verb="*"
+               type="YAF.Core.Handlers.SiteMapHandler, YAF.Core"
+               preCondition="integratedMode" />
+          <add name="FileUploader"
+               path="FileUploader.ashx"
+               verb="*"
+               type="YAF.Core.Handlers.FileUploader, YAF.Core"
+               preCondition="integratedMode" />
+        </handlers>
+```
+
+* * *
+
 **How to merging Web.Config Files:**
 
 1.  A tip to merge web.config files is to download both of them, then use a merge program to combine. WinMerge is a free and excellent merge program which you can download here:
