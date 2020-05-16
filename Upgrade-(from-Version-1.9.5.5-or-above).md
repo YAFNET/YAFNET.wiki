@@ -158,6 +158,16 @@ to
   <probing privatePath="bin;bin\languages" />
 ```
 
+```xml
+<add name="YafTaskModule" type="YAF.Core.YafTaskModule, YAF.Core" />
+```
+
+to
+
+```xml
+  <add name="YafTaskModule" type="YAF.Core.TaskModule, YAF.Core" />
+```
+
 * * *
 
 Change the Line from....
