@@ -279,6 +279,18 @@ to
         </handlers>
 ```
 
+Change the Line from....
+
+```xml
+<add name="YafTaskModule" type="YAF.Core.YafTaskModule, YAF.Core" />
+```
+
+to
+
+```xml
+  <add name="YafTaskModule" type="YAF.Core.TaskModule, YAF.Core" />
+```
+
 * * *
 
 ### STEP 5. UPGRADE Wizard:
