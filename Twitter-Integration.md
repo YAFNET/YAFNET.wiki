@@ -1,4 +1,4 @@
-To Enable Twitter Single Sign On Integration in YAF.NET (2.00 or higher is required)...
+To Enable Twitter Single Sign On Integration in YAF.NET (3.00 or higher is required)...
 
 * You need to Enable "Enable Single Sign On" in the Host Settings of your Forum. 
 * And you need an Twitter Application for your website.
@@ -6,12 +6,12 @@ To Enable Twitter Single Sign On Integration in YAF.NET (2.00 or higher is requi
 ### Register your Website on Twitter.com
 Everything you need to know can be found on the Twitter Developers Portal (Of Course you need an Twitter Account)
 
-1. Go to https://dev.twitter.com/apps
-2. Click on "Create a new application"
-3. Completly Fill Out the "Application details" Form. Do not forget to Define the Callback URL, you can enter anything you want it will be automatically replaced by YAF.NET
-4. In the Application Settings the Application Type needs to be set to "Read and Write"
-5. After your Application is created your Consumer Key/Secret are created, which are needed for YAF.NET.
-6. The Consumer Key/Secret needs to be entered in the app.config in your Forum
+1. Navigate to [https://apps.twitter.com/](https://apps.twitter.com/) and sign in 
+2. Select **Create an app**. Fill out the **App name**, **Application description** and public **Website URI** (this can be temporary until you register the domain name)
+3. Check the box next to **Enable Sign in with Twitter**
+4. Go to the **Permissions** tab, click the Edit button and check the box next to **Request email address from users**.
+5. Enter your development URI with /signin-twitter appended into the Callback URLs field (for example: https://yourdomain.com/signin-twitter). The Twitter authentication scheme configured later in this sample will automatically handle requests at /signin-twitter route to implement the OAuth flow.
+6. Fill out the rest of the form and select **Create**. New application details are displayed:
 
 `
 <add key="YAF.TwitterConsumerKey" value="XXXX" />
@@ -25,4 +25,3 @@ When Everything is setup correctly a "Login with Twitter" Button should occur on
 
 ### Login for Users
 * Users are able to Register/Login with Twitter
-* Users can connect an existing Forum account with Twitter
