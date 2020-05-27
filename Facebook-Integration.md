@@ -1,4 +1,4 @@
-To Enable Facebook Single Sign On Integration in YAF.NET (2.00 or higher is required)...
+To Enable Facebook Single Sign On Integration in YAF.NET (3.00 or higher is required)...
 
 * You need to Enable **Enable Single Sign On** in the Host Settings of your Forum. 
 * And you need an Facebook Application for your website.
@@ -30,4 +30,3 @@ When Everything is setup correctly a "Login with Facebook" Button should occur o
 
 ### Login for Users
 * Users are able to Register/Login with Facebook
-* Users can connect an existing Forum account with Facebook
