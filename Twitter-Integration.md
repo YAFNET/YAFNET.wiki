@@ -12,7 +12,7 @@ Everything you need to know can be found on the Twitter Developers Portal (Of Co
 4. Go to the **Permissions** tab, click the Edit button and check the box next to **Request email address from users**.
 5. Enter your development URI with /signin-twitter appended into the Callback URLs field (for example: https://yourdomain.com/signin-twitter). The Twitter authentication scheme configured later in this sample will automatically handle requests at /signin-twitter route to implement the OAuth flow.
 6. Fill out the rest of the form and select **Create**. New application details are displayed:
-
+7. Store the ConsumerKey and ConsumerSecret in the app.config..
 `
 <add key="YAF.TwitterConsumerKey" value="XXXX" />
 `
