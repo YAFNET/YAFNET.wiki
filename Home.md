@@ -1,7 +1,5 @@
 # YAF.NET Documentation
 
-_This section is currently in transition. Please bear with us during the transition._
-
 ## Information
 * [About YAF.NET](https://github.com/YAFNET/YAFNET/wiki/About-YAF.NET)
 * [YAF.NET Features](https://github.com/YAFNET/YAFNET/wiki/YAF.NET-Features)
