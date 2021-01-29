@@ -19,6 +19,7 @@
 * [Setup a Private Forum (Admin has to approve new Users)](https://github.com/YAFNET/YAFNET/wiki/Setup-a-Private-Forum---Admin-has-to-approve-new-Users)
 * [Troubleshooting Common IIS Issues](http://johnnycode.com/2013/05/28/troubleshooting-common-iis-issues)
 * [Protect YAF.NET against Spam BOTS](https://github.com/YAFNET/YAFNET/wiki/Protect-YAF.NET-against-Spam-BOTS)
+* [Change Board Logo](https://github.com/YAFNET/YAFNET/wiki/change-board-logo)
  
 ## Single Sign On (SSO) Integration
 To allow Users to Sign On to your Website you can add...
