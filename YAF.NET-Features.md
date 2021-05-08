@@ -1,4 +1,4 @@
-* Written in C# ASP.NET (Microsoft .NET Framework v4.7.2 and above)
+* Written in C# ASP.NET (Microsoft .NET Framework v4.8 and above)
 * Microsoft SQL Server 2012 database
 * Source available under Apache
 * Free 
