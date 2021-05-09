@@ -11,9 +11,7 @@
 * [YAF.NET Integration in to an existing ASP.NET Application](https://github.com/YAFNET/YAFNET/wiki/YAF.NET-Integration-in-to-an-existing-ASP.NET-Application)
 
 ## Upgrade
-* [Upgrade versions 1.9.1.8 (or earlier) to Version 2.30 (or newer)](https://github.com/YAFNET/YAFNET/wiki/Upgrade-(from-Version-1.9.1.8-or-earlier))
-* [Upgrade versions between 1.9.3.0-1.9.5.0 to Version 2.30 (or newer)](https://github.com/YAFNET/YAFNET/wiki/Upgrade-(from-Version-1.9.3-1.9.5))
-* [Upgrade versions 1.9.5.5 (and later) to Version 2.30 (or newer)](https://github.com/YAFNET/YAFNET/wiki/Upgrade-(from-Version-1.9.5.5-or-above))
+* [Upgrade to YAF.NET v3.00 (or newer)](https://github.com/YAFNET/YAFNET/wiki/Upgrade-to-YAF.NET-v3.00-(or-newer)))
 
 ## Configuration
 * [Setup a Private Forum (Admin has to approve new Users)](https://github.com/YAFNET/YAFNET/wiki/Setup-a-Private-Forum---Admin-has-to-approve-new-Users)
