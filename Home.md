@@ -11,6 +11,7 @@
 * [YAF.NET Integration in to an existing ASP.NET Application](https://github.com/YAFNET/YAFNET/wiki/YAF.NET-Integration-in-to-an-existing-ASP.NET-Application)
 
 ## Upgrade
+* [Upgrade to YAF.NET v2.31.15](https://github.com/YAFNET/YAFNET/wiki/Upgrade-(from-Version-1.9.5.5-or-above))
 * [Upgrade to YAF.NET v3.00 (or newer)](https://github.com/YAFNET/YAFNET/wiki/Upgrade-to-YAF.NET-v3.00-(or-newer))
 
 ## Configuration
