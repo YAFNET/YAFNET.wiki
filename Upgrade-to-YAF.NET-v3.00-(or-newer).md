@@ -135,6 +135,7 @@ Add the node...
         <assemblyIdentity name="System.Memory" culture="neutral" publicKeyToken="cc7b13ffcd2ddd51" />
         <bindingRedirect oldVersion="0.0.0.0-4.0.1.1" newVersion="4.0.1.1" />
       </dependentAssembly>
+    </assemblyBinding>
   </runtime>
   <system.webServer>
 ```
@@ -162,7 +163,7 @@ Remove line....
  <add name="TaskModule" type="YAF.Core.TaskModule, YAF.Core" preCondition="managedHandler" />
 ```
 
-* * *Remove line....
+Remove line....
 
 ```xml
  <add namespace="YAF.Utils" />
