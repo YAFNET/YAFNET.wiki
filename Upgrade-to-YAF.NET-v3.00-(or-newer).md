@@ -169,6 +169,45 @@ Remove line....
  <add namespace="YAF.Utils" />
 ```
 
+Remove...
+
+```xml
+<authentication mode="Forms">
+      <forms name=".YAFNET_Authentication" protection="All" timeout="43200" cookieless="UseCookies" />
+    </authentication>
+```
+
+**IMPORTANT Membership Migration**
+The Membership settings need to me transferred to The appSettings section in the app.config.
+
+The line ...
+```xml
+<membership defaultProvider="YafMembershipProvider" hashAlgorithmType="SHA1">
+```
+
+will be in the app.config
+```xml
+<add key="YAF.LegacyMembershipHashAlgorithmType" value="SHA1" />
+```
+
+and
+
+```xml
+<add connectionStringName="yafnet" applicationName="YAF.NET" name="YafMembershipProvider"
+             requiresUniqueEmail="true" hashCase="Upper" hashHex="true" type="YAF.Providers.Membership.YafMembershipProvider"
+             enablePasswordReset="true" useSalt="true" requiresQuestionAndAnswer="false"
+             />
+```
+
+will be in the app.config
+```xml
+ <add key="YAF.LegacyMembershipPasswordFormat" value="Hashed" />
+  <add key="YAF.LegacyMembershipHashCase" value="Upper" />
+  <add key="YAF.LegacyMembershipHashHex" value="true" />
+```
+
+After that Remove the entire Membership Node.
+
 * * *
 
 ### STEP 5. UPGRADE Wizard
