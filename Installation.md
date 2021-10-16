@@ -3,10 +3,8 @@
 Make sure your server / Host has the following requirements:
 
 **Minimum Version Supported**
-* Windows 2008 R2 Server (or above)
 * IIS 7.0 (or above)
 * ASP.NET .NET Framework 4.8
-* SQL Server 2012 (or above)
 
 ### STEP 1. UNZIP
 
