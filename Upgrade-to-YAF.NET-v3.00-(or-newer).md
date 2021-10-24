@@ -38,17 +38,10 @@ Please follow these important directions:
 Remove the node....
 
 ```xml
- <roleManager enabled="true" defaultProvider="YafRoleProvider">
-      <providers>
-        <clear />
-        <!-- YAF's ASP.NET Role Provider is designed to work a bit better with YAF.NET options, but is by no means required.
-             But, you will not be able to switch providers after installing your forum. -->
-        <add name="YafRoleProvider" applicationName="YetAnotherForum" connectionStringName="yafnet"
-                     type="YAF.Providers.Roles.YafRoleProvider" />
-        <!-- Uncomment and set as default if you want to use use the built-in ASP.NET role provider. -->
-        <!--<add name="AspNetSqlRoleProvider" applicationName="YetAnotherForum" connectionStringName="yafnet"
-                     type="System.Web.Security.SqlRoleProvider" />-->
-      </providers>
+ <roleManager ....>
+  <providers>
+     ...
+  </providers>
     </roleManager>
 ```
 
@@ -57,28 +50,14 @@ Remove the node....
 Remove the node....
 
 ```xml
- <profile enabled="true" defaultProvider="YafProfileProvider" inherits="YAF.Utils.UserProfile">
-      <providers>
-        <clear />
-        <!-- YAF's ASP.NET Profile Provider is designed to work a bit better with YAF.NET options, but is by no means required.
-             But, you will not be able to switch providers after installing your forum. -->
-        <add name="YafProfileProvider" applicationName="YetAnotherForum" connectionStringName="yafnet"
-             type="YAF.Providers.Profile.YafProfileProvider" />
-        <!-- Uncomment and set as default if you want to use use the built-in ASP.NET profile provider. -->
-        <!--<add name="AspNetSqlProfileProvider" applicationName="YetAnotherForum" connectionStringName="yafnet"
-                     type="System.Web.Profile.SqlProfileProvider" />-->
-      </providers>
+ <profile ...>
+    <providers>
+    ...
+    </providers>
+ </profile>
+      
 ```
 
-* * *
-
-* * *
-
-Change the default membership provider to  *YafMembershipProvider* ....
-
-```xml
-<membership defaultProvider="YafMembershipProvider"
-```
 * * *
 
 Add the node...
