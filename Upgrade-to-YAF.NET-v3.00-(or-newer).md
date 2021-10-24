@@ -28,7 +28,7 @@
 
 ### STEP 3. UNZIP
 
-1.  Unzip the file structure YAF-vX.X.X.X-Upgrade ZIP archive to the folder you want to run YAF to run inside. The YAF \Bin directory **must** be in your application root.
+1.  Unzip the file structure YAF-vX.X.X-Upgrade ZIP archive to the folder you want to run YAF to run inside. The YAF \Bin directory **must** be in your application root.
 * * *
 
 ### STEP 4. Update the Web.config
@@ -71,18 +71,6 @@ Remove the node....
 ```
 
 * * *
-
-Change the Line from....
-
-```xml
-type="YAF.Providers.Membership.YafMembershipProvider"
-```
-
-to
-
-```xml
-type="YAF.Core.Membership.YafMembershipProvider"
-```
 
 * * *
 
