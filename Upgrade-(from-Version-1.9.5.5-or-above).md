@@ -40,7 +40,7 @@ Please follow these important directions:
 Change the Line from....
 
 ```xml
-<add name="UrlRewriter" type="Intelligencia.UrlRewriter.RewriterHttpModule,Intelligencia.UrlRewriter" />
+<section name="rewriter" type="Intelligencia.UrlRewriter.Configuration.RewriterConfigurationSectionHandler, Intelligencia.UrlRewriter" requirePermission="false" />
 ```
 
 to
@@ -49,6 +49,35 @@ to
 <section name="rewriter"
              type="YAF.UrlRewriter.Configuration.RewriterConfigurationSectionHandler, YAF.UrlRewriter"
              requirePermission="false" />
+```
+
+* * *
+
+Change the Line from....
+
+```xml
+<add name="UrlRewriter" type="Intelligencia.UrlRewriter.RewriterHttpModule,Intelligencia.UrlRewriter" preCondition="managedHandler" />
+```
+
+to
+
+```xml
+<add name="UrlRewriter" type="YAF.UrlRewriter.RewriterHttpModule,YAF.UrlRewriter" />
+```
+
+* * *
+
+Change the Line from....
+
+```xml
+<add name="UrlRewriter" type="Intelligencia.UrlRewriter.RewriterHttpModule,Intelligencia.UrlRewriter" preCondition="managedHandler" />
+```
+
+to
+
+```xml
+<add name="UrlRewriter" type="YAF.UrlRewriter.RewriterHttpModule,YAF.UrlRewriter"
+           preCondition="managedHandler" />
 ```
 
 * * *
