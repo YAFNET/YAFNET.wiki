@@ -30,14 +30,16 @@
 
 ### STEP 3. UNZIP
 
-1.  Unzip the file structure YAF-vX.X.X.X-Upgrade ZIP archive to the folder you want to run YAF to run inside. The YAF \Bin directory **must** be in your application root.
+1.  Unzip the file structure YAF-vX.X.X-Upgrade ZIP archive to the folder you want to run YAF to run inside. The YAF \Bin directory **must** be in your application root.
 ***
 
 ### STEP 4. UPGRADE - The WEB.CONFIG FILE
 
 Please follow these important directions:
 
-1. You need to MERGE the v1.9.1.upgrade.web.config with your web.config file, or if you unsure rename the v1.9.1.upgrade.web.config to web.config and replace it in the application folder
+1. You need to Migrate your web.config You Can do that with our Migration Tool...
+[https://yetanotherforum.net/MigrationTool](https://yetanotherforum.net/MigrationTool)
+
 2. Copy the the configs\db.config to the same folder as the web.config you need to modify the connection string in the db.config. Previously that connection string was set in the yafnet.config under..
 
 ```xml
