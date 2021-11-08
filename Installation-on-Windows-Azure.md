@@ -35,7 +35,7 @@ Otherwise you need to get an account first, or try the [Free Trial](http://www.w
 ### STEP 2. UNZIP and Copy Files to Server
 
 1. The first step after downloading the YAF-Install Package is to Unzip the Archive to any folder you want.
-2. You need to rename the file **recommended-azure.web.config** to **web.config**. 
+2. You need to rename the file **recommended.web.config** to **web.config**. 
 Warning: DO NOT edit the web.config unless you know what you're doing.
 3. Open the file web.config and visit our Support Site to...
 
