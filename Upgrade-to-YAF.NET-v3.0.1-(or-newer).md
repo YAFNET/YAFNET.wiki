@@ -34,6 +34,8 @@
 Migrate your web.config You Can do that with our Migration Tool...
 [https://yetanotherforum.net/MigrationTool](https://yetanotherforum.net/MigrationTool)
 
+[https://github.com/YAFNET/YAFNET/wiki/Web.Config-changes-from-2.30.16-to-3.0.1](https://github.com/YAFNET/YAFNET/wiki/Web.Config-changes-from-2.30.16-to-3.0.1)
+
 * * *
 
 ### STEP 5. UPGRADE Wizard
