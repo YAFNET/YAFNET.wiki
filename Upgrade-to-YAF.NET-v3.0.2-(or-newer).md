@@ -11,11 +11,13 @@
 
 * _\bin_
 * _\controls_
+* _\Content_
 * _\editors_
 * _\install_
 * _\languages_
 * _\pages_
 * _\resources_
+* _\Scripts_
 * _\themes_
 
 **WARNING:** 
