@@ -7,7 +7,6 @@
 
 ## Installation
 * [Installation](https://github.com/YAFNET/YAFNET/wiki/Installation)
-* [Installation on Windows Azure](https://github.com/YAFNET/YAFNET/wiki/Installation-on-Windows-Azure)
 * [YAF.NET Integration in to an existing ASP.NET Application](https://github.com/YAFNET/YAFNET/wiki/YAF.NET-Integration-in-to-an-existing-ASP.NET-Application)
 
 ## Upgrade
