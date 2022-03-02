@@ -38,18 +38,11 @@
 Migrate your web.config You Can do that with our Migration Tool...
 [https://yetanotherforum.net/MigrationTool](https://yetanotherforum.net/MigrationTool)
 
-[List Of Web.Config changes from 2.30.16 to 3.0.2](https://github.com/YAFNET/YAFNET/wiki/Web.Config-changes-from-2.30.16-to-3.0.2)
+[List Of Web.Config changes from 2.30.16 to 3.1.0](https://github.com/YAFNET/YAFNET/wiki/Web.Config-changes-from-2.30.16-to-3.1.0)
 
 * * *
 
-### STEP 5. UPGRADE Wizard
+### STEP 5. Auto UPGRADE
 
-1.  Open the file /install/default.aspx on your web site. If you are testing on your local computer, under a directory called YetAnotherForum.Net, the address should be:
-http://localhost/yetanotherforum.net/install/
-2.  The wizard will guide you through the upgrade process.
-
-_NOTE: The Install Wizard Password can be found in the app.config under_ 
-
-```xml
-<add key="YAF.ConfigPassword" value="XXXXX" />
+1.  When the Application runs after the files are copied to the server, then the Database will be updated automatically.
 ```
