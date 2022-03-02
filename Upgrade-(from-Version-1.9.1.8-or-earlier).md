@@ -56,11 +56,6 @@ that string needs to be entered in the db.config
 
 4. Modify the SMTP settings by entering your mail server information In the mail.config.
 
-**How to merging Web.Config Files:**
-
-1.  A tip to merge web.config files is to download both of them, then use a merge program to combine. WinMerge is a free and excellent merge program which you can download here:
-[http://www.winmerge.org/](http://www.winmerge.org/)
-
 ***
 
 ### STEP 5. Auto UPGRADE
