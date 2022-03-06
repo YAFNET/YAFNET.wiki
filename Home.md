@@ -3,7 +3,6 @@
 ## Information
 * [About YAF.NET](https://github.com/YAFNET/YAFNET/wiki/About-YAF.NET)
 * [YAF.NET Features](https://github.com/YAFNET/YAFNET/wiki/YAF.NET-Features)
-* [Road Map](https://github.com/YAFNET/YAFNET/wiki/Road-Map)
 
 ## Installation
 * [Installation](https://github.com/YAFNET/YAFNET/wiki/Installation)
