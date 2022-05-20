@@ -50,8 +50,13 @@ Copy and paste the generated machine key to your web.config in the &lt;system.we
 
 ### STEP 4b. (OPTIONAL) MODIFY the &quot;appSettings&quot; Section inside the web.config :
 
-1.  By default YAF is designed to be installed at the root application on any IIS web server. If you want YAF to be installed off of the main root in a sub folder, you need to modify the root key. Make sure the files in the /bin directory of the YAF zip file
- are copied to /bin directory on the root of your web server. Then open up the &quot;web.config&quot; and uncomment the **YAF.AppRoot** key. Enter the value as the&nbsp; directory to your forum. Example: If you have install the forum in the directory
+1.  By default YAF is designed to be installed at the root application on any IIS web server. 
+If you want YAF to be installed off of the main root in a sub folder, you need to modify the root key. 
+
+Make sure the files in the /bin directory of the YAF zip file are copied to /bin directory on the root of your web server. 
+
+2. Then open up the &quot;web.config&quot; and uncomment the **YAF.AppRoot** key. 
+3. Enter the value as the&nbsp; directory to your forum. Example: If you have install the forum in the directory
  &quot;/forum/yaf/&quot; you will need to uncomment/add key with name **YAF.AppRoot** and value &quot;/forum/yaf/&quot; to app.config.
 
 ***
