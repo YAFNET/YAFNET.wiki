@@ -38,11 +38,10 @@
 Migrate your web.config You Can do that with our Migration Tool...
 [https://yetanotherforum.net/MigrationTool](https://yetanotherforum.net/MigrationTool)
 
-[List Of Web.Config changes from 2.30.16 to 3.1.13](https://github.com/YAFNET/YAFNET/wiki/Web.Config-changes-from-2.30.16-to-3.1.13)
+[List Of Web.Config changes from 2.30.16 to 3.1.13](https://github.com/YAFNET/YAFNET/wiki/Web.Config-changes-from-2.30.16-to-3.1.15)
 
 * * *
 
 ### STEP 5. Auto UPGRADE
 
 1.  When the Application runs after the files are copied to the server, then the Database will be updated automatically.
-```
