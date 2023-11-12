@@ -4,7 +4,7 @@ Make sure your server / Host has the following requirements:
 
 **Minimum Version Supported**
 * IIS 7.0 (or above)
-* YAF 3.1.x - ASP.NET .NET Framework 4.8.1
+* YAF 3.2.x - ASP.NET .NET Framework 4.8.1
 * YAF 4.x.x - ASP.NET Core (.NET 7)
 
 ### STEP 1. UNZIP
