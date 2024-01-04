@@ -8,23 +8,6 @@ With the following Documentation we will Guide you on how to protect your forum 
 ## Registration 
 The first step to stop spam bots is from detecting them during the registration and block them.
 
-### Captcha
-Captcha's are used to detected if the person who tries to register is really a human and not a BOT, but those days and they can be easily broken by the spam bots. 
-
-So consideer this only as a little step from blocking them. 
-
-YAF.NET has two types of Captcha System, which can be set from within the Host Settings > Features Tab > Captcha Settings > **Enable CAPTCHA/reCAPTCHA for Register**...
-
-1. **Yaf Captcha (Internal Captcha)**
-   
-   This is a really simply captcha, and it's not really recommended to use it.
-
-2. **ReCaptcha** is an external System by Google, to use it you need a for you Site specific reCAPTCHA Site/Secret Key. 
-   
-   You can get one for free from [google.com/recaptcha/](https://www.google.com/recaptcha/)
-
-  ![ReCAPTCHA DEMO](https://www.google.com/recaptcha/intro/images/hero-recaptcha-demo.gif)
-
 ### Detected Bot's automatically
 YAF.NET provides multiple ways of detecting Spam Bots during registration via... 
 
