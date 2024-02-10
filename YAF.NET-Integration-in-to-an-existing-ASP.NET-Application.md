@@ -1,4 +1,4 @@
-If you want to integrate YAF.NET in to an existing Application there is an Sample Application available 
+If you want to integrate YAF.NET in to an existing .NET Framework 4.8.1 Application there is an Sample Application available 
 
 https://github.com/YAFNET/YAF.SampleWebApplication/releases
 
