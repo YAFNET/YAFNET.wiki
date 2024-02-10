@@ -2,8 +2,6 @@ If you want to integrate YAF.NET in to an existing .NET Framework 4.8.1 Applicat
 
 https://github.com/YAFNET/YAF.SampleWebApplication/releases
 
-(Installation wizard password found in app.config)
-
 This Application is a Standard Visual Studio Sample ASP.NET Application, including YAF.NET integrated as Control on a Page.
 
 If you want to manually integrate YAF.NET here is an very quick Guide on how to do it...
