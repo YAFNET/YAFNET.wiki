@@ -7,5 +7,3 @@
 * SQLite
 
 **YAF.NET** is a feature rich communication platform combining an International Open Source community and the Microsoft's technologies. Lead by Ingo Herbote with plenty of help from other users. The YAF.NET project has been going strong since 2003!
-
-![ohloh project badge](https://www.openhub.net/p/yaf/widgets/project_partner_badge?format=gif)
