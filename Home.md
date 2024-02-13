@@ -4,7 +4,7 @@
 * [About YAF.NET](https://github.com/YAFNET/YAFNET/wiki/About-YAF.NET)
 * [YAF.NET Features](https://github.com/YAFNET/YAFNET/wiki/YAF.NET-Features)
 
-## Building
+## Building the Source
 * [Command Line](https://github.com/YAFNET/YAFNET/wiki/Build-with-Command-Line)
 * [Visual Studio](https://github.com/YAFNET/YAFNET/wiki/Build-with-Visual-Studio)
 
