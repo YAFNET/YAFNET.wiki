@@ -5,6 +5,7 @@ Building the YAF.NET v4.x.x Source with Visual Studio...
 1. Visual Studio 2022 or higher
 2. [.NET 8.0 SDK or higher](https://dotnet.microsoft.com/download/visual-studio-sdks)
 3. [Node.js](https://nodejs.org/en/download/current)
+4. [NPM Task Runner](https://marketplace.visualstudio.com/items?itemName=MadsKristensen.NPMTaskRunner)
 
 #### Execution
 
