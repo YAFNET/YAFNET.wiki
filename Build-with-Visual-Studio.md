@@ -14,6 +14,7 @@ Building the YAF.NET Source with Visual Studio...
 ![taskrunner](https://github.com/YAFNET/YAFNET/assets/722575/ee732d52-4440-4973-94cc-6b985f51c4cb)
 
 3. Run the Default Grunt Task to Compile the *JS* and *CSS* Files
+
 ![taskrunner2](https://github.com/YAFNET/YAFNET/assets/722575/a67bd6da-f17f-4a09-a721-c5658f591992)
 
 4. Build the entire solution, or run the Web Project
