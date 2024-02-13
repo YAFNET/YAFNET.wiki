@@ -4,6 +4,10 @@
 * [About YAF.NET](https://github.com/YAFNET/YAFNET/wiki/About-YAF.NET)
 * [YAF.NET Features](https://github.com/YAFNET/YAFNET/wiki/YAF.NET-Features)
 
+## Building
+* [Command Line](https://github.com/YAFNET/YAFNET/wiki/Build-with-Command-Line)
+* [Visual Studio](https://github.com/YAFNET/YAFNET/wiki/Build-with-Visual-Studio)
+
 ## Installation
 * [Installation](https://github.com/YAFNET/YAFNET/wiki/Installation)
 * [YAF.NET Integration in to an existing ASP.NET Application](https://github.com/YAFNET/YAFNET/wiki/YAF.NET-Integration-in-to-an-existing-ASP.NET-Application)
@@ -21,10 +25,6 @@
 To allow Users to Sign On to your Website you can add...
 * [Facebook Integration](https://github.com/YAFNET/YAFNET/wiki/Facebook-Integration)
 * [Google Integration](https://github.com/YAFNET/YAFNET/wiki/Google-Integration)
-
-## Building
-* [Command Line](https://github.com/YAFNET/YAFNET/wiki/Build-with-Command-Line)
-* [Visual Studio](https://github.com/YAFNET/YAFNET/wiki/Build-with-Visual-Studio)
 
 ## Support
 * [Support](https://github.com/YAFNET/YAFNET/wiki/Yet-Another-Forum-Community-Support)
