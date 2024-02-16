@@ -1,6 +1,6 @@
 Building the YAF.NET v4.x.x Source with the command line...
 
-##### Prerequisites
+##### Pre-Requisites
 
 1. [.NET 8.0 SDK or higher](https://dotnet.microsoft.com/download/visual-studio-sdks)
 2. [Node.js](https://nodejs.org/en/download/current)
