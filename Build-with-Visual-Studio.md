@@ -1,6 +1,6 @@
 Building the YAF.NET v4.x.x Source with Visual Studio...
 
-#### Prerequisites
+#### Pre-Requisites
 
 1. Visual Studio 2022 or higher
 2. [.NET 8.0 SDK or higher](https://dotnet.microsoft.com/download/visual-studio-sdks)
