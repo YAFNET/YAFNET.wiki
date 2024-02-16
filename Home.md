@@ -10,6 +10,9 @@
 
 ## Installation
 * [Installation YAF.NET v3.x.x](https://github.com/YAFNET/YAFNET/wiki/Installation-YAF.NET-v3.x.x)
+* [Installation YAF.NET v4.x.x](https://github.com/YAFNET/YAFNET/wiki/Installation-YAF.NET-v4.x.x)
+
+## Integration
 * [YAF.NET Integration in to an existing ASP.NET Application](https://github.com/YAFNET/YAFNET/wiki/YAF.NET-Integration-in-to-an-existing-ASP.NET-Application)
 
 ## Upgrade
