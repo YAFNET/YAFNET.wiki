@@ -5,10 +5,11 @@
 * [YAF.NET Features](https://github.com/YAFNET/YAFNET/wiki/YAF.NET-Features)
 
 ## Building the Source
-### Build with Command Line
+#### Build with Command Line
 * [YAF.NET v4](https://github.com/YAFNET/YAFNET/wiki/Build-with-Command-Line)
 * [YAF.NET v3](https://github.com/YAFNET/YAFNET/wiki/Build-with-Command-Line-(YAF-v3))
 
+####  Build with Visual Studio
 * [Visual Studio](https://github.com/YAFNET/YAFNET/wiki/Build-with-Visual-Studio)
 
 ## Installation
