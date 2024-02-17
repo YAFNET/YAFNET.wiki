@@ -146,4 +146,10 @@ https://raw.githubusercontent.com/YAFNET/YAF.SampleWebApplication/master/YAF.Sam
 > grunt
 ```
 
+Now the Forum is ready and you can add a link to your `_Layout.cshtml`
 
+``` csharp
+ <li class="nav-item">
+     <a class="nav-link" asp-area="Forums" asp-page="/Index">Forums</a>
+ </li>
+```
