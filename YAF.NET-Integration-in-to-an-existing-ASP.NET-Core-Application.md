@@ -43,6 +43,12 @@ If you want to manually integrate YAF.NET here is an very quick Guide on how to 
 > dotnet add package YAFNET.Data.Sqlite
 ```
 
+You also need the following packages
+
+* Microsoft.AspNetCore.Identity.UI
+* Microsoft.AspNetCore.Authentication.Facebook
+* Microsoft.AspNetCore.Authentication.Google
+
 ## Getting Started
 
 ### Program.cs
@@ -112,40 +118,32 @@ public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
 }
 ```
 
+## Import Pages and Static Files (css, images, js files)
+To automatically download and import all pages and static files you can use npm and grunt. 
 
+1. By Downloading and importing the GruntFile and package.json from... 
 
-1. Create subdirectory **/forum/** in the root of your application.
+https://raw.githubusercontent.com/YAFNET/YAF.SampleWebApplication/master/YAF.SampleApp/Gruntfile.js
+https://raw.githubusercontent.com/YAFNET/YAF.SampleWebApplication/master/YAF.SampleApp/package.json
 
-Into this directory copy all YAF.NET Files and folders, **EXCEPT**...
-* App_Browsers
-* bin
-* and all the .config files
+2. Place it in the website root folder
 
-2. Copy the folders (above) into the root of your the application. 
+3. Install the npm packages 
 
-3. Modify the .config files and copy them to the application root directory (see below)
-* **web.config:** merge the 'recommended' web.config with your existing web.config. 
-* **app.config:** Set the **YAF.FileRoot**, **YAF.AppRoot** and **YAF.BaseUrlMask**. The rest should be handled by the setup application when you browse the site the first time.
-
-```xml
-<add key="YAF.FileRoot" value="~/forum"/>
-```
-```xml
-<add key="YAF.AppRoot" value="~/forum" />
+```cmd
+> npm install
 ```
 
-4. If you want the forum in your own page (e.g., masterpage) then create a page with inside the forum directory:
+4. Runt the Grunt task `upgradeYAF` to import all YAF Razor Pages in the `Areas` Folder `Forums`, import the static files, and import the `GlobalUsings.cs`
 
-```asp
-<%@ Register TagPrefix="YAF" Namespace="YAF.Web.Controls" Assembly="YAF.Web" %>
+```cmd
+> grunt upgradeYAF
 ```
 
-at the top and:
+5. Compile CSS and JS Files
 
-```asp
-<YAF:Forum runat="server" ID="forum" BoardID="1" />
+```cmd
+> grunt
 ```
 
-where you want the forum to appear on your page. Otherwise, you can just use the existing default.aspx in the /forum/ directory.
 
-5. Browse to the page you just created. e.g., http://www.yourwebsite.com/forum/forumtest.aspx or http://www.yourwebsite.com/forum/ and follow any prompts as it connects to your database and displays the forum.
