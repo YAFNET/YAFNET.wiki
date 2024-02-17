@@ -9,8 +9,8 @@
 * [Visual Studio](https://github.com/YAFNET/YAFNET/wiki/Build-with-Visual-Studio)
 
 ## Installation
-* [Installation YAF.NET v3.x.x](https://github.com/YAFNET/YAFNET/wiki/Installation-YAF.NET-v3.x.x)
-* [Installation YAF.NET v4.x.x](https://github.com/YAFNET/YAFNET/wiki/Installation-YAF.NET-v4.x.x)
+* [YAF.NET v4 Installation](https://github.com/YAFNET/YAFNET/wiki/Installation-YAF.NET-v4.x.x)
+* [YAF.NET v3 Installation](https://github.com/YAFNET/YAFNET/wiki/Installation-YAF.NET-v3.x.x)
 
 ## Integration
 * [YAF.NET v4 Integration in to an existing ASP.NET Core Application (.NET 8)](https://github.com/YAFNET/YAFNET/wiki/YAF.NET-Integration-in-to-an-existing-ASP.NET-Core-Application)
