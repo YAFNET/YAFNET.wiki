@@ -1,7 +1,12 @@
-* Written in C# ASP.NET (Microsoft .NET Framework v4.8 and above)
-* Microsoft SQL Server 2012 database
+* Written in C# ASP.NET (YAF.NET v4 - Microsoft .NET v8/YAF.NET v3 - Microsoft .NET Framework v4.8.1)
 * Source available under Apache
-* Free 
+* 100 % Free 
+
+### Supported Databases
+* MS SQL Server/Express (2012 or above)
+* MySQL
+* PostgreSQL
+* SQLite
 
 ### General Features
  
