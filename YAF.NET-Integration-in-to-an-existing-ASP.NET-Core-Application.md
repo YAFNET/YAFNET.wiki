@@ -28,21 +28,33 @@ If you want to manually integrate YAF.NET here is an very quick Guide on how to 
 3. Depending on which Data Provider you want top use add the package ..
 
 [**YAFNET.Data.SqlServer**](https://www.nuget.org/packages/YAFNET.Data.SqlServer/) Package via Nuget Browser or the console
+
+[![NuGet](https://img.shields.io/nuget/v/YAFNET.Data.SqlServer.svg)](https://nuget.org/packages/YAFNET.Data.SqlServer)
+
 ``` cmd
 > dotnet add package YAFNET.Data.SqlServer
 ```
 
 [**YAF.Data.MySQL**](https://www.nuget.org/packages/YAFNET.Data.MySQL/) Package via Nuget Browser or the console
+
+[![NuGet](https://img.shields.io/nuget/v/YAFNET.Data.MySQL.svg)](https://nuget.org/packages/YAFNET.Data.MySQL)
+
 ``` cmd
 > dotnet add package YAFNET.Data.MySQL
 ```
 
 [**YAFNET.Data.PostgreSQL**](https://www.nuget.org/packages/YAFNET.Data.PostgreSQL/) Package via Nuget Browser or the console
+
+[![NuGet](https://img.shields.io/nuget/v/YAFNET.Data.PostgreSQL.svg)](https://nuget.org/packages/YAFNET.Data.PostgreSQL)
+
 ``` cmd
 > dotnet add package YAFNET.Data.PostgreSQL
 ```
 
 [**YAFNET.Data.Sqlite**](https://www.nuget.org/packages/YAFNET.Data.Sqlite/) Package via Nuget Browser or the console
+
+[![NuGet](https://img.shields.io/nuget/v/YAFNET.Data.Sqlite.svg)](https://nuget.org/packages/YAFNET.Data.Sqlite)
+
 ``` cmd
 > dotnet add package YAFNET.Data.Sqlite
 ```
