@@ -3,7 +3,7 @@
 
 And the following SQL Server are supported
 
-* MS SQL Server/Express (2012 or anove)
+* MS SQL Server/Express (2012 or above)
 * MySQL
 * PostgreSQL
 * SQLite
