@@ -11,7 +11,7 @@ Building the YAF.NET v4.x.x Source with the command line...
 from inside the ..\yafsrc\YetAnotherForum.NET folder install the node packages
 
 ``` cmd
-> npm install && npm install -g ruby sass
+> npm install
 ```
 
 2. Compile the *JS* and *CSS* files
