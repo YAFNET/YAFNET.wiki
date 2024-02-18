@@ -11,11 +11,15 @@ If you want to manually integrate YAF.NET here is an very quick Guide on how to 
 ## Add the YAF Nuget Packages
 1. Install the [YAFNET.Core](https://www.nuget.org/packages/YAFNET.Core/) Package via Nuget Browser or the console
 
+[![NuGet](https://img.shields.io/nuget/v/YAFNET.Core.svg)](https://nuget.org/packages/YAFNET.Core)
+
 ``` cmd
 > dotnet add package YAFNET.Core
 ```
 
 2. Install the [YAFNET.Web](https://www.nuget.org/packages/YAFNET.Web/) Package via Nuget Browser or the console
+
+[![NuGet](https://img.shields.io/nuget/v/YAFNET.Web.svg)](https://nuget.org/packages/YAFNET.Web)
 
 ``` cmd
 > dotnet add package YAFNET.Web
