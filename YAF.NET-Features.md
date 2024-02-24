@@ -25,10 +25,6 @@
 * Instant Full text Search
 * 22 Included [Bootstrap Themes](https://github.com/thomaspark/bootswatch)
 
-### Search Engine Optimization (SEO)
-
-* META keywords/description tags generated on topic pages.
-
 ### Single Sign On (SSO)
  
 * Single Sign On via Facebook
