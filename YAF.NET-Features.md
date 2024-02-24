@@ -19,7 +19,7 @@
 * RSS & Atom Feeds for all Pages (e.g. Forums, Topics, Active Discussion)
 * Daily Email Digest
 * Multiple Languages Supported
-* Available as stand-alone application, DNN Module and Sample Web Forms Application
+* Available as stand-alone application, DNN Module and Sample Application
 * Stable and Secure
 * Great Performance - Even for forums with a large numbers of users and posts
 * Instant Full text Search
