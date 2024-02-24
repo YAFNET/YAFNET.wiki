@@ -143,29 +143,20 @@
 * Event Log
 * Restart Application
 
-### Themes & Templates
- 
-* Isolated CSS Theming system: won't conflict with an existing site.
-* Template for easy integration with your current site design.
-* 10 Themes are included plus one Mobile Theme
-
 ### Language
 
 * Multiple Languages Supported
 * 24 Language Files included
 * Built-In Language Manager
-* Help
-* Included a Customizable Help Guide
 
 ### Search
  
-* Internal search engine for advanced searching
+* Internal full text search engine for advanced searching
 * Quick Search
-* External Search Engines
 
-### NNTP Support
+### Help
  
-* Retrieve Usenet articles from NNTP Servers
+* Included a Customizable Help Guide
 
 ### Support
  
