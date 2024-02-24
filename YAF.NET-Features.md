@@ -13,7 +13,9 @@
 * Forum
 * Individual user graphic "Album" system with automatic thumbnails feature
 * Polls
-* Timestamps are displayed in relative Time that refreshes automatically
+* Real-time direct chat messages
+* Real-Time notification
+* Timestamps are displayed in relative Time
 * Multilingual support (also for RTL languages)
 * Unicode (UTF-8) encoding
 * RSS & Atom Feeds for all Pages (e.g. Forums, Topics, Active Discussion)
@@ -23,6 +25,7 @@
 * Stable and Secure
 * Great Performance - Even for forums with a large numbers of users and posts
 * Instant Full text Search
+
 * 22 Included [Bootstrap Themes](https://github.com/thomaspark/bootswatch)
 
 ### Single Sign On (SSO)
