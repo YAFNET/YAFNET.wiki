@@ -23,6 +23,7 @@
 * Stable and Secure
 * Great Performance - Even for forums with a large numbers of users and posts
 * Instant Full text Search
+* 22 Included [Bootstrap Themes](https://github.com/thomaspark/bootswatch)
 
 ### Search Engine Optimization (SEO)
 
