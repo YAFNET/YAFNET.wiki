@@ -48,31 +48,15 @@
 ### Security
  
 * Possibility to hide forums when user has no access.
-* Access rights based on groups.
-* SSL Compatible
-* Captcha (Integrated Support for reCaptcha)
+* Access rights based on user groups, or individual user account.
 * Email Verification
 * IP/Email/User Name Banning (Black lists)
 * Bad Word Replacement System
 
 ### SPAM Protection
-* Full support for the Akismet Anti-spam Service for filtering spam messages
 * Block Spam Messages and users via Spam Words when trying to post spam content
 * Automatically reject Bots During registration via StopForumSpam.com
 * Automatically reject Bots During registration via BotScout.com
-
-### Flexibility
- 
-* Runs as a User Control (.ascx) in .NET allowing simpler site and CMS integration.
-* Dynamic plugin engine allowing module extensions.
-* Custom "BBCode" extension system allowing adding of community features.
-* URL Rewriting
-* Completely Localization (With Integrated Language Editor)
-
-### Standards Compliance
-
-* XHTML Validated.
-* Feed Syndication (RSS & Atom)
 
 ### Editors
  
