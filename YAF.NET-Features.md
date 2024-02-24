@@ -18,6 +18,7 @@
 * Timestamps are displayed in relative Time
 * Drag & Drop upload Multiple images and other files
 * Mark topic(s) or forum(s) as read
+* WYSIWYG BBCode Editor
 * Multilingual support (also for RTL languages)
 * Unicode (UTF-8) encoding
 * RSS & Atom Feeds for all Pages (e.g. Forums, Topics, Active Discussion)
@@ -51,13 +52,6 @@
 * Automatically reject Bots During registration via StopForumSpam.com
 * Automatically reject Bots During registration via BotScout.com
 
-### Editors
- 
-* Supports common "Rich Text Editors"
-* CKEditor included as an option (HTML and BBCode Mode)
-* TinyMCE included as an option.
-* Users can choose between Editor HTML and BBCode Editor.
-
 ### Forums
  
 * Unlimited number of categories, forums and sub forums per board
@@ -65,7 +59,7 @@
 
 ### Topics
 
-* Topic Display Options - Threaded and Normal
+* Real-Time topic and forum notifications
 * Topic and forum Email Notification
 * Visitors who are viewing the topic are shown
 * New Post Indicator
@@ -75,14 +69,13 @@
 * Topic Timestamps are displayed in relative Time e.g. "4 minutes ago"
 * Topic Starter can mark a reply as As Answer
 * Show similar topic titles
+* Topic tags
 
 ### Posting & Community
 
 * Supports Unicode Emoji              
 * Supports all Common BBCodes
 * Supports Custom BBCodes
-* Supports HTML in post
-* Supports Smilies/emotions (.PAK compatible).
 * Optional WYSIWYG or standard (BBCode) editors for posts
 * Attachment stored on file system
 * Attachment Images with Modal Image View
@@ -93,7 +86,7 @@
 * User post count
 * Thank System
 * Post Timestamps are displayed in relative Time e.g. "4 minutes ago"
-* On-Site Notifications when a user get mentioned or Quoted in a Message
+* Real-Time Notifications when a user get mentioned or Quoted in a Message.
 * Automatically save message draft
 
 ### Member Features
@@ -110,22 +103,13 @@
 * Reputation System with unique Reputation Bar
 * User Read Tracking
 * User Info Hover cards
+* Block other Users
 
 ### Avatar Options
  
 * Admin Defined Avatar Galleries
 * Custom Avatars - Users can upload from computer or specify a URL
-* Option to use Gravatar Avatars
-
-### Private Messages
-
-* Users can send Private Messages to other Users
-* Pop Up Notification on new PMs.
-* Optional Email Notification on new PMs
-
-### Permissions
-
-* Permission system, based on user rank role and forum access mask
+* Standard text avatar which unque color and user name abbr.
 
 ### Attachments
 
@@ -138,10 +122,13 @@
 * These Settings include Daylight Saving, Time zone, Editor Options, Language chooser and theme chooser
 * Auto-Watch Topics - where a user leaves his posts
 * Email notifications for new posts in forums or in topics
-* Admin & Host Features 
+* Block Users
 
 ### Web based administration
 
+* Edit user accounts
+* Approve user accounts
+* Anti Spam Settings
 * Board stats
 * Administrators can mass email to all users or specific group.
 * Mass User Import/Export
