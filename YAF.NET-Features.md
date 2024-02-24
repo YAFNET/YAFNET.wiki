@@ -16,6 +16,7 @@
 * Real-time direct chat messages
 * Real-Time notification
 * Timestamps are displayed in relative Time
+* Drag & Drop upload Multiple images and other files
 * Multilingual support (also for RTL languages)
 * Unicode (UTF-8) encoding
 * RSS & Atom Feeds for all Pages (e.g. Forums, Topics, Active Discussion)
