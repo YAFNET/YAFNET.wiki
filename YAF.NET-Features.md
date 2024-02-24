@@ -14,9 +14,10 @@
 * Individual user graphic "Album" system with automatic thumbnails feature
 * Polls
 * Real-time direct chat messages
-* Real-Time notification
+* Real-Time notifications
 * Timestamps are displayed in relative Time
 * Drag & Drop upload Multiple images and other files
+* Mark topic(s) or forum(s) as read
 * Multilingual support (also for RTL languages)
 * Unicode (UTF-8) encoding
 * RSS & Atom Feeds for all Pages (e.g. Forums, Topics, Active Discussion)
@@ -38,10 +39,10 @@
 
 ### Member Management
  
-* True ASP.NET Membership/Role/Profile Provider support -- no dependencies.
+* ASP.NET Identity
 * user system with unlimited roles and permissions
-* Rank System (with Rank Images)
-* Group/Role specific features including: Colors, Private Message- and signature limitations.
+* Rank System
+* Group/Role specific features including: Colors.
 * Login via Username/Display Name/Email and Password
 
 ### Security
