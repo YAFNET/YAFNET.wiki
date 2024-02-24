@@ -30,13 +30,6 @@
 
 * 22 Included [Bootstrap Themes](https://github.com/thomaspark/bootswatch)
 
-### Single Sign On (SSO)
- 
-* Single Sign On via Facebook
-* Single Sign On via Twitter
-* Automatically Register New Users that Login via Facebook
-* Automatically Register New Users that Login via Twitter
-
 ### Member Management
  
 * ASP.NET Identity
