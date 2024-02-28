@@ -9,23 +9,15 @@ If you want to manually integrate YAF.NET here is an very quick Guide on how to 
 # Quick Guide
 
 ## Add the YAF Nuget Packages
-1. Install the [YAFNET.Core](https://www.nuget.org/packages/YAFNET.Core/) Package via Nuget Browser or the console
+1. Install the [YAFNET.RazorPages](https://www.nuget.org/packages/YAFNET.RazorPages/) Package via Nuget Browser or the console
 
-[![NuGet](https://img.shields.io/nuget/v/YAFNET.Core.svg)](https://nuget.org/packages/YAFNET.Core)
-
-``` cmd
-> dotnet add package YAFNET.Core
-```
-
-2. Install the [YAFNET.Web](https://www.nuget.org/packages/YAFNET.Web/) Package via Nuget Browser or the console
-
-[![NuGet](https://img.shields.io/nuget/v/YAFNET.Web.svg)](https://nuget.org/packages/YAFNET.Web)
+[![NuGet](https://img.shields.io/nuget/v/YAFNET.RazorPages.svg)](https://nuget.org/packages/YAFNET.RazorPages)
 
 ``` cmd
-> dotnet add package YAFNET.Web
+> dotnet add package YAFNET.RazorPages
 ```
 
-3. Depending on which Data Provider you want top use add the package ..
+2. Depending on which Data Provider you want top use add the package ..
 
 [**YAFNET.Data.SqlServer**](https://www.nuget.org/packages/YAFNET.Data.SqlServer/) Package via Nuget Browser or the console
 
@@ -59,12 +51,6 @@ If you want to manually integrate YAF.NET here is an very quick Guide on how to 
 > dotnet add package YAFNET.Data.Sqlite
 ```
 
-You also need the following packages
-
-* Microsoft.AspNetCore.Identity.UI
-* Microsoft.AspNetCore.Authentication.Facebook
-* Microsoft.AspNetCore.Authentication.Google
-
 ## Getting Started
 
 ### Program.cs
@@ -72,7 +58,7 @@ In the `Program.cs` add `UseAutofacServiceProviderFactory`, `ConfigureYafAppConf
 
 ``` csharp
  var host = Host.CreateDefaultBuilder(args).UseAutofacServiceProviderFactory()
-     .ConfigureYafAppConfiguration().ConfigureYafLogging()
+     .ConfigureYafLogging()
      .ConfigureWebHostDefaults(webHostBuilder => webHostBuilder.UseStartup<Startup>()).Build();
 
  return host.RunAsync();
@@ -88,7 +74,7 @@ public void ConfigureServices(IServiceCollection services)
     services.AddRazorPages(options =>
     {
       options.Conventions.AddPageRoute("/SiteMap", "Sitemap.xml");
-    });
+    }).AddYafRazorPages(this.Environment);
 
     services.AddControllers();
 
