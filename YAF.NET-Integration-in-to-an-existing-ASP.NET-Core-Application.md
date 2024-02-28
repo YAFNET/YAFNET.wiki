@@ -110,7 +110,8 @@ public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
     {
         endpoints.MapRazorPages();
         endpoints.MapControllerRoute(
-            name: "default",
+            name: "default", 
+            areaName:"Forums",
             pattern: "{controller=Home}/{action=Index}/{id?}");
         endpoints.MapControllers();
 
@@ -118,34 +119,6 @@ public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
     });
     ...
 }
-```
-
-## Import Pages and Static Files (css, images, js files)
-To automatically download and import all pages and static files you can use npm and grunt. 
-
-1. By Downloading and importing the GruntFile and package.json from... 
-
-https://raw.githubusercontent.com/YAFNET/YAF.SampleWebApplication/master/YAF.SampleApp/Gruntfile.js
-https://raw.githubusercontent.com/YAFNET/YAF.SampleWebApplication/master/YAF.SampleApp/package.json
-
-2. Place it in the website root folder
-
-3. Install the npm packages 
-
-```cmd
-> npm install
-```
-
-4. Runt the Grunt task `upgradeYAF` to import all YAF Razor Pages in the `Areas` Folder `Forums`, import the static files, and import the `GlobalUsings.cs`
-
-```cmd
-> grunt upgradeYAF
-```
-
-5. Compile CSS and JS Files
-
-```cmd
-> grunt
 ```
 
 Now the Forum is ready and you can add a link to your `_Layout.cshtml`
