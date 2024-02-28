@@ -54,7 +54,7 @@ If you want to manually integrate YAF.NET here is an very quick Guide on how to 
 ## Getting Started
 
 ### Program.cs
-In the `Program.cs` add `UseAutofacServiceProviderFactory`, `ConfigureYafAppConfiguration` and `ConfigureYafLogging` to the `IHostBuilder`.
+In the `Program.cs` add `UseAutofacServiceProviderFactory` and `ConfigureYafLogging` to the `IHostBuilder`.
 
 ``` csharp
  var host = Host.CreateDefaultBuilder(args).UseAutofacServiceProviderFactory()
