@@ -109,7 +109,7 @@ public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
     app.UseEndpoints(endpoints =>
     {
         endpoints.MapRazorPages();
-        endpoints.MapControllerRoute(
+        endpoints.MapAreaControllerRoute(
             name: "default", 
             areaName:"Forums",
             pattern: "{controller=Home}/{action=Index}/{id?}");
