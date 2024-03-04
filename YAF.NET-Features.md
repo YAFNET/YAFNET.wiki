@@ -38,7 +38,7 @@
 * Rank System
 * Group/Role specific features including: Colors.
 * Login via Username/Display Name/Email and Password
-* 2FA Authentification
+* 2FA Authentication
 
 ### Security
  
