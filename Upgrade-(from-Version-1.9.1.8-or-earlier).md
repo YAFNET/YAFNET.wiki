@@ -60,4 +60,3 @@ that string needs to be entered in the db.config
 
 ### STEP 5. Auto UPGRADE
 1. When the Application runs after the files are copied to the server, then the Database will be updated automatically.
-```
