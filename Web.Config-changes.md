@@ -1,4 +1,4 @@
-# Web.Config changes from 2.30.16 to 3.2.3
+# Web.Config changes from 2.30.16 to 3.2.4
 
 Update the Web.config
 
@@ -37,7 +37,7 @@ Add the node...
       <probing privatePath="bin" />
       <dependentAssembly>
 	 <assemblyIdentity name="System.Diagnostics.DiagnosticSource" publicKeyToken="CC7B13FFCD2DDD51" culture="neutral"/>
-	 <bindingRedirect oldVersion="0.0.0.0-8.0.0.0" newVersion="8.0.0.0"/>
+	 <bindingRedirect oldVersion="0.0.0.0-8.0.0.1" newVersion="8.0.0.1"/>
       </dependentAssembly>
       <dependentAssembly>
         <assemblyIdentity name="Newtonsoft.Json" publicKeyToken="30ad4fe6b2a6aeed" />
