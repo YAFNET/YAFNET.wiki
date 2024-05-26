@@ -22,9 +22,8 @@
 * _\Scripts_
 * _\themes_
 
-**WARNING:** 
-
-1. Be careful not to delete the /images or /Uploads directory.
+> [!WARNING]  
+> Be careful not to delete the /images or /Uploads directory.
 
 * * *
 
