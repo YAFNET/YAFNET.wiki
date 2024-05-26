@@ -41,7 +41,7 @@
 ### STEP 5. Migrate the Web.config to the appsettings.json file
 The connection string, mail configuration and membership provider settings need to be migrated from the web.config to the appsettings.json file 
 
-So the connection string from the web.config
+1. So the connection string from the web.config
 
 ```xml
 <add name="yafnet" connectionString="data source=localhost;initial catalog=yafnet;Integrated Security=True" providerName="System.Data.SqlClient" />
@@ -83,6 +83,8 @@ will be
 }
 
 ```
+2. the Settings from the `mailSettings/Smtp` are now under `MailConfiguration` in the appsettings.json
+3. And the `appSettings` are now under `BoardConfiguration`
 
 * * *
 
