@@ -76,10 +76,6 @@ public void ConfigureServices(IServiceCollection services)
       options.Conventions.AddPageRoute("/SiteMap", "Sitemap.xml");
     }).AddYafRazorPages(this.Environment);
 
-    services.AddControllers();
-
-    services.AddSignalR();
-
     services.AddYafCore(this.Configuration);
     ...
 }
