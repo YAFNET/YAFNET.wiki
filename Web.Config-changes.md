@@ -1,4 +1,4 @@
-# Web.Config changes from 2.30.16 to 3.2.5
+# Web.Config changes from 2.30.16 to 3.2.6
 
 Update the Web.config
 
