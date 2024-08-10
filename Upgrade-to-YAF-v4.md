@@ -1,4 +1,4 @@
-# Upgrade from YAF 3.2.6 (or earlier) to YAF.NET v4.0.0
+# Upgrade from YAF 3.2.7 (or earlier) to YAF.NET v4.0.0
 
 > [!WARNING]  
 > If you want to Run the YAF ASP.NET Core application under IIS the [ASP.NET Core Module/Hosting Bundle](https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/iis/hosting-bundle?view=aspnetcore-8.0) needs to be installed.
