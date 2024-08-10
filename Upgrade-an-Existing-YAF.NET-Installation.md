@@ -1,4 +1,4 @@
-# Upgrade to YAF.NET v3.2.6
+# Upgrade to YAF.NET v3.2.7
 
 ### STEP 1. BACKUP
 
@@ -37,7 +37,7 @@
 Migrate your web.config You Can do that with our Migration Tool...
 [https://yetanotherforum.net/MigrationTool](https://yetanotherforum.net/MigrationTool)
 
-[List Of Web.Config changes from 2.30.16 to 3.2.6](https://github.com/YAFNET/YAFNET/wiki/Web.Config-changes)
+[List Of Web.Config changes from 2.30.16 to 3.2.7](https://github.com/YAFNET/YAFNET/wiki/Web.Config-changes)
 
 * * *
 
