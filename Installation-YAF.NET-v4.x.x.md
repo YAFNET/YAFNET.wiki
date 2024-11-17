@@ -3,7 +3,7 @@
 Make sure your server / Host has the following requirements:
 
 **Minimum Version Supported**
-* YAF 4.0.x - .NET 8.0
+* YAF 4.0.x - .NET 9.0
 
 ### STEP 1. UNZIP
 
