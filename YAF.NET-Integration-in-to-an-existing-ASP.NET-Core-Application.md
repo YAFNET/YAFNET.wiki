@@ -149,10 +149,7 @@ public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
     "GDPRControllerAddress": "",
     "BoardID": 1,
     "CategoryID": 0,
-    "ConnectionProviderName": "Microsoft.Data.SqlClient", // <-- Use for SqlServer
-    //"ConnectionProviderName": "Npgsql Data Provider", //<-- Use for PostgreSQL
-    //"ConnectionProviderName": "System.Data.SQLite", // <-- Use for SQLite
-    //"ConnectionProviderName": "MySql.Data.MySqlClient", // <-- Use for MySQL
+    "ConnectionProviderName": "Microsoft.Data.SqlClient"
     "DatabaseObjectQualifier": "yaf_",
     "DatabaseOwner": "dbo",
     "BoardRoot": "",
@@ -164,7 +161,7 @@ public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
     "UseHttpsRedirection": true,
     "Area": "Forums"
   },
-  .....,
+  .....
 }
 ```
 
