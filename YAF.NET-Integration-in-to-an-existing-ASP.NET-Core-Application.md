@@ -128,6 +128,46 @@ public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
 }
 ```
 
+### appSettings.json
+1. The **DefaultConnection** section needs to be added for the server connection
+2. The **MailConfiguration** section needs to be added for the mail server configuration
+3. The **BoardConfiguration** section needs to be added for YAFNET Configuration
+
+``` json
+{
+  "ConnectionStrings": {
+   "DefaultConnection": "data source=WATCHER-ONE\\SQLEXPRESS;initial catalog=yafnet;Integrated Security=True;TrustServerCertificate=True;" 
+  },
+  ....
+  "MailConfiguration": {
+    "Mail": "",
+    "Password": "",
+    "Host": "localhost",
+    "Port": 25
+  },
+  "BoardConfiguration": {
+    "GDPRControllerAddress": "",
+    "BoardID": 1,
+    "CategoryID": 0,
+    "ConnectionProviderName": "Microsoft.Data.SqlClient", // <-- Use for SqlServer
+    //"ConnectionProviderName": "Npgsql Data Provider", //<-- Use for PostgreSQL
+    //"ConnectionProviderName": "System.Data.SQLite", // <-- Use for SQLite
+    //"ConnectionProviderName": "MySql.Data.MySqlClient", // <-- Use for MySQL
+    "DatabaseObjectQualifier": "yaf_",
+    "DatabaseOwner": "dbo",
+    "BoardRoot": "",
+    "MultiBoardFolders": false,
+    "AllowLoginAndLogoff": true,
+    "SqlCommandTimeout": 99999,
+    "BannedIpRedirectUrl": "",
+    "URLRewritingMode": "Unicode",
+    "UseHttpsRedirection": true,
+    "Area": "Forums"
+  },
+  .....,
+}
+```
+
 Now the Forum is ready and you can add a link to your `_Layout.cshtml`
 
 ``` csharp
