@@ -17,6 +17,17 @@ If you want to manually integrate YAF.NET here is an very quick Guide on how to 
 > dotnet add package YAFNET.RazorPages
 ```
 
+> [!NOTE]  
+> If you want to use the Pages Directly, without using the RazorPages Nuget Package. Then you would need to copy the Areas and wwwroot folder from the Razor Pages Source [https://github.com/YAFNET/YAFNET/tree/master/yafsrc/YAFNET.UI/YAFNET.RazorPages](https://github.com/YAFNET/YAFNET/tree/master/yafsrc/YAFNET.UI/YAFNET.RazorPages).
+>
+> And add the YAFNET.Web Nuget Package
+> [![NuGet](https://img.shields.io/nuget/v/YAFNET.Web.svg)](https://nuget.org/packages/YAFNET.Web)
+>
+> ``` cmd
+> > dotnet add package YAFNET.Web
+> ```
+
+
 2. Depending on which Data Provider you want top use add the package ..
 
 [**YAFNET.Data.SqlServer**](https://www.nuget.org/packages/YAFNET.Data.SqlServer/) Package via Nuget Browser or the console
