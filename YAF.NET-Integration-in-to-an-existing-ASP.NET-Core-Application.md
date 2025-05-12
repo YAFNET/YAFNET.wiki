@@ -87,6 +87,8 @@ public void ConfigureServices(IServiceCollection services)
       options.Conventions.AddPageRoute("/SiteMap", "Sitemap.xml");
     }).AddYafRazorPages(this.Environment);
 
+    // Remove the .AddYafRazorPages(this.Environment); if you use the source version
+
     services.AddYafCore(this.Configuration);
     ...
 }
