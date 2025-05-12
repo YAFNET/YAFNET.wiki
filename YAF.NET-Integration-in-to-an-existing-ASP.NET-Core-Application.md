@@ -78,6 +78,9 @@ In the `Program.cs` add `UseAutofacServiceProviderFactory` and `ConfigureYafLogg
 ### Startup.cs
 You add the YAF.NET services and the YAF.NET UI in the Startup.cs of your application.
 
+> [!NOTE]  
+> Remove the `.AddYafRazorPages(this.Environment);` if you use the source version
+
 ``` csharp
 public void ConfigureServices(IServiceCollection services)
 {
