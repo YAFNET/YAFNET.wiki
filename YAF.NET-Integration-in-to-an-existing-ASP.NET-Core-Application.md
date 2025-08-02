@@ -65,73 +65,70 @@ If you want to manually integrate YAF.NET here is an very quick Guide on how to 
 ## Getting Started
 
 ### Program.cs
-In the `Program.cs` add `UseAutofacServiceProviderFactory` and `ConfigureYafLogging` to the `IHostBuilder`.
 
 ``` csharp
- var host = Host.CreateDefaultBuilder(args).UseAutofacServiceProviderFactory()
-     .ConfigureYafLogging()
-     .ConfigureWebHostDefaults(webHostBuilder => webHostBuilder.UseStartup<Startup>()).Build();
+var builder = WebApplication.CreateBuilder(args);
 
- return host.RunAsync();
+builder.Host.UseServiceProviderFactory(new AutofacServiceProviderFactory());
+
+builder.Host.ConfigureYafLogging();
+
+builder.Host.ConfigureContainer<ContainerBuilder>(containerBuilder =>
+{
+    containerBuilder.RegisterYafModules();
+});
+
+builder.Services.AddRazorPages(options =>
+{
+    options.Conventions.AddAreaPageRoute("Forums", "/SiteMap", "/Sitemap.xml");
+}).AddYafRazorPages(builder.Environment);
+
+builder.Services.AddYafCore(builder.Configuration);
+
+// only needed for blazor
+builder.Services.AddServerSideBlazor();
+
+var app = builder.Build();
+
+....
+
+app.RegisterAutofac();
+
+app.UseAntiXssMiddleware();
+
+app.UseStaticFiles();
+
+app.UseSession();
+
+app.UseYafCore(BoardContext.Current.ServiceLocator, app.Environment);
+
+app.UseRobotsTxt(app.Environment);
+
+app.MapRazorPages();
+
+// only needed for blazor
+app.MapBlazorHub();
+app.MapFallbackToPage("/_Host");
+
+app.MapAreaControllerRoute(
+    name: "default",
+    areaName: "Forums",
+    pattern: "{controller=Home}/{action=Index}/{id?}");
+
+app.MapControllers();
+
+app.MapHub<NotificationHub>("/NotificationHub");
+app.MapHub<ChatHub>("/ChatHub");
+
+app.MapHub<AllChatHub>("/AllChatHub");
+
+await app.RunAsync();
+
 ```
 
-### Startup.cs
-You add the YAF.NET services and the YAF.NET UI in the Startup.cs of your application.
 
 > [!NOTE]  
 > Remove the `.AddYafRazorPages(this.Environment);` if you use the source version
-
-``` csharp
-public void ConfigureServices(IServiceCollection services)
-{
-    ...
-    services.AddRazorPages(options =>
-    {
-      options.Conventions.AddPageRoute("/SiteMap", "Sitemap.xml");
-    }).AddYafRazorPages(this.Environment);
-
-    // Remove the .AddYafRazorPages(this.Environment); if you use the source version
-
-    services.AddYafCore(this.Configuration);
-    ...
-}
-
-/// <summary>
-/// Configures the container.
-/// </summary>
-/// <param name="builder">The builder.</param>
-public void ConfigureContainer(ContainerBuilder builder)
-{
-    builder.RegisterYafModules();
-}
-
-public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
-{
-
-    app.RegisterAutofac();
-
-    app.UseAntiXssMiddleware();
-
-    app.UseStaticFiles();
-
-    app.UseSession();
-
-    app.UseYafCore(this.ServiceLocator, env);
-
-    app.UseEndpoints(endpoints =>
-    {
-        endpoints.MapRazorPages();
-        endpoints.MapAreaControllerRoute(
-            name: "default", 
-            areaName:"Forums",
-            pattern: "{controller=Home}/{action=Index}/{id?}");
-        endpoints.MapControllers();
-
-        endpoints.MapYafHubs();
-    });
-    ...
-}
-```
 
 ### appSettings.json
 1. The **DefaultConnection** section needs to be added for the server connection
