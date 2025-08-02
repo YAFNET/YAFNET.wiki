@@ -128,7 +128,7 @@ await app.RunAsync();
 
 
 > [!NOTE]  
-> Remove the `.AddYafRazorPages(this.Environment);` if you use the source version
+> Remove the `.AddYafRazorPages(app.Environment);` if you use the source version
 
 ### appSettings.json
 1. The **DefaultConnection** section needs to be added for the server connection
