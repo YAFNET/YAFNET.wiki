@@ -29,7 +29,7 @@ Make sure your server / Host has the following requirements:
 
 ### STEP 4. MODIFY &quot;MailConfiguration&quot; Section inside the `appsettings.json` FILE:
 
-1.  Modify the SMTP settings by entering your mail server information. 
+1.  Modify the SMTP settings by entering your mail server information (mail host/email/password/port). 
 
 ***
 
