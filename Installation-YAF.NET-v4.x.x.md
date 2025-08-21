@@ -30,7 +30,7 @@ Make sure your server / Host has the following requirements:
 ### STEP 4. MODIFY the `appsettings.json` FILE:
 
 1. `MailConfiguration`: Modify the SMTP settings by entering your mail server information (mail host name, sender email, password and port). 
-2. `Boardconfiguration`: A list of all the board configuration setting with their details and defaults can be found here...https://github.com/YAFNET/YAFNET/wiki/BoardConfiguration-Settings
+2. `Boardconfiguration`: A list of all the board configuration setting with their details and defaults can be found here... https://github.com/YAFNET/YAFNET/wiki/BoardConfiguration-Settings
 
 ***
 
