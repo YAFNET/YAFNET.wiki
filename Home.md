@@ -21,10 +21,10 @@
 * [YAF.NET v3 Integration in to an existing ASP.NET Application (.NET Framwork 4.8.1)](https://github.com/YAFNET/YAFNET/wiki/YAF.NET-Integration-in-to-an-existing-ASP.NET-Application)
 
 ## Upgrade
-### Upgrade to YAF 3.2.8 (.NET Framework Version 4.8.1)
+### Upgrade to YAF 3.2.9 (.NET Framework Version 4.8.1)
 * [Upgrade an Existing YAF.NET Installation](https://github.com/YAFNET/YAFNET/wiki/Upgrade-an-Existing-YAF.NET-Installation)
 ### Upgrade to YAF 4.0.0 (.NET 9)
-* [Upgrade from YAF 3.2.8 (or earlier) to YAF.NET v4.0.0](https://github.com/YAFNET/YAFNET/wiki/Upgrade-to-YAF-v4)
+* [Upgrade from YAF 3.2.9 (or earlier) to YAF.NET v4.0.0](https://github.com/YAFNET/YAFNET/wiki/Upgrade-to-YAF-v4)
 
 ## Configuration
 * [Setup a Private Forum (Admin has to approve new Users)](https://github.com/YAFNET/YAFNET/wiki/Setup-a-Private-Forum---Admin-has-to-approve-new-Users)
