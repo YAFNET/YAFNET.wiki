@@ -1,4 +1,4 @@
-# Upgrade to YAF.NET v3.2.8
+# Upgrade to YAF.NET v3.2.9
 
 ### STEP 1. BACKUP
 
