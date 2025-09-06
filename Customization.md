@@ -30,3 +30,58 @@ Create a new folder in the `/wwwroot/lib/themes/` folder. for easier start just 
 | bootstrap_email.scss        | main style file for the site              |
 | bootstrap-forum.scss        | main style file for the email template    |
 
+1. in the email template files (`bootstrap_email.json` and `bootstrap_email-digest.json`) the theme name need to be updated for the 
+`sass_email_location` setting
+
+``` json
+"sass_email_location": "../../YetAnotherForum.NET/wwwroot/lib/Themes/[theme]/"
+```
+
+2. the grunt tasks (in the `Gruntfile.js`) needed to be updated in order to compile the new theme.
+
+### sass task
+``` json
+themes: {
+	files: {
+		...
+		"wwwroot/css/themes/[theme]/bootstrap-forum.min.css":
+			'wwwroot/lib/themes/[theme]/bootstrap-forum.scss'
+	}
+```
+
+### cssmin task
+
+
+``` json
+themes: {
+	files: {
+                ...
+		"wwwroot/css/themes/[theme]/bootstrap-forum.min.css":
+			'wwwroot/css/themes/[theme]/bootstrap-forum.min.css'
+	}
+```
+
+### email templates
+
+``` json
+emailTemplates: {
+	command: [
+		'@echo off',
+		'cd ..\\Tools\\BootstrapEmail\\',
+		'echo Build [theme] theme email template',
+		'BootstrapEmail.Cli -f ../../YetAnotherForum.NET/wwwroot/Resources/EmailTemplate.html -d ../../YetAnotherForum.NET/wwwroot/css/themes/[theme]/EmailTemplate.html -c ../../YetAnotherForum.NET/wwwroot/lib/themes/[theme]/bootstrap_email.json',
+                ....
+		'rmdir .sass-cache /s /q'
+	].join('&&')
+},
+emailDigestTemplates: {
+	command: [
+		'@echo off',
+		'cd ..\\Tools\\BootstrapEmail\\',
+		'echo Build [theme] theme digest email template',
+		'BootstrapEmail.Cli -f ../../YetAnotherForum.NET/wwwroot/Resources/DigestTopicTemplate.html -d ../../YetAnotherForum.NET/wwwroot/css/themes/[theme]/DigestTopicTemplate.html  -c ../../YetAnotherForum.NET/wwwroot/lib/themes/[theme]/bootstrap_email-digest.json',
+                 ...
+		'rmdir .sass-cache /s /q'
+	].join('&&')
+},
+```
