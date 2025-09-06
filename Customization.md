@@ -19,3 +19,14 @@ In `/wwwroot/lib/themes/` folder are the sources versions of all themes, which w
 ```
 
 ## Create a new theme
+Create a new folder in the `/wwwroot/lib/themes/` folder. for easier start just duplicate an existing theme. the folder needs the following files...
+
+| **File**                    | **Description** |
+| -------- |                    ------- |
+| _variables.scss             | variables for the site                    |
+| _variables-email.scss       | variables for the email templates         |
+| bootstrap_email.json        | config file for email templates           |
+| bootstrap_email-digest.json | config file for email digest template     |
+| bootstrap_email.scss        | main style file for the site              |
+| bootstrap-forum.scss        | main style file for the email template    |
+
