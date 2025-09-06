@@ -18,4 +18,4 @@ In `/wwwroot/lib/themes/` folder are the sources versions of all themes, which w
 > grunt emailTemplates
 ```
 
-## create a new theme
+## Create a new theme
