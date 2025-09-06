@@ -32,5 +32,8 @@
 * [Protect YAF.NET against Spam BOTS](https://github.com/YAFNET/YAFNET/wiki/Protect-YAF.NET-against-Spam-BOTS)
 * [Change Board Logo](https://github.com/YAFNET/YAFNET/wiki/change-board-logo)
 
+## Customization
+* [Create a new theme or modify an existing one](https://github.com/YAFNET/YAFNET/wiki/Customization)
+
 ## Support
 * [Support](https://github.com/YAFNET/YAFNET/wiki/Yet-Another-Forum-Community-Support)
