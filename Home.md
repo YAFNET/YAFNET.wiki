@@ -17,7 +17,7 @@
 * [YAF.NET v3 Installation](https://github.com/YAFNET/YAFNET/wiki/Installation-YAF.NET-v3.x.x)
 
 ## Integration
-* [YAF.NET v4 Integration in to an existing ASP.NET Core Application (.NET 9)](https://github.com/YAFNET/YAFNET/wiki/YAF.NET-Integration-in-to-an-existing-ASP.NET-Core-Application)
+* [YAF.NET v4 Integration in to an existing ASP.NET Core Application (.NET 10)](https://github.com/YAFNET/YAFNET/wiki/YAF.NET-Integration-in-to-an-existing-ASP.NET-Core-Application)
 * [YAF.NET v3 Integration in to an existing ASP.NET Application (.NET Framwork 4.8.1)](https://github.com/YAFNET/YAFNET/wiki/YAF.NET-Integration-in-to-an-existing-ASP.NET-Application)
 
 ## Upgrade
