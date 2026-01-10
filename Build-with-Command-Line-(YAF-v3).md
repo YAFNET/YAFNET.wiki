@@ -24,20 +24,20 @@ from inside the ..\yafsrc\YetAnotherForum.NET folder install the node packages
 
 for Ms SQL Server
 ``` cmd
-> msbuild YAF.NET-SqlServer.sln
+> msbuild YAF.NET-SqlServer.slnx
 ```
 
 for MySQL
 ``` cmd
-> msbuild YAF.NET-MySql.sln
+> msbuild YAF.NET-MySql.slnx
 ```
 
 for PostgreSQL
 ``` cmd
-> msbuild YAF.NET-PostgreSQL.sln
+> msbuild YAF.NET-PostgreSQL.slnx
 ```
 
 for SQLite
 ``` cmd
-> msbuild YAF.NET-Sqlite.sln
+> msbuild YAF.NET-Sqlite.slnx
 ```
