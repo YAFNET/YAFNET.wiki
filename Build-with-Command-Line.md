@@ -2,7 +2,7 @@ Building the YAF.NET v4.x.x Source with the command line...
 
 ##### Pre-Requisites
 
-1. [.NET 9.0 SDK or higher](https://dotnet.microsoft.com/download/visual-studio-sdks)
+1. [.NET 10.0 SDK or higher](https://dotnet.microsoft.com/download/visual-studio-sdks)
 2. [Node.js](https://nodejs.org/en/download/current)
 
 ##### Execution
@@ -24,22 +24,22 @@ from inside the ..\yafsrc\YetAnotherForum.NET folder install the node packages
 
 for Ms SQL Server
 ``` cmd
-> dotnet build YAF.NET-SqlServer.sln
+> dotnet build YAF.NET-SqlServer.slnx
 ```
 
 for MySQL
 ``` cmd
-> dotnet build YAF.NET-MySql.sln
+> dotnet build YAF.NET-MySql.slnx
 ```
 
 for PostgreSQL
 ``` cmd
-> dotnet build YAF.NET-PostgreSQL.sln
+> dotnet build YAF.NET-PostgreSQL.slnx
 ```
 
 for SQLite
 ``` cmd
-> dotnet build YAF.NET-Sqlite.sln
+> dotnet build YAF.NET-Sqlite.slnx
 ```
 
 
