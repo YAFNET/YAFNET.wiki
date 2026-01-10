@@ -1,4 +1,4 @@
-* Written in C# ASP.NET (YAF.NET v4 - Microsoft .NET v8/YAF.NET v3 - Microsoft .NET Framework v4.8.1)
+* Written in C# ASP.NET (YAF.NET v4 - Microsoft .NET v10/YAF.NET v3 - Microsoft .NET Framework v4.8.1)
 * Source available under Apache
 * 100 % Free 
 
