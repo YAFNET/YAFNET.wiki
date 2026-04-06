@@ -161,7 +161,8 @@ await app.RunAsync();
     "BannedIpRedirectUrl": "",
     "URLRewritingMode": "Unicode",
     "UseHttpsRedirection": true,
-    "Area": "Forums"
+    "Area": "Forums",
+    "StaticFilesRoot": "Forums/"
   },
   .....
 }
