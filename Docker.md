@@ -18,12 +18,15 @@
 
 4. Replace the db passwords from `MyPass@word` with a real password
 
-5. Initial start of the containers:
+5. Build a docker image: 
+
 ```bash
-docker compose up -d
+$> docker-compose -f docker-compose-SqlServer.yml up --build
+```
+6. Run a container with: 
+
+```bash
+$> docker run --rm -it -p 8080:80 yafnet
 ```
 
-6. Restart containers:
-```bash
-docker compose restart
-```
+Open your browser and navigate to: localhost:8080
