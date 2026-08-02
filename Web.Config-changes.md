@@ -1,4 +1,4 @@
-# Web.Config changes from 2.30.16 to 3.2.10
+# Web.Config changes from 2.30.16 to 3.2.14
 
 Update the Web.config
 
@@ -38,7 +38,7 @@ Add the node...
       <probing privatePath="bin" />
       <dependentAssembly>
  <assemblyIdentity name="System.Diagnostics.DiagnosticSource" publicKeyToken="CC7B13FFCD2DDD51" culture="neutral"/>
- <bindingRedirect oldVersion="0.0.0.0-10.0.0.2" newVersion="10.0.0.2"/>
+ <bindingRedirect oldVersion="0.0.0.0-10.0.0.10" newVersion="10.0.0.10"/>
 </dependentAssembly>
    <dependentAssembly>
      <assemblyIdentity name="Newtonsoft.Json" publicKeyToken="30ad4fe6b2a6aeed" />
@@ -46,7 +46,7 @@ Add the node...
    </dependentAssembly>
    <dependentAssembly>
      <assemblyIdentity name="Microsoft.Bcl.AsyncInterfaces" publicKeyToken="cc7b13ffcd2ddd51"/>
-     <bindingRedirect oldVersion="0.0.0.0-10.0.0.2" newVersion="10.0.0.2"/>
+     <bindingRedirect oldVersion="0.0.0.0-10.0.0.10" newVersion="10.0.0.10"/>
    </dependentAssembly>
    <dependentAssembly>
      <assemblyIdentity name="Microsoft.Owin" publicKeyToken="31bf3856ad364e35" culture="neutral"/>
@@ -58,7 +58,7 @@ Add the node...
    </dependentAssembly>
    <dependentAssembly>
      <assemblyIdentity name="Microsoft.Extensions.Primitives" publicKeyToken="ADB9793829DDAE60" culture="neutral"/>
-     <bindingRedirect oldVersion="0.0.0.0-10.0.0.2" newVersion="10.0.0.2"/>
+     <bindingRedirect oldVersion="0.0.0.0-10.0.0.10" newVersion="10.0.0.10"/>
    </dependentAssembly>
    <dependentAssembly>
      <assemblyIdentity name="System.Runtime.CompilerServices.Unsafe" publicKeyToken="B03F5F7F11D50A3A" culture="neutral"/>
