@@ -61,7 +61,7 @@ will be
     }
   },
   "MailConfiguration": {
-    "Mail": "",
+    "UserName": "",
     "Password": "",
     "Host": "localhost",
     "Port": 25
