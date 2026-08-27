@@ -5,6 +5,9 @@ Make sure your server / Host has the following requirements:
 **Minimum Version Supported**
 * YAF 4.0.x - .NET 10.0
 
+> [!WARNING]  
+> If you want to Run the YAF ASP.NET Core application under IIS the [ASP.NET Core Module/Hosting Bundle](https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/iis/hosting-bundle?view=aspnetcore-10.0) needs to be installed.
+
 ### STEP 1. UNZIP
 
 1.  The first step after downloading the Install Package, is to Unzip YAF.NET and copy the content to the physical location where the Application (YAF) will be run from. 
