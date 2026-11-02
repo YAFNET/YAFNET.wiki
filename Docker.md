@@ -12,7 +12,7 @@ Prebuilt images are published on Docker Hub as [`yafnet/yafnet`](https://hub.doc
 ## Requirements
 
 - Docker with the Compose plugin (`docker compose`, Compose v2)
-- Run all commands from the `yafsrc` folder. The compose files mount the database init scripts from `./docker/...`, so they only work from there.
+- The [`yafsrc` folder of the repository](https://github.com/YAFNET/YAFNET/tree/master/yafsrc) with the compose files and the `docker` folder. Run all commands from the `yafsrc` folder: the compose files mount the database init scripts from `./docker/...`, so they only work from there.
 
 ## Quick start
 
@@ -55,7 +55,17 @@ environment:
   - MailConfiguration__Password=secret
 ```
 
-A list of all board configuration settings can be found in the [wiki](https://github.com/YAFNET/YAFNET/wiki/BoardConfiguration-Settings).
+A list of all board configuration settings can be found on the [BoardConfiguration Settings](BoardConfiguration-Settings) page.
+
+### Reverse proxy
+
+If you put a reverse proxy (nginx, Traefik, Caddy, ...) in front of the forum, the client address is taken from its `X-Forwarded-For` header. Proxies in private networks, like another container, are trusted automatically. A proxy or CDN in a public network (e.g. Cloudflare) must be added to [`TrustedProxies`](BoardConfiguration-Settings#security):
+
+```yaml
+environment:
+  - BoardConfiguration__TrustedProxies__0=173.245.48.0/20
+  - BoardConfiguration__TrustedProxies__1=103.21.244.0/22
+```
 
 ### Passwords
 
@@ -93,7 +103,7 @@ docker compose -f docker-compose-SqlServer.yml up -d
 
 ## Building the image yourself
 
-Each provider has its own Dockerfile in this folder (`docker/yaf-sqlserver`, `docker/yaf-mysql`, `docker/yaf-postgresql`, `docker/yaf-sqlite`). The build context is the `yafsrc` folder:
+Each provider has its own Dockerfile in the `yafsrc/docker` folder (`docker/yaf-sqlserver`, `docker/yaf-mysql`, `docker/yaf-postgresql`, `docker/yaf-sqlite`). The build context is the `yafsrc` folder:
 
 ```bash
 docker build -f docker/yaf-sqlserver/Dockerfile -t yafnet:sqlserver .
