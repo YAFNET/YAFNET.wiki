@@ -1,43 +1,32 @@
-Building the YAF.NET v3.2.x Source with the command line...
+# Build YAF.NET v3 with the command line
 
-##### Pre-Requisites
+The YAF.NET v3 source is in the [`netfx` branch](https://github.com/YAFNET/YAFNET/tree/netfx).
 
-1. [.NET Framework 4.8.1 SDK or higher](https://dotnet.microsoft.com/download/visual-studio-sdks)
-2. [Node.js](https://nodejs.org/en/download/current)
+## Requirements
 
-##### Execution
+1. [.NET Framework 4.8.1 Developer Pack](https://dotnet.microsoft.com/download/dotnet-framework/net481)
+2. [Visual Studio Build Tools](https://visualstudio.microsoft.com/downloads/#build-tools-for-visual-studio-2026) (MSBuild) or Visual Studio
+3. [Node.js](https://nodejs.org/en/download) (current LTS version)
 
-1. Install Node Packages
-from inside the ..\yafsrc\YetAnotherForum.NET folder install the node packages
+## Build
 
-``` cmd
-> npm install
-```
+1. Install the Node packages. In the `yafsrc/YetAnotherForum.NET` folder run:
 
-2. Compile the *JS* and *CSS* files
+   ```cmd
+   npm install
+   ```
 
-``` cmd
-> grunt
-```
+2. Compile the JavaScript and CSS files (in the same folder):
 
-3. Build the YAF.NET Source from the ..\yafsrc folder
+   ```cmd
+   npx grunt
+   ```
 
-for Ms SQL Server
-``` cmd
-> msbuild YAF.NET-SqlServer.slnx
-```
+3. Build the solution for your database from the `yafsrc` folder, in a *Developer Command Prompt*:
 
-for MySQL
-``` cmd
-> msbuild YAF.NET-MySql.slnx
-```
-
-for PostgreSQL
-``` cmd
-> msbuild YAF.NET-PostgreSQL.slnx
-```
-
-for SQLite
-``` cmd
-> msbuild YAF.NET-Sqlite.slnx
-```
+   | Database             | Command                                        |
+   |----------------------|------------------------------------------------|
+   | Microsoft SQL Server | `msbuild -restore YAF.NET-SqlServer.slnx`      |
+   | MySQL                | `msbuild -restore YAF.NET-MySql.slnx`          |
+   | PostgreSQL           | `msbuild -restore YAF.NET-PostgreSQL.slnx`     |
+   | SQLite               | `msbuild -restore YAF.NET-Sqlite.slnx`         |

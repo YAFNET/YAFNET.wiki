@@ -1,48 +1,43 @@
-Building the YAF.NET v4.x.x Source with the command line...
+# Build YAF.NET v4 with the command line
 
-##### Pre-Requisites
+## Requirements
 
-1. [.NET 10.0 SDK or higher](https://dotnet.microsoft.com/download/visual-studio-sdks)
-2. [Node.js](https://nodejs.org/en/download/current)
+1. [.NET 10.0 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) or later
+2. [Node.js](https://nodejs.org/en/download) (current LTS version)
 
-##### Execution
+## Build
 
-1. Install Node Packages
-from inside the ..\yafsrc\YetAnotherForum.NET folder install the node packages
+1. Install the Node packages. In the `yafsrc/YetAnotherForum.NET` folder run:
 
-``` cmd
-> npm install
+   ```cmd
+   npm install
+   ```
+
+2. Compile the JavaScript and CSS files (in the same folder):
+
+   ```cmd
+   npm run build
+   ```
+
+   This runs the default Grunt task. If you have installed the Grunt CLI globally (`npm install -g grunt-cli`), `grunt` works as well.
+
+3. Build the solution for your database from the `yafsrc` folder:
+
+   | Database             | Command                                  |
+   |----------------------|------------------------------------------|
+   | Microsoft SQL Server | `dotnet build YAF.NET-SqlServer.slnx`    |
+   | MySQL / MariaDB      | `dotnet build YAF.NET-MySql.slnx`        |
+   | PostgreSQL           | `dotnet build YAF.NET-PostgreSQL.slnx`   |
+   | SQLite               | `dotnet build YAF.NET-Sqlite.slnx`       |
+
+## Run
+
+Start the web project from the `yafsrc/YetAnotherForum.NET` folder, e.g. for SQL Server:
+
+```cmd
+dotnet run --project YAF-SqlServer.csproj
 ```
 
-2. Compile the *JS* and *CSS* files
+Set the connection string in `appsettings.json` first (see [Installation](Installation-YAF.NET-v4.x.x#step-4-edit-appsettingsjson)). On the first start you are redirected to the installation wizard.
 
-``` cmd
-> grunt
-```
-
-3. Build the YAF.NET Source from the ..\yafsrc folder
-
-for Ms SQL Server
-``` cmd
-> dotnet build YAF.NET-SqlServer.slnx
-```
-
-for MySQL
-``` cmd
-> dotnet build YAF.NET-MySql.slnx
-```
-
-for PostgreSQL
-``` cmd
-> dotnet build YAF.NET-PostgreSQL.slnx
-```
-
-for SQLite
-``` cmd
-> dotnet build YAF.NET-Sqlite.slnx
-```
-
-
-
-
-
+To run your local source in Docker instead, see [Docker - Test compose files](Docker#test-compose-files).
