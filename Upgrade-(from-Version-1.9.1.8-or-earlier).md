@@ -1,62 +1,54 @@
-# Upgrade from Version 1.9.1.8 (or earlier) to YAF.NET v2.31.16
+# Upgrade from version 1.9.1.8 (or earlier) to YAF.NET v2.31.16
 
-### STEP 1. BACKUP
+> [!NOTE]
+> This page is only for very old forums. Upgrade to v2.31.16 first, then follow [Upgrade an existing installation](Upgrade-an-Existing-YAF.NET-Installation) to v3, and then [Upgrade to YAF.NET v4](Upgrade-to-YAF-v4).
 
-1.  **BACKUP YOUR DATABASE**
-2. Backup all your existing installation YAF files
+## STEP 1. Backup
 
-***
+1. **Back up your database.**
+2. Back up all files of your existing installation.
 
-### STEP 2. REMOVE
+## STEP 2. Remove the old files
 
-1.  Remove the following directories from your forum root directory:
+Remove the following folders from your forum root folder:
 
-* _\bin_
-* _\classes_
-* _\controls_
-* _\defs_
-* _\editors_
-* _\install_
-* _\language_
-* _\pages_
-* _\template_
-* _\themes_
-* _\Web References_
+* `bin`
+* `classes`
+* `controls`
+* `defs`
+* `editors`
+* `install`
+* `language`
+* `pages`
+* `template`
+* `themes`
+* `Web References`
 
-2. Be careful not to delete the /images or /Uploads directory.
-3.  **BACKUP YOUR DATABASE**
+> [!WARNING]
+> Don't delete the `images` and `Uploads` folders.
 
-***
+## STEP 3. Unzip
 
-### STEP 3. UNZIP
+Unzip the v2.31.16 upgrade package into the forum root folder. The YAF.NET `bin` folder **must** be in your application root.
 
-1.  Unzip the file structure YAF-vX.X.X-Upgrade ZIP archive to the folder you want to run YAF to run inside. The YAF \Bin directory **must** be in your application root.
-***
+## STEP 4. Update the config files
 
-### STEP 4. UPGRADE - The WEB.CONFIG FILE
+1. Migrate your `web.config` with the [migration tool](https://yetanotherforum.net/MigrationTool).
+2. Copy `configs\db.config` to the folder of the `web.config` and enter your connection string. Until now it was set in the `yafnet.config`:
 
-Please follow these important directions:
+   ```xml
+   <connstr>user id=xxx;pwd=xxx;data source=(local);initial catalog=yafnet;timeout=90</connstr>
+   ```
 
-1. You need to Migrate your web.config You Can do that with our Migration Tool...
-[https://yetanotherforum.net/MigrationTool](https://yetanotherforum.net/MigrationTool)
+   In the `db.config` it becomes:
 
-2. Copy the the configs\db.config to the same folder as the web.config you need to modify the connection string in the db.config. Previously that connection string was set in the yafnet.config under..
+   ```xml
+   <add name="yafnet" connectionString="user id=xxx;pwd=xxx;data source=(local);initial catalog=yafnet;timeout=90" providerName="System.Data.SqlClient" />
+   ```
 
-```xml
-<connstr>user id=xxx;pwd=xxx;data source=(local);initial catalog=yafnet;timeout=90</connstr>
-```
+3. Copy `configs\app.config` and `configs\mail.config` to the folder of the `web.config`.
+4. Enter your SMTP server in the `mail.config`.
 
-that string needs to be entered in the db.config
+## STEP 5. Automatic database upgrade
 
-```xml
-<add name="yafnet" connectionString="user id=xxx;pwd=xxx;data source=(local);initial catalog=yafnet;timeout=90" providerName="System.Data.SqlClient"/>
-```
-
-3. Also Copy the configs\app.config and configs\mail.config to the same folder as the web.config.
-
-4. Modify the SMTP settings by entering your mail server information In the mail.config.
-
-***
-
-### STEP 5. Auto UPGRADE
-1. When the Application runs after the files are copied to the server, then the Database will be updated automatically.
+Start the forum. It detects the old database version and upgrades the database automatically.

@@ -1,10 +1,9 @@
-# Web.Config changes from 2.30.16 to 3.2.14
+# web.config changes from v2.30.16 to v3.2.14
 
-Update the Web.config
+> [!NOTE]
+> Only needed when you upgrade a YAF.NET **v2** forum to v3. The [migration tool](https://yetanotherforum.net/MigrationTool) makes these changes for you; this page lists them for manual changes. See [Upgrade an existing installation](Upgrade-an-Existing-YAF.NET-Installation).
 
-Please follow these important directions:
-
-Remove the node....
+Remove the node:
 
 ```xml
  <roleManager ....>
@@ -16,7 +15,7 @@ Remove the node....
 
 * * *
 
-Remove the node....
+Remove the node:
 
 ```xml
  <profile ...>
@@ -29,8 +28,8 @@ Remove the node....
 
 * * *
 
-## assemblyBinding Section
-Add the node...
+## assemblyBinding section
+Add the node:
 ```xml
 </system.web>
   <runtime>
@@ -82,7 +81,7 @@ Add the node...
 ```
 * * *
 
-Remove line....
+Remove the line:
 
 ```xml
   <add name="TaskModule" type="YAF.Core.TaskModule, YAF.Core" />
@@ -90,7 +89,7 @@ Remove line....
 
 * * *
 
-Remove line....
+Remove the line:
 
 ```xml
  <remove name="TaskModule" />
@@ -98,19 +97,19 @@ Remove line....
 
 * * *
 
-Remove line....
+Remove the line:
 
 ```xml
  <add name="TaskModule" type="YAF.Core.TaskModule, YAF.Core" preCondition="managedHandler" />
 ```
 
-Remove line....
+Remove the line:
 
 ```xml
  <add namespace="YAF.Utils" />
 ```
 
-Remove...
+Remove:
 
 ```xml
 <authentication mode="Forms">
@@ -118,15 +117,16 @@ Remove...
     </authentication>
 ```
 
-**IMPORTANT Membership Migration**
-The Membership settings need to me transferred to The appSettings section in the app.config.
+## IMPORTANT: Membership migration
 
-The line ...
+The membership settings must be moved to the `appSettings` section in the `app.config`. Without them, users can't log in with their old passwords.
+
+The line:
 ```xml
 <membership defaultProvider="YafMembershipProvider" hashAlgorithmType="SHA1">
 ```
 
-will be in the app.config
+becomes in the `app.config`:
 ```xml
 <add key="YAF.LegacyMembershipHashAlgorithmType" value="SHA1" />
 ```
@@ -140,13 +140,15 @@ and
              />
 ```
 
-will be in the app.config
+becomes in the `app.config`:
 ```xml
  <add key="YAF.LegacyMembershipPasswordFormat" value="Hashed" />
   <add key="YAF.LegacyMembershipHashCase" value="Upper" />
   <add key="YAF.LegacyMembershipHashHex" value="true" />
 ```
 
-After that Remove the entire Membership Node.
+After that, remove the entire `<membership>` node.
+
+When you later upgrade to v4, these keys move to the `BoardConfiguration` section of the `appsettings.json`, see [Upgrade to YAF.NET v4](Upgrade-to-YAF-v4#legacy-membership-settings).
 
 * * *
