@@ -110,3 +110,5 @@ Only needed if your forum was **originally installed with a version before 3.0**
 ## STEP 6. Automatic database upgrade
 
 Start the forum. It detects the old database version and upgrades the database automatically.
+
+If something goes wrong, see [Troubleshooting](Troubleshooting).

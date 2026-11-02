@@ -1,40 +1,49 @@
 # YAF.NET Documentation
 
-**YetAnotherForum.NET** (YAF.NET) is an open source discussion forum for ASP.NET Core. The current version is **YAF.NET v4** (.NET 10). **YAF.NET v3** (.NET Framework 4.8.1) is still maintained in the [`netfx` branch](https://github.com/YAFNET/YAFNET/tree/netfx).
+**YetAnotherForum.NET** (YAF.NET) is an open source discussion forum for ASP.NET Core: [about YAF.NET](About-YAF.NET) and its [features](YAF.NET-Features).
 
-## Information
-* [About YAF.NET](About-YAF.NET)
-* [YAF.NET Features](YAF.NET-Features)
+This documentation is for **YAF.NET v4** (.NET 10). Pages for older versions are in the [legacy section](#legacy-yafnet-v3-and-older) at the end.
 
-## Installation
-* [Installation of YAF.NET v4](Installation-YAF.NET-v4.x.x)
-* [Running YAF.NET with Docker](Docker)
-* [Installation of YAF.NET v3](Installation-YAF.NET-v3.x.x)
+## Getting started
 
-## Upgrade
-* [Upgrade from YAF.NET 3.x (or earlier) to v4](Upgrade-to-YAF-v4)
-* [Upgrade an existing YAF.NET 3.x installation](Upgrade-an-Existing-YAF.NET-Installation)
-* [Upgrade from version 1.9.1.8 (or earlier) to v2.31.16](Upgrade-(from-Version-1.9.1.8-or-earlier))
-* [web.config changes from v2.30.16 to v3.2.14](Web.Config-changes)
+Choose how you want to run the forum:
+
+| Hosting | Guide |
+|---------|-------|
+| Docker (all platforms) | [Running YAF.NET with Docker](Docker) - the quickest way to start |
+| Windows with IIS | [Installation of YAF.NET v4](Installation-YAF.NET-v4.x.x) |
+| Linux with nginx | [Hosting on Linux with nginx](Hosting-on-Linux-with-nginx) |
+| Inside your own ASP.NET Core application | [Integration into an existing ASP.NET Core application](YAF.NET-Integration-in-to-an-existing-ASP.NET-Core-Application) |
+
+Upgrading from YAF.NET 3.x or older? See [Upgrade to YAF.NET v4](Upgrade-to-YAF-v4).
 
 ## Configuration
 * [BoardConfiguration Settings (appsettings.json)](BoardConfiguration-Settings)
+* [Reverse proxy and Cloudflare](Reverse-Proxy-and-Cloudflare)
+* [Push notifications](Push-Notifications)
+
+## Administration
 * [Set up a private forum (admin has to approve new users)](Setup-a-Private-Forum---Admin-has-to-approve-new-Users)
 * [Protect YAF.NET against spam bots](Protect-YAF.NET-against-Spam-BOTS)
 * [Change the board logo](Change-Board-Logo)
-* [Migrate a v3 database from SQL Server to SQLite](Migrate-DB-from-MsSql-to-Sqlite)
-
-## Customization
 * [Create a new theme or modify an existing one](Customization)
 
-## Integration
-* [Integrate YAF.NET v4 into an existing ASP.NET Core application (.NET 10)](YAF.NET-Integration-in-to-an-existing-ASP.NET-Core-Application)
-* [Integrate YAF.NET v3 into an existing ASP.NET application (.NET Framework 4.8.1)](YAF.NET-Integration-in-to-an-existing-ASP.NET-Application)
-
-## Building the source
-* [Build YAF.NET v4 with the command line](Build-with-Command-Line)
-* [Build YAF.NET v4 with Visual Studio](Build-with-Visual-Studio)
-* [Build YAF.NET v3 with the command line](Build-with-Command-Line-(YAF-v3))
-
-## Support
+## Troubleshooting
+* [Troubleshooting](Troubleshooting) - logs, IIS errors and common problems
 * [Community support](Yet-Another-Forum-Community-Support)
+
+## Development
+* [Build with the command line](Build-with-Command-Line)
+* [Build with Visual Studio](Build-with-Visual-Studio)
+
+## Legacy: YAF.NET v3 and older
+
+YAF.NET v3 (.NET Framework 4.8.1) is maintained in the [`netfx` branch](https://github.com/YAFNET/YAFNET/tree/netfx).
+
+* [Installation of YAF.NET v3](Installation-YAF.NET-v3.x.x)
+* [Upgrade an existing installation to v3.2.x](Upgrade-an-Existing-YAF.NET-Installation)
+* [Integrate YAF.NET v3 into an existing ASP.NET application](YAF.NET-Integration-in-to-an-existing-ASP.NET-Application)
+* [Build YAF.NET v3 with the command line](Build-with-Command-Line-(YAF-v3))
+* [Migrate a v3 database from SQL Server to SQLite](Migrate-DB-from-MsSql-to-Sqlite)
+* [web.config changes from v2.30.16 to v3.2.14](Web.Config-changes)
+* [Upgrade from version 1.9.1.8 (or earlier) to v2.31.16](Upgrade-(from-Version-1.9.1.8-or-earlier))

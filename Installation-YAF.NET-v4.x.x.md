@@ -1,7 +1,7 @@
 # Installation of YAF.NET v4.x.x
 
 > [!TIP]
-> The fastest way to try YAF.NET is [Docker](Docker): one command starts the forum together with its database.
+> The fastest way to try YAF.NET is [Docker](Docker): one command starts the forum together with its database. For Linux without Docker, see [Hosting on Linux with nginx](Hosting-on-Linux-with-nginx).
 
 ## Requirements
 
@@ -35,7 +35,7 @@ When the forum starts for the first time, it detects the empty database and the 
 1. `ConnectionStrings:DefaultConnection`: the connection string to your database. The `appsettings.json` contains an example for each database.
 2. `BoardConfiguration:ConnectionProviderName`: the provider for your database, see [BoardConfiguration Settings](BoardConfiguration-Settings#database).
 3. `MailConfiguration`: your SMTP server (`Host`, `Port` and, if the server needs authentication, `UserName` and `Password`).
-4. (Optional) `VapidConfiguration`: a public and a private key to turn on browser push notifications. You can generate a key pair at [yetanotherforum.net/Vapid-Keys](https://yetanotherforum.net/Vapid-Keys). Push notifications are turned off while the keys are empty.
+4. (Optional) `VapidConfiguration`: a public and a private key to turn on browser push notifications. You can generate a key pair at [yetanotherforum.net/Vapid-Keys](https://yetanotherforum.net/Vapid-Keys). Push notifications are turned off while the keys are empty. See [Push notifications](Push-Notifications).
 5. (Optional) `BoardConfiguration`: all other settings are described on the [BoardConfiguration Settings](BoardConfiguration-Settings) page.
 
 ```json
@@ -61,7 +61,7 @@ When the forum starts for the first time, it detects the empty database and the 
 ```
 
 > [!NOTE]
-> If the forum runs behind a reverse proxy or CDN in a public network (e.g. Cloudflare), add its addresses to [`TrustedProxies`](BoardConfiguration-Settings#security). Otherwise all users get the address of the proxy.
+> If the forum runs behind a reverse proxy or CDN in a public network (e.g. Cloudflare), add its addresses to [`TrustedProxies`](BoardConfiguration-Settings#security). Otherwise all users get the address of the proxy. See [Reverse proxy and Cloudflare](Reverse-Proxy-and-Cloudflare).
 
 ## STEP 5. Run the installation wizard
 
@@ -70,3 +70,5 @@ Open the forum in your browser, e.g. `https://localhost/`. You are redirected to
 1. checks the database connection,
 2. creates the database tables,
 3. creates the board and the admin account.
+
+If something goes wrong, see [Troubleshooting](Troubleshooting).

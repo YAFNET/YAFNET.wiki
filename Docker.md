@@ -59,7 +59,7 @@ A list of all board configuration settings can be found on the [BoardConfigurati
 
 ### Reverse proxy
 
-If you put a reverse proxy (nginx, Traefik, Caddy, ...) in front of the forum, the client address is taken from its `X-Forwarded-For` header. Proxies in private networks, like another container, are trusted automatically. A proxy or CDN in a public network (e.g. Cloudflare) must be added to [`TrustedProxies`](BoardConfiguration-Settings#security):
+If you put a reverse proxy (nginx, Traefik, Caddy, ...) in front of the forum, the client address is taken from its `X-Forwarded-For` header. Proxies in private networks, like another container, are trusted automatically. A proxy or CDN in a public network (e.g. Cloudflare) must be added to [`TrustedProxies`](BoardConfiguration-Settings#security) (see [Reverse proxy and Cloudflare](Reverse-Proxy-and-Cloudflare), also for the `https` links behind a proxy):
 
 ```yaml
 environment:
