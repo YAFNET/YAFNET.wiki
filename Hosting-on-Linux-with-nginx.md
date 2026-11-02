@@ -70,7 +70,6 @@ SyslogIdentifier=yafnet
 User=yafnet
 Environment=ASPNETCORE_ENVIRONMENT=Production
 Environment=ASPNETCORE_URLS=http://127.0.0.1:5000
-Environment=ASPNETCORE_FORWARDEDHEADERS_ENABLED=true
 Environment=DOTNET_NOLOGO=true
 
 [Install]
@@ -78,7 +77,10 @@ WantedBy=multi-user.target
 ```
 
 * `ASPNETCORE_URLS` lets Kestrel listen only on `localhost`, so the forum can only be reached through nginx.
-* `ASPNETCORE_FORWARDEDHEADERS_ENABLED` makes the forum use the `X-Forwarded-Proto` header from nginx. Without it, the forum thinks it runs on `http` and creates `http://` links, e.g. in emails. This setting accepts the forwarded headers from every address, so only use it when Kestrel listens on `localhost` as above.
+* nginx runs on the same host, so the forum trusts its `X-Forwarded-For` and `X-Forwarded-Proto` headers automatically: it gets the real client address and knows that the original request was HTTPS.
+
+> [!NOTE]
+> YAF.NET v4.0.10 and older ignore `X-Forwarded-Proto` and create `http://` links behind nginx. For these versions add `Environment=ASPNETCORE_FORWARDEDHEADERS_ENABLED=true` to the service, see [Reverse proxy and Cloudflare](Reverse-Proxy-and-Cloudflare#yafnet-v4010-and-older).
 
 Start the service and check that it runs:
 

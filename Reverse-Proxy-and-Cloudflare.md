@@ -61,16 +61,18 @@ nginx then forwards the real client address to the forum. `TrustedProxies` is no
 
 ## HTTPS at the proxy (http or https links)
 
-If the proxy handles HTTPS and forwards the requests to the forum over plain HTTP, the forum must know that the original request was HTTPS. Otherwise it creates `http://` links, e.g. in emails and feeds.
+If the proxy handles HTTPS and forwards the requests to the forum over plain HTTP, the forum must know that the original request was HTTPS. Otherwise it creates `http://` links, e.g. in emails and feeds, and its cookies aren't marked as secure.
 
-* **IIS**: works automatically.
-* **Kestrel behind a proxy on the same host** (nginx, Caddy): set the environment variable `ASPNETCORE_FORWARDEDHEADERS_ENABLED=true` and send the `X-Forwarded-Proto` header from the proxy, see [Hosting on Linux with nginx](Hosting-on-Linux-with-nginx#step-4-create-the-systemd-service).
-* **Docker behind a proxy container**: set `ASPNETCORE_FORWARDEDHEADERS_ENABLED=true` in the `environment` of the `yafnet` service.
-
-> [!WARNING]
-> `ASPNETCORE_FORWARDEDHEADERS_ENABLED=true` accepts the forwarded headers from **every** address. Only use it when the forum can't be reached directly, i.e. Kestrel listens only on `localhost`, or the container port is only reachable from the proxy.
+The proxy sends the original scheme in the `X-Forwarded-Proto` header (nginx: `proxy_set_header X-Forwarded-Proto $scheme;`, Caddy and Traefik send it automatically). Since **YAF.NET v4.0.11**, the forum uses this header from trusted proxies, the same as `X-Forwarded-For`. Nothing else has to be configured. Under IIS it always works.
 
 Also set `UseHttpsRedirection` to `false` when the proxy already redirects HTTP to HTTPS.
+
+### YAF.NET v4.0.10 and older
+
+These versions ignore `X-Forwarded-Proto`. As a workaround, set the environment variable `ASPNETCORE_FORWARDEDHEADERS_ENABLED=true`: in the systemd service (`Environment=ASPNETCORE_FORWARDEDHEADERS_ENABLED=true`), or in the `environment` of the `yafnet` service with Docker.
+
+> [!WARNING]
+> `ASPNETCORE_FORWARDEDHEADERS_ENABLED=true` accepts the forwarded headers from **every** address. Only use it when the forum can't be reached directly, i.e. Kestrel listens only on `localhost`, or the container port is only reachable from the proxy. Remove it after updating to v4.0.11 or later.
 
 ## Checking the result
 
