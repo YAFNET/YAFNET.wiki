@@ -1,64 +1,58 @@
-How to protect your Forum from Spammers
-===================
+# Protect YAF.NET against spam bots
 
-With the following Documentation we will Guide you on how to protect your forum from those unwanted Spam bots 
+YAF.NET checks for spammers at two points: when they **register**, and when they **post** content. This page shows the recommended settings for both.
 
-----------
+## Registration
 
-## Registration 
-The first step to stop spam bots is from detecting them during the registration and block them.
+### External anti-spam services
 
-### Detected Bot's automatically
-YAF.NET provides multiple ways of detecting Spam Bots during registration via... 
+YAF.NET can check new users against [StopForumSpam.com](https://www.stopforumspam.com) and [BotScout.com](https://botscout.com). These services check the user's IP address, email address and user name against their databases of known spammers. YAF.NET can also report detected spammers back to them.
 
-1. External Anti Spam APIs such as [StopForumSpam.com](http://stopforumspam.com) and [BotScout.com](http://botscout.com)
+1. Get the free API keys: [StopForumSpam key](https://www.stopforumspam.com/signup) and [BotScout key](https://botscout.com/getkey.htm).
+2. Go to **Host Settings > Bot Spam Settings (User Checking)** and enter the keys.
+3. In **Choose a Service for Automatically User Bot Checking**, select one service, or both combined:
+   * **StopForumSpam.com & BotScout.com** - both services must detect the user
+   * **StopForumSpam.com or BotScout.com** - one service is enough (**recommended**)
 
-   Those services check the user's ip address, email address and user name against there database. And report back if that is a known user (YAF.NET also provides the opposite way of reporting spam bots to their service).
-   
-   In the host settings > Bot Spam Settings (User Checking) > Choose a Service for Automatically User Bot Checking. There are multiple options to use that services by using only one, or both combined. Which means both services have to make a positive detection, or at least one have to make a possitive one. The recommend solution is to use the Setting **StopForumSpam.com or BotScout.com (Needs Registration)**.
-   
-   Both Services needs (free) registration in order to use them you can get a [BotScout Key here](http://botscout.com/getkey.htm) and a [StopForumSpam here](http://www.stopforumspam.com/signup). The keys needs to be entered in the host settings under Bot Spam Settings (User Checking).
+#### What happens when a bot is detected
 
-  #### Handling of Bots during Registration
-  YAF.NET provides multiple options of what to do when such spam bot is detected...
-  * Do nothing
-  * Approve User & Send Admin an Email
-  * Block User (Recommended option)
-
-  In each case the detection is logged to the event log and spam log.
-
-  YAF.NET has also it's own Database to block & detected known ip addresses, user names and email addresses. Once a bot is detected via the external Anti Spam Database you can set up YAF to log that user in to the internal database via the Setting Host Settings > Bot Spam Settings (User Checking) > **Automatically Ban Ip Address of Detected Bot**.
-
-  The Database of banned ip address, user names and email addresses can be viewed and edited from within the Admin Interface under Admin > Spam Protection.
-  
-  *NOTE: If you do not want to use external Databases the StopForumSpam.com database can be imported directlly in to YAF.*
-
-2. Internal Spam Check Words this system checks for spefic words (including urls). In the case of the registration it checks the information provided from the user profile. This system also checks user profile changes after the registration, this also includes the user signature.
-
-   This system is always turned on. There is already a list of highly used words by spammers included with YAF.NET, when you install or upgrade.
-   
-   You can see the list of existing words under  Admin > Spam Protection > **Spam Check Words**, and of course add your own ones (the system supports REGEX).
-
-===================
-
-## Content Checking
-YAF.NET can also detect spammer's when they are trying to post spam content on the forum. Simliar to the registration process there are multiple external Services available and multiple options of handling positiv detections.
-
-### SPAM Service
-Under Host > Host Settings > Spam Settings (Content Checking) > **Choose a SPAM Service for Automatically SPAM Checking**
-* BlogSpam.NET API
-* Akismet API (Needs Registration)
-* Internal Spam Check Words (Recommended)
-
-At this point the only one which is relieble at the moment is the Internal Spam Check Words system.
-
-#### Handling of as SPAM Detected Messages
-Under Host > Host Settings > Spam Settings (Content Checking) > **Handling of as SPAM Detected Messages** you have multiple options of what to do with the user and or the post...
+Choose the action in **Handling of Bots during Registration** in the same section:
 
 * Do nothing
-* Flag Message as Unapproved - So it needs to be a approved by an Moderator or Admin.
-* Reject Message
-* Delete & Ban user (Recommend if you use the Internal Spam Check Words)
+* Approve User & Log User & Send Admin an Email
+* Block User (**recommended**)
 
+Every detection is written to the event log and the spam log.
 
-To prevent real users from being accidently detected by the system you can define a number of posts a user needs to have before he or she gets excluded from the spam check under Host > Host Settings > Spam Settings (Content Checking) > User Post Count to be ignored from Spam Check
+Turn on **Automatically Ban Ip Address of Detected Bot** to add the IP address of a detected bot to YAF.NET's own ban list. The ban lists for IP addresses, user names, email addresses, countries and user agents can be viewed and edited under **Admin > Spam Protection**.
+
+> [!TIP]
+> If you don't want to use an external service, you can import the StopForumSpam.com database directly into YAF.NET's ban lists.
+
+### Spam check words
+
+YAF.NET has its own list of spam words (including URLs). During registration the user profile is checked against it, and later every profile change, including the signature.
+
+This check is always on. A list of words commonly used by spammers is added when you install or upgrade YAF.NET. You can view the list and add your own words, including regular expressions, under **Admin > Spam Protection > Spam Words**.
+
+## Content checking
+
+YAF.NET can also detect spam when a user creates a post.
+
+### Spam service
+
+Under **Host Settings > Spam Settings (Content Checking) > Choose a SPAM Service for Automatically SPAM Checking** select:
+
+* **Internal Spam Check Words** (**recommended**) - uses the spam words list from above
+* BlogSpam.NET API - an external service, which has not been reliable for a long time
+
+### What happens with a spam post
+
+Under **Host Settings > Spam Settings (Content Checking) > Handling of as SPAM Detected Messages** choose what happens with the post and the user:
+
+* Do nothing
+* Flag the message as unapproved - a moderator or admin has to approve it
+* Reject the message
+* Delete the message and ban the user (**recommended** with the internal spam words)
+
+To prevent real users from being detected by mistake, set **User Post Count to be ignored from Spam Check**. Users with at least this number of posts are not checked any more.
