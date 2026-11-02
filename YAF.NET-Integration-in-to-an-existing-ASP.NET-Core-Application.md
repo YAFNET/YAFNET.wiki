@@ -1,74 +1,57 @@
-If you want to integrate YAF.NET in to an existing .NET (Core) 10 Application there is an Sample Application available 
+# Integrate YAF.NET v4 into an existing ASP.NET Core application
 
-https://github.com/YAFNET/YAF.SampleWebApplication/releases
+This page shows how to add the forum to an existing ASP.NET Core (.NET 10) application. The forum runs inside its own [Razor Pages area](https://learn.microsoft.com/aspnet/core/mvc/controllers/areas) (`Forums` in the examples below), next to your own pages.
 
-This Application is a Standard Visual Studio Sample ASP.NET Core Application, including YAF.NET integrated Area
+> [!TIP]
+> A complete working example is available as the [YAF.NET Sample Application](https://github.com/YAFNET/YAF.SampleWebApplication/releases). It is a standard Visual Studio ASP.NET Core application with YAF.NET integrated as an area. Start from there if you are not sure about a step.
 
-If you want to manually integrate YAF.NET here is an very quick Guide on how to do it...
+## STEP 1. Add the NuGet packages
 
-# Quick Guide
+1. Install the [YAFNET.RazorPages](https://www.nuget.org/packages/YAFNET.RazorPages/) package. It contains the forum pages and static files.
 
-## Add the YAF Nuget Packages
-1. Install the [YAFNET.RazorPages](https://www.nuget.org/packages/YAFNET.RazorPages/) Package via Nuget Browser or the console
+   [![NuGet](https://img.shields.io/nuget/v/YAFNET.RazorPages.svg)](https://nuget.org/packages/YAFNET.RazorPages)
 
-[![NuGet](https://img.shields.io/nuget/v/YAFNET.RazorPages.svg)](https://nuget.org/packages/YAFNET.RazorPages)
+   ```cmd
+   dotnet add package YAFNET.RazorPages
+   ```
 
-``` cmd
-> dotnet add package YAFNET.RazorPages
-```
+2. Install **one** data provider package for the database you want to use:
 
-> [!NOTE]  
-> If you want to use the Pages Directly, without using the RazorPages Nuget Package. Then you would need to copy the Areas and wwwroot folder from the Razor Pages Source [https://github.com/YAFNET/YAFNET/tree/master/yafsrc/YAFNET.UI/YAFNET.RazorPages](https://github.com/YAFNET/YAFNET/tree/master/yafsrc/YAFNET.UI/YAFNET.RazorPages).
+   | Database             | Package                                                                             |
+   |----------------------|-------------------------------------------------------------------------------------|
+   | Microsoft SQL Server | [YAFNET.Data.SqlServer](https://www.nuget.org/packages/YAFNET.Data.SqlServer/)     |
+   | MySQL / MariaDB      | [YAFNET.Data.MySQL](https://www.nuget.org/packages/YAFNET.Data.MySQL/)             |
+   | PostgreSQL           | [YAFNET.Data.PostgreSQL](https://www.nuget.org/packages/YAFNET.Data.PostgreSQL/)   |
+   | SQLite               | [YAFNET.Data.Sqlite](https://www.nuget.org/packages/YAFNET.Data.Sqlite/)           |
+
+   ```cmd
+   dotnet add package YAFNET.Data.SqlServer
+   ```
+
+3. (Optional) Install [YAFNET.UI.Chat](https://www.nuget.org/packages/YAFNET.UI.Chat/) if you want the real-time chat. The chat is a Blazor component, see the optional lines in `Program.cs` below.
+
+> [!NOTE]
+> If you want to customize the forum pages instead of using the `YAFNET.RazorPages` package, copy the `Areas` and `wwwroot` folders from the [Razor Pages source](https://github.com/YAFNET/YAFNET/tree/master/yafsrc/YAFNET.UI/YAFNET.RazorPages) into your project and add the [YAFNET.Web](https://www.nuget.org/packages/YAFNET.Web) package instead:
 >
-> And add the YAFNET.Web Nuget Package
-> [![NuGet](https://img.shields.io/nuget/v/YAFNET.Web.svg)](https://nuget.org/packages/YAFNET.Web)
->
-> ``` cmd
-> > dotnet add package YAFNET.Web
+> ```cmd
+> dotnet add package YAFNET.Web
 > ```
+>
+> In that case remove the `.AddYafRazorPages(builder.Environment)` call from `Program.cs`.
 
+## STEP 2. Program.cs
 
-2. Depending on which Data Provider you want top use add the package ..
+```csharp
+using Autofac;
+using Autofac.Extensions.DependencyInjection;
 
-[**YAFNET.Data.SqlServer**](https://www.nuget.org/packages/YAFNET.Data.SqlServer/) Package via Nuget Browser or the console
+using YAF.Core.Context;
+using YAF.Core.Extensions;
+using YAF.RazorPages;
 
-[![NuGet](https://img.shields.io/nuget/v/YAFNET.Data.SqlServer.svg)](https://nuget.org/packages/YAFNET.Data.SqlServer)
-
-``` cmd
-> dotnet add package YAFNET.Data.SqlServer
-```
-
-[**YAF.Data.MySQL**](https://www.nuget.org/packages/YAFNET.Data.MySQL/) Package via Nuget Browser or the console
-
-[![NuGet](https://img.shields.io/nuget/v/YAFNET.Data.MySQL.svg)](https://nuget.org/packages/YAFNET.Data.MySQL)
-
-``` cmd
-> dotnet add package YAFNET.Data.MySQL
-```
-
-[**YAFNET.Data.PostgreSQL**](https://www.nuget.org/packages/YAFNET.Data.PostgreSQL/) Package via Nuget Browser or the console
-
-[![NuGet](https://img.shields.io/nuget/v/YAFNET.Data.PostgreSQL.svg)](https://nuget.org/packages/YAFNET.Data.PostgreSQL)
-
-``` cmd
-> dotnet add package YAFNET.Data.PostgreSQL
-```
-
-[**YAFNET.Data.Sqlite**](https://www.nuget.org/packages/YAFNET.Data.Sqlite/) Package via Nuget Browser or the console
-
-[![NuGet](https://img.shields.io/nuget/v/YAFNET.Data.Sqlite.svg)](https://nuget.org/packages/YAFNET.Data.Sqlite)
-
-``` cmd
-> dotnet add package YAFNET.Data.Sqlite
-```
-
-## Getting Started
-
-### Program.cs
-
-``` csharp
 var builder = WebApplication.CreateBuilder(args);
 
+// YAF.NET uses Autofac as dependency injection container
 builder.Host.UseServiceProviderFactory(new AutofacServiceProviderFactory());
 
 builder.Host.ConfigureYafLogging();
@@ -83,32 +66,32 @@ builder.Services.AddRazorPages(options =>
     options.Conventions.AddAreaPageRoute("Forums", "/SiteMap", "/Sitemap.xml");
 }).AddYafRazorPages(builder.Environment);
 
-builder.Services.AddYafCore(builder.Configuration);
+// the second parameter is a comma separated list of routes the service worker (PWA) pre-caches
+builder.Services.AddYafCore(builder.Configuration, "/Forums");
 
-// only needed for blazor
+// only needed for the chat (YAFNET.UI.Chat)
 builder.Services.AddServerSideBlazor();
 
 var app = builder.Build();
 
-....
+if (app.Environment.IsDevelopment())
+{
+    app.UseDeveloperExceptionPage();
+}
+else
+{
+    app.UseExceptionHandler("/Forums/Error");
+    app.UseHsts();
+}
 
 app.RegisterAutofac();
 
-app.UseAntiXssMiddleware();
-
-app.UseStaticFiles();
-
-app.UseSession();
-
-app.UseYafCore(BoardContext.Current.ServiceLocator, app.Environment);
+// adds static files, session, security headers, routing, authentication, ...
+app.UseYafCore(BoardContext.Current.ServiceLocator);
 
 app.UseRobotsTxt(app.Environment);
 
 app.MapRazorPages();
-
-// only needed for blazor
-app.MapBlazorHub();
-app.MapFallbackToPage("/_Host");
 
 app.MapAreaControllerRoute(
     name: "default",
@@ -117,32 +100,35 @@ app.MapAreaControllerRoute(
 
 app.MapControllers();
 
-app.MapHub<NotificationHub>("/NotificationHub");
-app.MapHub<ChatHub>("/ChatHub");
+// SignalR hubs for the real-time notifications
+app.MapYafHubs();
 
-app.MapHub<AllChatHub>("/AllChatHub");
+// only needed for the chat (YAFNET.UI.Chat)
+app.MapBlazorHub();
+app.MapHub<YAF.UI.Chat.AllChatHub>("/AllChatHub");
+app.MapFallbackToPage("/_Host");
 
 await app.RunAsync();
-
 ```
 
+> [!NOTE]
+> `UseYafCore` already registers `UseStaticFiles`, `UseSession`, the anti-XSS middleware, `UseRouting`, `UseAuthentication` and `UseAuthorization`. Don't add them a second time.
 
-> [!NOTE]  
-> Remove the `.AddYafRazorPages(app.Environment);` if you use the source version
+## STEP 3. appsettings.json
 
-### appSettings.json
-1. The **DefaultConnection** section needs to be added for the server connection
-2. The **MailConfiguration** section needs to be added for the mail server configuration
-3. The **BoardConfiguration** section needs to be added for YAFNET Configuration
+Add the following sections to your `appsettings.json`:
 
-``` json
+1. `ConnectionStrings:DefaultConnection` - the connection string to the forum database
+2. `MailConfiguration` - your SMTP server
+3. `BoardConfiguration` - the forum settings. For an integration, `Area` and `StaticFilesRoot` must match the name of the area.
+
+```json
 {
   "ConnectionStrings": {
-   "DefaultConnection": "data source=WATCHER-ONE\\SQLEXPRESS;initial catalog=yafnet;Integrated Security=True;TrustServerCertificate=True;" 
+    "DefaultConnection": "data source=(local);initial catalog=yafnet;Integrated Security=True;TrustServerCertificate=True;"
   },
-  ....
   "MailConfiguration": {
-    "Mail": "",
+    "UserName": "",
     "Password": "",
     "Host": "localhost",
     "Port": 25
@@ -151,27 +137,30 @@ await app.RunAsync();
     "GDPRControllerAddress": "",
     "BoardID": 1,
     "CategoryID": 0,
-    "ConnectionProviderName": "Microsoft.Data.SqlClient"
+    "ConnectionProviderName": "Microsoft.Data.SqlClient",
     "DatabaseObjectQualifier": "yaf_",
     "DatabaseOwner": "dbo",
-    "BoardRoot": "",
     "MultiBoardFolders": false,
     "AllowLoginAndLogoff": true,
     "SqlCommandTimeout": 99999,
-    "BannedIpRedirectUrl": "",
     "URLRewritingMode": "Unicode",
     "UseHttpsRedirection": true,
     "Area": "Forums",
     "StaticFilesRoot": "Forums/"
-  },
-  .....
+  }
 }
 ```
 
-Now the Forum is ready and you can add a link to your `_Layout.cshtml`
+A description of all settings can be found on the [BoardConfiguration Settings](BoardConfiguration-Settings) page.
 
-``` csharp
- <li class="nav-item">
-     <a class="nav-link" asp-area="Forums" asp-page="/Index">Forums</a>
- </li>
+## STEP 4. Link to the forum
+
+Add a link to the forum to your `_Layout.cshtml`:
+
+```html
+<li class="nav-item">
+    <a class="nav-link" asp-area="Forums" asp-page="/Index">Forums</a>
+</li>
 ```
+
+When you open the forum for the first time, you are redirected to the installation wizard (`/Forums/Install/Install`), which creates the database tables and the admin account.
