@@ -1,46 +1,41 @@
-# Upgrade to YAF.NET v3.2.15
+# Upgrade an existing installation to YAF.NET v3.2.x
 
-### STEP 1. BACKUP
+> [!NOTE]
+> This page is for upgrading to the latest YAF.NET **v3** (.NET Framework 4.8.1). To upgrade to v4, see [Upgrade to YAF.NET v4](Upgrade-to-YAF-v4).
 
-1.  **BACKUP YOUR DATABASE**
-2. Backup all your existing installation YAF files
+## STEP 1. Backup
 
-* * *
+1. **Back up your database.**
+2. Back up all files of your existing installation.
 
-### STEP 2. REMOVE
+## STEP 2. Remove the old files
 
-1.  Remove the following directories from your forum root directory:
+Remove the following folders from your forum root folder:
 
-* _\bin_
-* _\controls_
-* _\Content_
-* _\editors_
-* _\install_
-* _\languages_
-* _\pages_
-* _\resources_
-* _\Scripts_
-* _\themes_
+* `bin`
+* `controls`
+* `Content`
+* `editors`
+* `install`
+* `languages`
+* `pages`
+* `resources`
+* `Scripts`
+* `themes`
 
-> [!WARNING]  
-> Be careful not to delete the /images or /Uploads directory.
+> [!WARNING]
+> Don't delete the `Images` and `Uploads` folders. They contain your avatars, logos and attachments.
 
-* * *
+## STEP 3. Unzip
 
-### STEP 3. UNZIP
+Download the upgrade package from the [releases page](https://github.com/YAFNET/YAFNET/releases) and unzip it into the forum root folder. The YAF.NET `bin` folder **must** be in your application root.
 
-1.  Unzip the file structure YAF-vX.X.X-Upgrade ZIP archive to the folder you want to run YAF to run inside. The YAF \Bin directory **must** be in your application root.
-* * *
+## STEP 4. Update the web.config
 
-### STEP 4. Update the Web.config
+Migrate your `web.config` with the [migration tool](https://yetanotherforum.net/MigrationTool).
 
-Migrate your web.config You Can do that with our Migration Tool...
-[https://yetanotherforum.net/MigrationTool](https://yetanotherforum.net/MigrationTool)
+If you upgrade from v2.x, see also the [list of web.config changes from v2.30.16 to v3.2.14](Web.Config-changes).
 
-[List Of Web.Config changes from 2.30.16 to 3.2.14](https://github.com/YAFNET/YAFNET/wiki/Web.Config-changes)
+## STEP 5. Automatic database upgrade
 
-* * *
-
-### STEP 5. Auto UPGRADE
-
-1.  When the Application runs after the files are copied to the server, then the Database will be updated automatically.
+Start the forum. It detects the old database version and upgrades the database automatically.

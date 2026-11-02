@@ -1,74 +1,57 @@
-### Installation Requirements
+# Installation of YAF.NET v3.x.x
 
-Make sure your server / Host has the following requirements:
+> [!NOTE]
+> This page is for YAF.NET **v3** (.NET Framework 4.8.1). For the current version see [Installation of YAF.NET v4](Installation-YAF.NET-v4.x.x).
 
-**Minimum Version Supported**
-* IIS 7.0 (or above)
-* YAF 3.2.x - ASP.NET .NET Framework 4.8.1
+## Requirements
 
-### STEP 1. UNZIP
+* IIS 7.0 or later
+* .NET Framework 4.8.1
+* One of the supported databases: Microsoft SQL Server (2012 or later), MySQL, PostgreSQL or SQLite
 
-1.  The first step after downloading the Install Package, is to Unzip YAF.NET and copy the content to the physical location where the Application (YAF) will be run from. 
+## STEP 1. Unzip
 
-By default in IIS (Internet Information Server) expects the sites to be located at _c:\Inetpub\wwwroot\..._
+Download the install package from the [releases page](https://github.com/YAFNET/YAFNET/releases) and unzip it into the folder the forum will run from. By default, IIS expects websites in `C:\inetpub\wwwroot\...`.
 
-***
+## STEP 2. Configure IIS
 
-### STEP 2. Configuring the Application in IIS (Internet Information Server)
+1. Create a new website, or an application below an existing website, that points to the folder from step 1. See [Sites, applications and virtual directories in IIS](https://learn.microsoft.com/iis/get-started/planning-your-iis-architecture/understanding-sites-applications-and-virtual-directories-on-iis).
+2. Set the **.NET CLR version** of the application pool to **v4.0** and the pipeline mode to **Integrated**.
 
-1.  In IIS you need to create a new Virtual Directory, if you want to run YAF as application, that points to the physical directory where you extracted YAF in to.
+## STEP 3. Create the database
 
-2.  How to: [Create and Configure Virtual Directories in IIS](http://msdn.microsoft.com/en-us/library/bb763173.aspx)
+Create an empty database and a database user with permission to create tables. When the forum starts for the first time, the installation wizard detects the empty database and creates the tables.
 
-3.  Make sure that the Application Pool for YAF is set to .NET 4
+## STEP 4. Create the web.config
 
-***
+Copy the file **recommended.web.config** to the forum root folder and rename it to **web.config**.
 
-### STEP 3. SETUP DATABASE
+> [!WARNING]
+> Don't edit other parts of the `web.config` unless you know what you are doing.
 
-1.  A valid database needs to exist on your SQL Server with proper permissions set so that YAF can access it. When you run YAF for the first time it will detect that the database is empty (or needs upgrading) and will automatically run you through the process
- required to create the SQL database structures needed.
+### STEP 4a. Connection string
 
-***
+Enter the connection string to your database in the `<connectionStrings>` section. The file contains an example for each database; uncomment the one you need.
 
-### STEP 4. COPY WEB.CONFIG FILE
+### STEP 4b. Machine key
 
-1.  You need to copy the file **recommended.web.config** to your yaf root Folder and rename it to
-**web.config**. Warning: DO NOT edit the web.config unless you know what you're doing.
+[Generate a machine key](https://yetanotherforum.net/key) and paste it into the `<system.web>` section of the `web.config`.
 
-***
+### STEP 4c. (Optional) Install in a sub folder
 
-### STEP 4a. Generate a Machine Key for your installation.
+YAF.NET is designed to run as the root application of a website. To run it in a sub folder instead:
 
-1.  Open the file web.config and visit our Support Site to...
+1. Copy the files from the `bin` folder of the ZIP file into the `bin` folder of the website root.
+2. In the `<appSettings>` section of the `web.config`, add (or uncomment) the **YAF.AppRoot** key with the path of the forum. Example for a forum in `/forum/yaf/`:
 
-[Generate a Machine Key](http://yetanotherforum.net/key). 
+   ```xml
+   <add key="YAF.AppRoot" value="/forum/yaf/" />
+   ```
 
-Copy and paste the generated machine key to your web.config in the &lt;system.web&gt; section.
+### STEP 4d. Mail settings
 
-***
+Enter your SMTP server in the `<mailSettings>` section of the `web.config`.
 
-### STEP 4b. (OPTIONAL) MODIFY the `appSettings` Section inside the web.config :
+## STEP 5. Run the installation wizard
 
-1.  By default YAF is designed to be installed at the root application on any IIS web server. 
-If you want YAF to be installed off of the main root in a sub folder, you need to modify the root key. 
-
-Make sure the files in the /bin directory of the YAF zip file are copied to /bin directory on the root of your web server. 
-
-2. Then open up the `web.config` and uncomment the **YAF.AppRoot** key. 
-3. Enter the value as the&nbsp; directory to your forum. Example: If you have install the forum in the directory
- `/forum/yaf/` you will need to uncomment/add key with name **YAF.AppRoot** and value `/forum/yaf/` to app.config.
-
-***
-
-### STEP 4c. MODIFY `mailSettings` Section inside the web.config FILE:
-
-1.  Modify the SMTP settings by entering your mail server information. 
-
-***
-
-### STEP 5. Run The Install Wizard
-
-1.  Open the file install/default.aspx on your web site. If you are testing on your local computer, under a directory called YetAnotherForum.Net, the address should be: http://localhost/yetanotherforum.net/install/
-
-2.  The wizard will guide you through the Install Process.
+Open `install/default.aspx` on your website, e.g. `http://localhost/yetanotherforum.net/install/` when testing on your local computer. The wizard guides you through the installation.

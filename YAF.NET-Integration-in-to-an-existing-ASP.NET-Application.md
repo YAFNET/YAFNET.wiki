@@ -1,44 +1,39 @@
-If you want to integrate YAF.NET in to an existing .NET Framework 4.8.1 Application there is an Sample Application available 
+# Integrate YAF.NET v3 into an existing ASP.NET application
 
-https://github.com/YAFNET/YAF.SampleWebApplication/releases
+> [!NOTE]
+> This page is for YAF.NET **v3** (.NET Framework 4.8.1, Web Forms). For v4 see [Integrate YAF.NET v4 into an existing ASP.NET Core application](YAF.NET-Integration-in-to-an-existing-ASP.NET-Core-Application).
 
-This Application is a Standard Visual Studio Sample ASP.NET Application, including YAF.NET integrated as Control on a Page.
+> [!TIP]
+> A complete working example is available as the [YAF.NET Sample Application](https://github.com/YAFNET/YAF.SampleWebApplication/releases): a standard Visual Studio ASP.NET application with YAF.NET integrated as a control on a page.
 
-If you want to manually integrate YAF.NET here is an very quick Guide on how to do it...
+## Manual integration
 
-## Quick Guide
-1. Create subdirectory **/forum/** in the root of your application.
+1. Create a folder **forum** in the root of your application and copy all YAF.NET files and folders into it, **except**:
+   * `App_Browsers`
+   * `bin`
+   * all `.config` files
+2. Copy the `App_Browsers` and `bin` folders into the root of your application.
+3. Merge the YAF.NET `.config` files into the ones in your application root:
+   * **web.config:** merge the `recommended.web.config` into your existing `web.config`.
+   * **appSettings:** set **YAF.FileRoot** and **YAF.AppRoot** to the forum folder. The rest is done by the installation wizard when you open the forum for the first time.
 
-Into this directory copy all YAF.NET Files and folders, **EXCEPT**...
-* App_Browsers
-* bin
-* and all the .config files
+     ```xml
+     <add key="YAF.FileRoot" value="~/forum" />
+     <add key="YAF.AppRoot" value="~/forum" />
+     ```
 
-2. Copy the folders (above) into the root of your the application. 
+4. To show the forum inside your own page (e.g. with your master page), create a page in the `forum` folder. Register the YAF.NET controls at the top:
 
-3. Modify the .config files and copy them to the application root directory (see below)
-* **web.config:** merge the 'recommended' web.config with your existing web.config. 
-* **app.config:** Set the **YAF.FileRoot**, **YAF.AppRoot** and **YAF.BaseUrlMask**. The rest should be handled by the setup application when you browse the site the first time.
+   ```aspx
+   <%@ Register TagPrefix="YAF" Namespace="YAF.Web.Controls" Assembly="YAF.Web" %>
+   ```
 
-```xml
-<add key="YAF.FileRoot" value="~/forum"/>
-```
-```xml
-<add key="YAF.AppRoot" value="~/forum" />
-```
+   and add the forum control where the forum should appear:
 
-4. If you want the forum in your own page (e.g., masterpage) then create a page with inside the forum directory:
+   ```aspx
+   <YAF:Forum runat="server" ID="forum" BoardID="1" />
+   ```
 
-```asp
-<%@ Register TagPrefix="YAF" Namespace="YAF.Web.Controls" Assembly="YAF.Web" %>
-```
+   Otherwise you can use the existing `default.aspx` in the `forum` folder.
 
-at the top and:
-
-```asp
-<YAF:Forum runat="server" ID="forum" BoardID="1" />
-```
-
-where you want the forum to appear on your page. Otherwise, you can just use the existing default.aspx in the /forum/ directory.
-
-5. Browse to the page you just created. e.g., http://www.yourwebsite.com/forum/forumtest.aspx or http://www.yourwebsite.com/forum/ and follow any prompts as it connects to your database and displays the forum.
+5. Open the page you created, e.g. `https://www.yourwebsite.com/forum/forumtest.aspx`, or `https://www.yourwebsite.com/forum/`. Follow the steps of the installation wizard, which connects to your database and sets up the forum.
