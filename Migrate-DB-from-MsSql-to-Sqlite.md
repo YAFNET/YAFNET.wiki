@@ -1,9 +1,14 @@
-The Page describes the steps to migrate an existing YAF.NET Database (v3.x.x) from MS SQL to Sqlite.
+# Migrate a YAF.NET v3 database from SQL Server to SQLite
 
-1. Upgrade first to the latest version of YAF.NET
-2. Download the Converter from https://github.com/w8tcha/mssql2sqlite/releases
-3. Convert the db
-4. create the missing views
+This page describes how to move an existing YAF.NET **v3** database from Microsoft SQL Server to SQLite.
+
+> [!WARNING]
+> Back up your database and your forum files before you start.
+
+1. Upgrade your forum to the latest YAF.NET v3 version, see [Upgrade an existing installation](Upgrade-an-Existing-YAF.NET-Installation).
+2. Download the converter [mssql2sqlite](https://github.com/w8tcha/mssql2sqlite/releases).
+3. Convert the SQL Server database to a SQLite database file with the converter.
+4. The converter doesn't convert views. Open the SQLite database (e.g. with [DB Browser for SQLite](https://sqlitebrowser.org/)) and create the views with the following SQL statements:
 
 ```sql
 -- yaf_vaccess source
@@ -35,5 +40,13 @@ CREATE VIEW yaf_vaccess_user as  select b.UserID,b.ForumID,c.AccessMaskID,c.Flag
 CREATE VIEW yaf_vaccessfull as  select b.UserID,b.ForumID,c.Flags & 1 AS ReadAccess, c.Flags & 2 AS PostAccess,c.Flags & 4 AS ReplyAccess,c.Flags & 8 AS PriorityAccess,c.Flags & 16 AS PollAccess,c.Flags & 32 AS VoteAccess,c.Flags & 64 AS ModeratorAccess,c.Flags & 128 AS EditAccess,c.Flags & 256 AS DeleteAccess,c.Flags & 512 AS UploadAccess,c.Flags & 1024 AS DownloadAccess,0 AS AdminGroup FROM yaf_UserForum AS b INNER JOIN yaf_AccessMask AS c ON c.AccessMaskID = b.AccessMaskID UNION ALL  SELECT b.UserID,c.ForumID,d.Flags & 1 AS ReadAccess,d.Flags & 2 AS PostAccess,d.Flags & 4 AS ReplyAccess,d.Flags & 8 AS PriorityAccess,d.Flags & 16 AS PollAccess,d.Flags & 32 AS VoteAccess,d.Flags & 64 AS ModeratorAccess,d.Flags & 128 AS EditAccess,d.Flags & 256 AS DeleteAccess,d.Flags & 512 AS UploadAccess,d.Flags & 1024 AS DownloadAccess,e.Flags & 1 AS AdminGroup FROM yaf_UserGroup AS b INNER JOIN yaf_ForumAccess AS c ON c.GroupID = b.GroupID  INNER JOIN yaf_AccessMask AS d ON d.AccessMaskID = c.AccessMaskID  INNER JOIN yaf_Group e ON e.GroupID = b.GroupID  UNION ALL  SELECT UserID,0 AS ForumID,0 AS ReadAccess,0 AS PostAccess,0 AS ReplyAccess,0 AS PriorityAccess,0 AS PollAccess,0 AS VoteAccess,0 AS ModeratorAccess,0 AS EditAccess,0 AS DeleteAccess, 0 AS UploadAccess,0 AS DownloadAccess,0 AS AdminGroup FROM "yaf_User" AS a;
 ```
 
-5. Download the sqlite upgrade package...
-6. Update the connection string in the web.config (db.config)
+5. Download the **SQLite** upgrade package of the same YAF.NET version from the [releases page](https://github.com/YAFNET/YAFNET/releases) and install it as described in [Upgrade an existing installation](Upgrade-an-Existing-YAF.NET-Installation).
+6. Change the connection string in the `web.config` to the SQLite database file:
+
+   ```xml
+   <add name="yafnet"
+        connectionString="Data Source=C:\YAFNET\yafnet.db;Version=3;"
+        providerName="System.Data.SQLite" />
+   ```
+
+7. Start the forum and check that everything works.
