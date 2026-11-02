@@ -1,27 +1,84 @@
-## Board Configuration Settings
-Here you find a list and description of all the settings in the BoardConfiguration section in the **appsettings.json**
+# Board Configuration Settings
 
-| Setting         | Type            | Default        | Description                                                                                                                                              |
-|--------------|-----------------|----------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
-| AllowLoginAndLogoff  | boolean          | true           |  Setting to turn on/off the ability to log in/off. This is usefully when you want the main application to handle the log-in/off process.                                                                                                                         |
-| BoardID     | integer         | 1          | the Current BoardID of the board that is used inside the application. You can create as many boards as you want, and they will function as separate forums (with separate users). (Host -> Boards to create new boards.)                                                                                                                          |
-| CategoryID    | integer          | null/0        | the Current CategoryID. If set the main page shows this as category, otherwise all categories will be shown.                                                                                                                       |
-| UrlRewritingMode        | string        | Empty           |   URLRewritingMode Key <br />```Unicode``` - will replace url symbols with unicode characters <br />```Translit``` - will replace unicode characters with ascii character <br />no entry - will replace non-ascii symbols with dashes                                                                                                                                                       |
-| GDPRControllerAddress      | string        | null           | the email address on the privacy page in the GDPR section.                                                                                                                                                         |
-| ConnectionProviderName         | string          | null           | the name DB provider...<br /> ```Microsoft.Data.SqlClient``` - Use for SqlServer<br />```Npgsql Data Provider``` - Use for PostgreSQL<br />```System.Data.SQLite``` - Use for SQLite<br />```MySql.Data.MySqlClient``` - Use for MySQL|
-| DatabaseObjectQualifier           | string          | yaf_           | the db table prefix. For advanced users who want to change the prefix for Yaf DB structure.                                                                                             |
-| DatabaseOwner         | string         | dbo           | For advanced users who want to the change the default permissions for the YAF DB structure. |
-| MultiBoardFolders  | boolean         | false           | Gets or sets a value indicating whether to force uploads, and images, themes etc. from a specific BoardID folder within wwwroot... <br />E.g.``` wwwroot/1/Uploads```                                                                                                                  |
-| StaticFilesRoot   | string         | null           |Gets or sets a value indicating whether to force uploads and images from within a specific sub folder inside wwwroot...     E.g. ```wwwroot/[StaticFilesRoot]/Uploads```                                                                                                              |
-|  SqlCommandTimeout          | integer | 99999         | the Option to Set the SQL Command Timeout.<br />In some cases is need to set it to Unlimited value="0"                                                                                               |
-| LegacyMembershipHashAlgorithmType          | string          | Empty           | the legacy membership hash algorithm type.<br />NOTE: Legacy ASP.NET Membership Migration. This can be skipped on a New Install, only relevant if you upgrade from pre 3x<br />More info here: https://github.com/YAFNET/YAFNET/wiki/Upgrade-an-Existing-YAF.NET-Installation                                                                                                                       |
-| LegacyMembershipHashCase        | string           | Empty | the legacy membership hash case.<br />NOTE: Legacy ASP.NET Membership Migration. This can be skipped on a New Install, only relevant if you upgrade from pre 3x<br />More info here: https://github.com/YAFNET/YAFNET/wiki/Upgrade-an-Existing-YAF.NET-Installation                                                                                           |
-| LegacyMembershipHashHex         | string          | Empty        | value indicating whether legacy membership hash hex.<br />NOTE: Legacy ASP.NET Membership Migration. This can be skipped on a New Install, only relevant if you upgrade from pre 3x<br />More info here: https://github.com/YAFNET/YAFNET/wiki/Upgrade-an-Existing-YAF.NET-Installation                                                                                                                  |
-| UseHttpsRedirection         | boolean          | true        | This Setting if enabled actives the Http Redirection Middleware.<br />More info here: https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.builder.httpspolicybuilderextensions.usehttpsredirection                                                                                                                  |
-| Area         | string          | empty        | This setting is needed if YAF.NET is embedded into another application. This sets the Areas folder name<br />More info here: https://github.com/YAFNET/YAFNET/wiki/YAF.NET-Integration-in-to-an-existing-ASP.NET-Core-Application 
-| UseRateLimiter         | boolean          | true        | This setting if enabled actives the rate limiting services (Rate Limiter Middleware)<br />More info here: https://learn.microsoft.com/aspnet/core/performance/rate-limit
-| RateLimiterPermitLimit         | integer          | 10        | When *UseRateLimiter* is used, then this sets the maximum number of permit counters that can be allowed in a window per ip address.
-| XFrameOptions         | string          | SAMEORIGIN        | X-Frame-Options tells the browser whether you want to allow your site to be framed or not.By preventing a browser from framing your site you can defend against attacks like clickjacking.<br />Recommended value "SAMEORIGIN".
-| XContentTypeOptions         | string          | nosniff        | X-Content-Type-Options stops a browser from trying to MIME-sniff the content type and forces it to stick with the declared content-type.<br />The only valid value for this header is "X-Content-Type-Options: nosniff".   
-| ReferrerPolicy         | string          | no-referrer        | Referrer Policy is a new header that allows a site to control how much information the browser includes with navigations away from a document and should be set by all sites.   
-| ContentSecurityPolicy         | string          | empty        | Content Security Policy is an effective measure to protect your site from XSS attacks. By whitelisting sources of approved content, you can prevent the browser from loading malicious assets.         
+All settings of the `BoardConfiguration` section in the **appsettings.json** of YAF.NET v4.
+
+When you run YAF.NET with Docker, every setting can also be set as an environment variable, e.g. `BoardConfiguration__BoardID=1` (see [Docker](Docker#configuration)).
+
+## General
+
+| Setting | Type | Default | Description |
+|---------|------|---------|-------------|
+| `BoardID` | integer | `1` | The ID of the board shown by this application. You can create as many boards as you want (Host > Boards); each one works as a separate forum with its own users. |
+| `CategoryID` | integer | `0` | If set, the main page shows only this category. `0` shows all categories. |
+| `AllowLoginAndLogoff` | boolean | `true` | Turns the forum's own log in / log off on or off. Set it to `false` if the main application handles the log in. |
+| `GDPRControllerAddress` | string | empty | The email address shown on the privacy page in the GDPR section. |
+| `UrlRewritingMode` | string | empty | How special characters in URLs are handled:<br>`Unicode` - replaces URL symbols with Unicode characters<br>`Translit` - replaces Unicode characters with ASCII characters<br>empty - replaces non-ASCII characters with dashes |
+
+## Database
+
+| Setting | Type | Default | Description |
+|---------|------|---------|-------------|
+| `ConnectionProviderName` | string | empty | The database provider. Must match the data package you use:<br>`Microsoft.Data.SqlClient` - SQL Server<br>`MySql.Data.MySqlClient` - MySQL / MariaDB<br>`Npgsql Data Provider` - PostgreSQL<br>`System.Data.SQLite` - SQLite |
+| `DatabaseObjectQualifier` | string | `yaf_` | The prefix of all YAF.NET tables. Only change it if you know what you are doing. |
+| `DatabaseOwner` | string | `dbo` | The owner (schema) of the YAF.NET database objects. Only change it if you know what you are doing. |
+| `SqlCommandTimeout` | integer | `99999` | The SQL command timeout in seconds. `0` means unlimited. |
+
+The connection string itself is set in `ConnectionStrings:DefaultConnection`.
+
+## Files and folders
+
+| Setting | Type | Default | Description |
+|---------|------|---------|-------------|
+| `StaticFilesRoot` | string | empty | Loads uploads and images from a sub folder of `wwwroot`, e.g. `wwwroot/[StaticFilesRoot]/uploads`. Needed when YAF.NET is integrated as an area, e.g. `Forums/`. |
+| `MultiBoardFolders` | boolean | `false` | Uses a separate folder for each board for uploads and images, e.g. `wwwroot/1/uploads` for board `1` (combined with `StaticFilesRoot`: `wwwroot/[StaticFilesRoot]1/uploads`). |
+| `Area` | string | empty | The name of the Razor Pages area when YAF.NET is embedded into another application, e.g. `Forums`. See [Integration into an existing ASP.NET Core application](YAF.NET-Integration-in-to-an-existing-ASP.NET-Core-Application). |
+
+## Security
+
+| Setting | Type | Default | Description |
+|---------|------|---------|-------------|
+| `UseHttpsRedirection` | boolean | `true` | Redirects HTTP requests to HTTPS ([HTTPS Redirection Middleware](https://learn.microsoft.com/dotnet/api/microsoft.aspnetcore.builder.httpspolicybuilderextensions.usehttpsredirection)). |
+| `UseRateLimiter` | boolean | `true` | Turns on the [rate limiting middleware](https://learn.microsoft.com/aspnet/core/performance/rate-limit) for all forum pages and API calls. Requests above the limit get the status `429 Too Many Requests`. Admins and users with at least the number of posts set in Host Settings > *User Post Count to be ignored from Spam Check* are not limited. |
+| `RateLimiterPermitLimit` | integer | `10` | The maximum number of requests per IP address per minute when `UseRateLimiter` is on. Must be greater than `0`. The `appsettings.json` of the install package sets it to `100`; lower values can block normal users. |
+| `TrustedProxies` | string array | empty | Reverse proxies or CDNs in a public network whose `X-Forwarded-For` / `X-Real-IP` headers are used as the client address, as addresses or networks in CIDR notation, e.g. `["203.0.113.5", "173.245.48.0/20"]`. Proxies in loopback and private networks (same host, LAN, Docker) are always trusted. If you run behind a public proxy or CDN (e.g. Cloudflare) and don't add it here, all users get the address of the proxy, which breaks IP banning, the spam checks and the rate limiter. |
+| `XFrameOptions` | string | `SAMEORIGIN` | The `X-Frame-Options` header. It tells the browser whether your site may be shown in a frame, which protects against clickjacking. |
+| `XContentTypeOptions` | string | `nosniff` | The `X-Content-Type-Options` header. It stops the browser from guessing (MIME-sniffing) the content type. `nosniff` is the only valid value. |
+| `ReferrerPolicy` | string | `no-referrer` | The `Referrer-Policy` header. It controls how much information the browser sends to other sites when a user follows a link. |
+| `ContentSecurityPolicy` | string | empty | The `Content-Security-Policy` header. It protects against XSS attacks by allowing content only from sources you list. Not sent when empty. |
+
+## Legacy membership migration
+
+These settings are only needed if you upgrade a forum from a version **before 3.0**, which still used the ASP.NET Membership provider. Without them, old passwords can't be verified and users can't log in. Skip them on a new installation.
+
+| Setting | Type | Default | Description |
+|---------|------|---------|-------------|
+| `LegacyMembershipHashAlgorithmType` | string | `MD5` | The hash algorithm of the old membership provider (`hashAlgorithmType`): `MD5`, `SHA1`, `SHA256`, `SHA384` or `SHA512`. |
+| `LegacyMembershipHashCase` | string | `Upper` | The case of the old password hashes (`hashCase`): `Upper`, `Lower` or `None`. |
+| `LegacyMembershipHashHex` | boolean | `false` | Whether the old password hashes are stored as hex (`hashHex`). |
+
+See [Upgrade to YAF.NET v4](Upgrade-to-YAF-v4#legacy-membership-settings) for how to take the values from an old `web.config`.
+
+## Example
+
+```json
+"BoardConfiguration": {
+  "GDPRControllerAddress": "",
+  "BoardID": 1,
+  "CategoryID": 0,
+  "ConnectionProviderName": "Microsoft.Data.SqlClient",
+  "DatabaseObjectQualifier": "yaf_",
+  "DatabaseOwner": "dbo",
+  "MultiBoardFolders": false,
+  "AllowLoginAndLogoff": true,
+  "SqlCommandTimeout": 99999,
+  "URLRewritingMode": "Unicode",
+  "UseHttpsRedirection": true,
+  "UseRateLimiter": true,
+  "RateLimiterPermitLimit": 100,
+  "TrustedProxies": [],
+  "XFrameOptions": "SAMEORIGIN",
+  "XContentTypeOptions": "nosniff",
+  "ReferrerPolicy": "no-referrer",
+  "ContentSecurityPolicy": ""
+}
+```
