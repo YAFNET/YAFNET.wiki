@@ -1,44 +1,72 @@
-### Installation Requirements
+# Installation of YAF.NET v4.x.x
 
-Make sure your server / Host has the following requirements:
+> [!TIP]
+> The fastest way to try YAF.NET is [Docker](Docker): one command starts the forum together with its database.
 
-**Minimum Version Supported**
-* YAF 4.0.x - .NET 10.0
+## Requirements
 
-> [!WARNING]  
-> If you want to Run the YAF ASP.NET Core application under IIS the [ASP.NET Core Module/Hosting Bundle](https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/iis/hosting-bundle?view=aspnetcore-10.0) needs to be installed.
+* [.NET 10.0 Runtime (ASP.NET Core Runtime)](https://dotnet.microsoft.com/download/dotnet/10.0)
+* One of the supported databases: Microsoft SQL Server (2012 or later), MySQL / MariaDB, PostgreSQL or SQLite
+* An SMTP server for registration mails, password resets and notifications
 
-### STEP 1. UNZIP
+> [!IMPORTANT]
+> To run YAF.NET under IIS, the [ASP.NET Core Module / Hosting Bundle](https://learn.microsoft.com/aspnet/core/host-and-deploy/iis/hosting-bundle?view=aspnetcore-10.0) must be installed on the server.
 
-1.  The first step after downloading the Install Package, is to Unzip YAF.NET and copy the content to the physical location where the Application (YAF) will be run from. 
+## STEP 1. Unzip
 
-***
+Download the install package for your database from the [releases page](https://github.com/YAFNET/YAFNET/releases) and unzip it into the folder the forum will run from.
 
-### STEP 2. Configuring the Application in IIS (When you want to use it on a IIS)
+## STEP 2. Configure IIS
 
-1.  In IIS you need to create a new Virtual Directory, if you want to run YAF as application, that points to the physical directory where you extracted YAF in to.
+Skip this step if you don't use IIS.
 
-2.  How to: [Create and Configure Virtual Directories in IIS](http://msdn.microsoft.com/en-us/library/bb763173.aspx)
+1. Create a new website, or an application below an existing website, that points to the folder from step 1. See [Host ASP.NET Core on Windows with IIS](https://learn.microsoft.com/aspnet/core/host-and-deploy/iis/).
+2. Set the **.NET CLR version** of the application pool to **No Managed Code**.
+3. Give the application pool identity write access to the `wwwroot/uploads` and `wwwroot/images` folders (and to the database file when you use SQLite).
 
-***
+## STEP 3. Create the database
 
-### STEP 3. SETUP DATABASE
+Create an empty database and a database user with permission to create tables. With SQLite the database file is created automatically.
 
-1.  A valid database needs to exist on your SQL Server with proper permissions set so that YAF can access it. When you run YAF for the first time it will detect that the database is empty (or needs upgrading) and will automatically run you through the process
- required to create the SQL database structures needed.
-2. Add the connection string to that points to the sql server and database in the &quot;ConnectionStrings&quot; Section inside the `appsettings.json` file
+When the forum starts for the first time, it detects the empty database and the installation wizard creates the tables.
 
-***
+## STEP 4. Edit appsettings.json
 
-### STEP 4. MODIFY the `appsettings.json` FILE:
+1. `ConnectionStrings:DefaultConnection`: the connection string to your database. The `appsettings.json` contains an example for each database.
+2. `BoardConfiguration:ConnectionProviderName`: the provider for your database, see [BoardConfiguration Settings](BoardConfiguration-Settings#database).
+3. `MailConfiguration`: your SMTP server (`Host`, `Port` and, if the server needs authentication, `UserName` and `Password`).
+4. (Optional) `VapidConfiguration`: a public and a private key to turn on browser push notifications. You can generate a key pair at [yetanotherforum.net/Vapid-Keys](https://yetanotherforum.net/Vapid-Keys). Push notifications are turned off while the keys are empty.
+5. (Optional) `BoardConfiguration`: all other settings are described on the [BoardConfiguration Settings](BoardConfiguration-Settings) page.
 
-1. `MailConfiguration`: Modify the SMTP settings by entering your mail server information (mail host name, sender email, password and port). 
-2. `Boardconfiguration`: A list of all the board configuration setting with their details and defaults can be found here... https://github.com/YAFNET/YAFNET/wiki/BoardConfiguration-Settings
+```json
+{
+  "ConnectionStrings": {
+    "DefaultConnection": "data source=(local);initial catalog=yafnet;Integrated Security=True;TrustServerCertificate=True;"
+  },
+  "MailConfiguration": {
+    "UserName": "",
+    "Password": "",
+    "Host": "localhost",
+    "Port": 25
+  },
+  "VapidConfiguration": {
+    "PublicKey": "",
+    "PrivateKey": ""
+  },
+  "BoardConfiguration": {
+    "ConnectionProviderName": "Microsoft.Data.SqlClient",
+    ...
+  }
+}
+```
 
-***
+> [!NOTE]
+> If the forum runs behind a reverse proxy or CDN in a public network (e.g. Cloudflare), add its addresses to [`TrustedProxies`](BoardConfiguration-Settings#security). Otherwise all users get the address of the proxy.
 
-### STEP 5. Run The Install Wizard
+## STEP 5. Run the installation wizard
 
-1.  Open the web site. If you are testing on your local computer, under a directory called YetAnotherForum.Net, the address should be: http://localhost/yetanotherforum.net/
+Open the forum in your browser, e.g. `https://localhost/`. You are redirected to the installation wizard (`/Install/Install`), which:
 
-2.  The wizard will guide you through the Install Process.
+1. checks the database connection,
+2. creates the database tables,
+3. creates the board and the admin account.
