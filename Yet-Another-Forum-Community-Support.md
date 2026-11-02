@@ -1,5 +1,9 @@
-If you have any questions, please visit the YAF Community Support forum: [https://forum.yetanotherforum.net](http://forum.yetanotherforum.net/), or visit the [Wiki](https://github.com/YAFNET/YAFNET/wiki) for More Informations.
+# Community support
 
-## Contact Us
+Thanks for trying YAF.NET!
 
-Thanks for trying YAF! If you have any suggestions or comments please post them on the support forum!
+* **Questions and help:** ask in the [YAF.NET support forum](https://forum.yetanotherforum.net/).
+* **Bugs and feature requests:** open an issue on [GitHub](https://github.com/YAFNET/YAFNET/issues).
+* **Security issues:** please don't open a public issue, follow the [security policy](https://github.com/YAFNET/YAFNET/security/policy) instead.
+
+Suggestions and comments are always welcome in the support forum.

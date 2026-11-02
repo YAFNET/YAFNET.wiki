@@ -1,164 +1,164 @@
-* Written in C# ASP.NET (YAF.NET v4 - Microsoft .NET v10/YAF.NET v3 - Microsoft .NET Framework v4.8.1)
-* Source available under Apache
-* 100 % Free 
+# YAF.NET Features
 
-### Supported Databases
-* MS SQL Server/Express (2012 or above)
-* MySQL
+* Written in C# and ASP.NET Core (YAF.NET v4: .NET 10, YAF.NET v3: .NET Framework 4.8.1)
+* Open source under the [Apache License 2.0](https://github.com/YAFNET/YAFNET/blob/master/LICENSE.md)
+* 100% free
+
+## Supported databases
+* Microsoft SQL Server / SQL Server Express (2012 or later)
+* MySQL / MariaDB
 * PostgreSQL
 * SQLite
 
-### General Features
- 
-* Forum
-* Individual user graphic "Album" system with automatic thumbnails feature
+## General features
+
+* Unlimited boards, categories and forums
+* User photo albums with automatic thumbnails
 * Polls
-* Real-time direct chat messages
-* Real-Time notifications
-* Timestamps are displayed in relative Time
-* Drag & Drop upload Multiple images and other files
+* Real-time chat and private messages
+* Real-time notifications
+* Browser push notifications and installable as Progressive Web App (PWA)
+* Timestamps are displayed in relative time
+* Drag & drop upload of multiple images and other files
 * Mark topic(s) or forum(s) as read
-* WYSIWYG BBCode Editor
+* WYSIWYG BBCode editor
 * Multilingual support (also for RTL languages)
 * Unicode (UTF-8) encoding
-* RSS & Atom Feeds for all Pages (e.g. Forums, Topics, Active Discussion)
-* Daily Email Digest
-* Multiple Languages Supported
-* Available as stand-alone application, DNN Module and Sample Application
-* Stable and Secure
-* Great Performance - Even for forums with a large numbers of users and posts
-* Instant Full text Search
+* RSS & Atom feeds for all pages (e.g. forums, topics, active discussions)
+* Daily email digest
+* Available as stand-alone application, DNN module and integrated into your own application (NuGet packages)
+* Stable and secure
+* Great performance, even for forums with a large number of users and posts
+* Instant full text search
+* 27 included [Bootstrap Themes](https://github.com/thomaspark/bootswatch)
 
-* 27 Included [Bootstrap Themes](https://github.com/thomaspark/bootswatch)
+## Member management
 
-### Member Management
- 
 * ASP.NET Identity
-* user system with unlimited roles and permissions
-* Rank System
-* Group/Role specific features including: Colors.
-* Login via Username/Display Name/Email and Password
-* 2FA Authentication
+* User system with unlimited roles and permissions
+* Rank system
+* Role-specific colors
+* Login with user name, display name or email and password
+* Two-factor authentication (2FA)
 
-### Security
- 
-* Possibility to hide forums when user has no access.
-* Access rights based on user groups, or individual user account.
-* Email Verification
-* IP/Email/User Name Banning (Black lists)
-* Bad Word Replacement System
+## Security
 
-### SPAM Protection
-* Block Spam Messages and users via Spam Words when trying to post spam content
-* Automatically reject Bots During registration via StopForumSpam.com
-* Automatically reject Bots During registration via BotScout.com
+* Forums can be hidden from users without access
+* Access rights based on roles or individual user accounts
+* Email verification
+* Ban lists for IP addresses, email addresses, user names, countries and user agents
+* Bad word replacement
+* Rate limiting and security headers
 
-### Forums
- 
+## Spam protection
+* Block spam messages and their users with the spam words list
+* Automatically reject bots during registration via StopForumSpam.com and BotScout.com
+
+See [Protect YAF.NET against spam bots](Protect-YAF.NET-against-Spam-BOTS).
+
+## Forums
+
 * Unlimited number of categories, forums and sub forums per board
-* Permissions can be set per Roles (Groups) or individual Users
+* Permissions can be set per role or for individual users
 
-### Topics
+## Topics
 
-* Real-Time topic and forum notifications
-* Topic and forum Email Notification
-* Visitors who are viewing the topic are shown
-* New Post Indicator
-* Printer friendly topic view
-* Tools to Manage Topics - Edit, Delete, Move, etc.
-* Subscribe the Topic via Atom or RSS Feed
-* Topic Timestamps are displayed in relative Time e.g. "4 minutes ago"
-* Topic Starter can mark a reply as As Answer
+* Real-time topic and forum notifications
+* Topic and forum email notifications
+* Shows the users who are viewing the topic
+* New post indicator
+* Printer-friendly topic view
+* Tools to manage topics - edit, delete, move, etc.
+* Subscribe to a topic via Atom or RSS feed
+* Topic timestamps are displayed in relative time, e.g. "4 minutes ago"
+* The topic starter can mark a reply as the answer
 * Show similar topic titles
 * Topic tags
 
-### Posting & Community
+## Posting & community
 
-* Supports Unicode Emoji              
-* Supports all Common BBCodes
-* Supports Custom BBCodes
-* Optional WYSIWYG or standard (BBCode) editors for posts
-* Attachment stored on file system
-* Attachment Images with Modal Image View
-* Quick Replay Box for fast Replying
-* Preview Post when writing a Post
+* Unicode emoji
+* All common BBCodes
+* Custom BBCodes
+* WYSIWYG or standard (BBCode) editor for posts
+* Attached images with modal image view
+* Quick reply box
+* Post preview
 * Polls
-* Post Reporting - report posts to moderators
+* Post reporting - report posts to moderators
 * User post count
-* Thank System
-* Post Timestamps are displayed in relative Time e.g. "4 minutes ago"
-* Real-Time Notifications when a user get mentioned or Quoted in a Message.
-* Automatically save message draft
+* Thanks system
+* Post timestamps are displayed in relative time, e.g. "4 minutes ago"
+* Real-time notifications when a user is mentioned or quoted in a message
+* Message drafts are saved automatically
 
-### Member Features
+## Member features
 
-* Member Profile Page
-* Member List (With Search)
-* Optional - Member Theme selection
-* Private Messaging
-* Friends List
-* Who's Online
-* Member Signatures
-* Favorite Topics List
-* User Albums
-* Reputation System with unique Reputation Bar
-* User Read Tracking
-* User Info Hover cards
-* Block other Users
+* Member profile page
+* Member list (with search)
+* Optional theme selection per member
+* Private messages
+* Friends list
+* Who's online
+* Member signatures
+* Favorite topics list
+* User albums
+* Reputation system with reputation bar
+* User read tracking
+* User info hover cards
+* Block other users
 
-### Avatar Options
- 
-* Admin Defined Avatar Galleries
-* Custom Avatars - Users can upload from computer or specify a URL
-* Standard text avatar which unque color and user name abbr.
+## Avatar options
 
-### Attachments
+* Avatar galleries defined by the admin
+* Custom avatars - users can upload an image or specify a URL
+* Default text avatar with a unique color and the initials of the user name
 
-* Multiple attachments and file types (types defined by Admin)
-* Storage type options for attachments (database or file system)
-* Images can be directly attached to a message, via Drag & Drop in the Editor
+## Attachments
 
-### User Settings
+* Multiple attachments per message, allowed file types defined by the admin
+* Attachments are stored on the file system
+* Images can be attached directly to a message via drag & drop in the editor
 
-* These Settings include Daylight Saving, Time zone, Editor Options, Language chooser and theme chooser
-* Auto-Watch Topics - where a user leaves his posts
-* Email notifications for new posts in forums or in topics
-* Block Users
+## User settings
 
-### Web based administration
+* Time zone, editor, language and theme
+* Auto-watch topics the user has posted in
+* Email notifications for new posts in forums or topics
+* Block users
+
+## Web-based administration
 
 * Edit user accounts
 * Approve user accounts
-* Anti Spam Settings
-* Board stats
-* Administrators can mass email to all users or specific group.
-* Mass User Import/Export
-* Database Maintenance
-* Run SQL Queries
-* Admin Maintenance
- 
-### Task Manager
+* Anti-spam settings
+* Board statistics
+* Mass email to all users or a specific role
+* Mass user import / export
+* Database maintenance
+* Run SQL queries
+
+## Task manager
 
 * Prune Topics
-* Private Messages Management
-* Event Log
-* Restart Application
+* Private messages management
+* Event log
+* Restart the application
 
-### Language
+## Language
 
-* Multiple Languages Supported
-* 24 Language Files included
-* Built-In Language Manager
+* 25 languages included
+* Built-in language manager
 
-### Search
- 
+## Search
+
 * Internal full text search engine for advanced searching
-* Quick Search
+* Quick search
 
-### Help
- 
-* Included a Customizable Help Guide
+## Help
 
-### Support
- 
-* Free Community based Support Forum here: http://forum.yetanotherforum.net/.
+* Customizable help guide included
+
+## Support
+
+* Free community support in the [YAF.NET support forum](https://forum.yetanotherforum.net/)

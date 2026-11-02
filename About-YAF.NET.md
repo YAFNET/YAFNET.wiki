@@ -1,9 +1,19 @@
-# Yet Another Forum?
-**YetAnotherForum.NET** (YAF.NET) is The Open Source Discussion Forum for sites running ASP.NET Core. 100% free. YAF.NET runs on any web server that support .NET v10.0 (Or YAF.NET 3.x which supports ASP.NET v4.8.1). 
+# About YAF.NET
 
-And the following SQL Server are supported
+**YetAnotherForum.NET** (YAF.NET) is an open source discussion forum for websites running ASP.NET Core. It is 100% free and licensed under the [Apache License 2.0](https://github.com/YAFNET/YAFNET/blob/master/LICENSE.md).
 
-* MS SQL Server/Express (2012 or above)
-* MySQL
+| Version       | Platform                         |
+|---------------|----------------------------------|
+| YAF.NET v4.x  | ASP.NET Core, .NET 10            |
+| YAF.NET v3.x  | ASP.NET, .NET Framework 4.8.1    |
+
+YAF.NET v4 runs on every server that supports .NET 10: Windows (IIS or Kestrel), Linux and [Docker](Docker).
+
+## Supported databases
+
+* Microsoft SQL Server / SQL Server Express (2012 or later)
+* MySQL / MariaDB
 * PostgreSQL
 * SQLite
+
+See the list of all [features](YAF.NET-Features).
