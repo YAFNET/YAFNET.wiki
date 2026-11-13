@@ -137,6 +137,7 @@ See [Protect YAF.NET against spam bots](Protect-YAF.NET-against-Spam-BOTS).
 * Mass user import / export
 * Database maintenance
 * Run SQL queries
+* Database backup: nightly zipped backups to download (host admin, see [Database Backup](Database-Backup))
 
 ## Task manager
 

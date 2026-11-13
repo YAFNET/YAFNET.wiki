@@ -25,6 +25,7 @@ Upgrading from YAF.NET 3.x or older? See [Upgrade to YAF.NET v4](Upgrade-to-YAF-
 ## Administration
 * [Set up a private forum (admin has to approve new users)](Setup-a-Private-Forum---Admin-has-to-approve-new-Users)
 * [Protect YAF.NET against spam bots](Protect-YAF.NET-against-Spam-BOTS)
+* [Database backup (nightly zipped backups to download)](Database-Backup)
 * [Change the board logo](Change-Board-Logo)
 * [Create a new theme or modify an existing one](Customization)
 

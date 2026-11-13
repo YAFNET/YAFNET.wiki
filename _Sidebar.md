@@ -17,6 +17,7 @@
 **Administration**
 * [Private forum](Setup-a-Private-Forum---Admin-has-to-approve-new-Users)
 * [Spam protection](Protect-YAF.NET-against-Spam-BOTS)
+* [Database backup](Database-Backup)
 * [Change the board logo](Change-Board-Logo)
 * [Themes](Customization)
 

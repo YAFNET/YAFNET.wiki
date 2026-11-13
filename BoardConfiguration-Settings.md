@@ -33,6 +33,16 @@ The connection string itself is set in `ConnectionStrings:DefaultConnection`.
 | `MultiBoardFolders` | boolean | `false` | Uses a separate folder for each board for uploads and images, e.g. `wwwroot/1/uploads` for board `1` (combined with `StaticFilesRoot`: `wwwroot/[StaticFilesRoot]1/uploads`). |
 | `Area` | string | empty | The name of the Razor Pages area when YAF.NET is embedded into another application, e.g. `Forums`. See [Integration into an existing ASP.NET Core application](YAF.NET-Integration-in-to-an-existing-ASP.NET-Core-Application). |
 
+## Database backup
+
+The settings of the database backup (Admin > Database > Backup, since v4.0.11). See [Database Backup](Database-Backup) for the setup of each database and the limitations.
+
+| Setting | Type | Default | Description |
+|---------|------|---------|-------------|
+| `BackupFolder` | string | `App_Data/Backups` | The folder where the backups are stored, as the application sees it. A relative path is relative to the application folder. The application needs write access, and the folder must not be in `wwwroot`. |
+| `SqlServerBackupFolder` | string | empty | **SQL Server only:** the same backup folder as SQL Server sees it. SQL Server writes the backup file itself, on its own disk, so the folder must be shared with the application (e.g. a Docker volume mounted into both containers, or the same local folder). Without it, the backup is not available for SQL Server. |
+| `PgDumpPath` | string | `pg_dump` | **PostgreSQL only:** the `pg_dump` program used for the backups, a full path or a name in the `PATH`. Its version must be the same or newer than the PostgreSQL server. |
+
 ## Security
 
 | Setting | Type | Default | Description |
@@ -71,6 +81,7 @@ See [Upgrade to YAF.NET v4](Upgrade-to-YAF-v4#legacy-membership-settings) for ho
   "MultiBoardFolders": false,
   "AllowLoginAndLogoff": true,
   "SqlCommandTimeout": 99999,
+  "BackupFolder": "App_Data/Backups",
   "URLRewritingMode": "Unicode",
   "UseHttpsRedirection": true,
   "UseRateLimiter": true,
