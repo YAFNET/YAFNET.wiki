@@ -1,6 +1,6 @@
 # Database Backup
 
-Since v4.0.11 YAF.NET can back up its database itself: on demand, or every night. The backups are zip files in a folder of the application, and you can download them from the admin area.
+Since v4.0.11 YAF.NET can back up its database itself: on demand, or every night. The backups are zip files in a folder of the application, and you can download them from the admin area. Each backup contains the database **and the files of the forum**: the uploaded files (attachments, album images) and the images (avatars, category, forum and medal images, logos).
 
 The page is under **Admin > Database > Backup**. Only the **host admin** can see it, because a backup contains the whole database (all boards, users and password hashes).
 
@@ -16,7 +16,17 @@ The menu entry and the page are **only shown when a backup is possible** on your
 
 Below the settings you find the list of the existing backups, with their size and date. You can **download** or **delete** each one.
 
-The backups are named `yaf-backup-yyyyMMdd-HHmmss.zip` (UTC time). Each zip contains one file of the same name:
+The backups are named `yaf-backup-yyyyMMdd-HHmmss.zip` (UTC time). Each zip contains:
+
+```
+yaf-backup-20261113-020000.bak      the database (.bak, .sql or .db, see below)
+wwwroot/uploads/...                 the uploaded files
+wwwroot/images/...                  the images
+```
+
+With `StaticFilesRoot` the folders are in that sub folder (e.g. `wwwroot/Forums/uploads`), with `MultiBoardFolders` the folders of each board are included (e.g. `wwwroot/1/uploads`, `wwwroot/2/uploads`). A file that can't be read during the backup (e.g. an upload that is just written) is skipped and logged. The other files of `wwwroot` (scripts, styles, themes, languages) are part of the installation and not backed up, neither is the search index, which the forum rebuilds.
+
+The database file in the zip:
 
 | Database | File in the zip | How it is made |
 |----------|-----------------|----------------|
@@ -120,6 +130,8 @@ SQL Server runs as user `mssql` (10001) and creates the `.bak` file only readabl
 
 The restore is not part of YAF.NET: stop the forum and restore the backup with the tools of your database. Unzip the backup first.
 
+**Files:** copy the folder `wwwroot` of the zip into the application folder, so `wwwroot/uploads` and `wwwroot/images` are replaced. With Docker, e.g. `docker cp ./wwwroot/. yafnet:/app/wwwroot/` (the name of the container may differ, see `docker ps`).
+
 **SQLite:** replace the database file (e.g. `/data/yafnet.db` in the Docker volume) with the `.db` file of the backup.
 
 **SQL Server:**
@@ -143,5 +155,5 @@ psql -U postgres -d yaf -f yaf-backup-20261113-020000.sql
 ## Good to know
 
 - The backups are stored on the same server as the forum. Download them regularly, or copy the backup folder (or Docker volume) somewhere else: a backup on the same disk doesn't help when the disk or server is lost.
-- The backup folder needs enough free space for the backups you keep, plus the unzipped file of the running backup.
+- The backup folder needs enough free space for the backups you keep, plus the unzipped file of the running backup. Every backup contains all uploads and images again, so with many attachments set *Backups to keep* accordingly.
 - A backup of a large database can take a while; it can run up to `SqlCommandTimeout` seconds.
