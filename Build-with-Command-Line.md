@@ -2,7 +2,7 @@
 
 ## Requirements
 
-1. [.NET 10.0 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) or later
+1. [.NET 11.0 SDK](https://dotnet.microsoft.com/download/dotnet/11.0) or later
 2. [Node.js](https://nodejs.org/en/download) (current LTS version)
 
 ## Build

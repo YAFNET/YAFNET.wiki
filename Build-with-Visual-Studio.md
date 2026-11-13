@@ -3,7 +3,7 @@
 ## Requirements
 
 1. Visual Studio 2026 or later, with the *ASP.NET and web development* workload
-2. [.NET 10.0 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) or later
+2. [.NET 11.0 SDK](https://dotnet.microsoft.com/download/dotnet/11.0) or later
 3. [Node.js](https://nodejs.org/en/download) (current LTS version)
 
 ## Build

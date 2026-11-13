@@ -13,15 +13,15 @@ This is the setup Microsoft recommends for ASP.NET Core on Linux, see [Host ASP.
 
 ## STEP 1. Install the ASP.NET Core Runtime
 
-Install the **ASP.NET Core Runtime 10.0** as described in [Install .NET on Linux](https://learn.microsoft.com/dotnet/core/install/linux) for your distribution, e.g. on Ubuntu:
+Install the **ASP.NET Core Runtime 11.0** as described in [Install .NET on Linux](https://learn.microsoft.com/dotnet/core/install/linux) for your distribution, e.g. on Ubuntu:
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y aspnetcore-runtime-10.0
+sudo apt-get install -y aspnetcore-runtime-11.0
 dotnet --list-runtimes
 ```
 
-The output must contain `Microsoft.AspNetCore.App 10.0.x`.
+The output must contain `Microsoft.AspNetCore.App 11.0.x`.
 
 ## STEP 2. Copy the files
 
@@ -33,7 +33,13 @@ The output must contain `Microsoft.AspNetCore.App 10.0.x`.
    sudo mkdir -p /var/www/yafnet
    sudo unzip YAF.Sqlite-vX.X.X.zip -d /var/www/yafnet
    sudo chown -R yafnet:yafnet /var/www/yafnet
+   sudo chmod -R u+rwX,go+rX,go-w /var/www/yafnet
    ```
+
+> [!IMPORTANT]
+> Don't skip the `chmod`. `unzip` applies the file and folder permissions stored in the zip file, and these can be missing write access. `chown` only changes the owner, not the permissions. Without write access the forum can't create folders like `wwwroot/Search_Data` (search index) or save uploads, and fails with errors such as `Access to the path '/var/www/yafnet/wwwroot/Search_Data' is denied`.
+>
+> `u+rwX,go+rX,go-w` gives the forum user read and write access, everybody else read-only access. The capital `X` sets the execute (open) permission only on folders, not on files.
 
 The forum user needs a home folder: ASP.NET Core stores its data protection keys in `~/.aspnet/DataProtection-Keys`. Without them, all users are logged out every time the forum restarts.
 
@@ -153,10 +159,11 @@ sudo systemctl stop yafnet
 # back up /var/www/yafnet and the database first
 sudo unzip -o YAF.Sqlite-vX.X.X.zip -d /var/www/yafnet -x appsettings.json
 sudo chown -R yafnet:yafnet /var/www/yafnet
+sudo chmod -R u+rwX,go+rX,go-w /var/www/yafnet
 sudo systemctl start yafnet
 ```
 
-`-x appsettings.json` keeps your settings. The database is upgraded automatically on the next start.
+`-x appsettings.json` keeps your settings. `unzip` applies the permissions from the zip file again, so run `chown` and `chmod` after every update. The database is upgraded automatically on the next start.
 
 ## Logs
 

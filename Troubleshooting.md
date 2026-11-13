@@ -26,7 +26,7 @@ Turn the log off again when you are done. It isn't rotated and grows without lim
 
 | Error | Cause and solution |
 |-------|--------------------|
-| **HTTP Error 500.19** (error code `0x8007000d`) | The ASP.NET Core Module is missing. Install the [ASP.NET Core Hosting Bundle](https://learn.microsoft.com/aspnet/core/host-and-deploy/iis/hosting-bundle?view=aspnetcore-10.0) and restart IIS (`iisreset`). If you installed IIS after the Hosting Bundle, run the Hosting Bundle installer again (repair). |
+| **HTTP Error 500.19** (error code `0x8007000d`) | The ASP.NET Core Module is missing. Install the [ASP.NET Core Hosting Bundle](https://learn.microsoft.com/aspnet/core/host-and-deploy/iis/hosting-bundle?view=aspnetcore-11.0) and restart IIS (`iisreset`). If you installed IIS after the Hosting Bundle, run the Hosting Bundle installer again (repair). |
 | **HTTP Error 500.31** - Failed to load ASP.NET Core runtime | The .NET 10 runtime is missing. Install the ASP.NET Core Hosting Bundle for .NET 10. |
 | **HTTP Error 500.30** - ASP.NET Core app failed to start | The forum crashed during startup, usually because of an invalid `appsettings.json` (e.g. a missing comma) or a wrong connection string. Turn on the stdout log to see the exception. |
 | **HTTP Error 502.5** - Process Failure | Same as 500.30 for the out-of-process hosting model. |
@@ -76,6 +76,26 @@ They use SignalR with WebSockets. The proxy has to forward the `Upgrade` and `Co
 ### Uploads fail for larger files
 
 Check the **Max File Size** in the host settings, and the upload limit of your proxy (nginx: `client_max_body_size`, default 1 MB).
+
+### "Lock obtain timed out" or "Access to the path ... is denied" on Linux
+
+For example:
+
+```
+Lock obtain timed out: SharingNativeFSLock@/var/www/yafnet/wwwroot/Search_Data/write.lock:
+System.IO.IOException: Cannot create directory: /var/www/yafnet/wwwroot/Search_Data
+---> System.UnauthorizedAccessException: Access to the path '/var/www/yafnet/wwwroot/Search_Data' is denied.
+```
+
+The forum user can't write to the forum folder. `unzip` applies the permissions stored in the zip file, which can be missing write access, and `chown` alone doesn't change them. Fix the owner and the permissions, then restart the forum:
+
+```bash
+sudo chown -R yafnet:yafnet /var/www/yafnet
+sudo chmod -R u+rwX,go+rX,go-w /var/www/yafnet
+sudo systemctl restart yafnet
+```
+
+Do this after every update as well, see [Hosting on Linux with nginx](Hosting-on-Linux-with-nginx#step-2-copy-the-files).
 
 ### Images, avatars or uploads are missing after moving from Windows to Linux
 

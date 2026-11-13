@@ -13,7 +13,7 @@ These networks are always trusted, so a proxy on the same host, in your LAN or i
 | Network          | Range                                                      |
 |------------------|------------------------------------------------------------|
 | Loopback         | `127.0.0.0/8`, `::1`                                       |
-| Private networks | `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `fc00::/7` |
+| Private networks | `11.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `fc00::/7` |
 
 A proxy or CDN with a **public** address must be added to the [`TrustedProxies`](BoardConfiguration-Settings#security) setting, as single addresses or networks in CIDR notation:
 

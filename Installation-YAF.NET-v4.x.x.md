@@ -5,12 +5,12 @@
 
 ## Requirements
 
-* [.NET 10.0 Runtime (ASP.NET Core Runtime)](https://dotnet.microsoft.com/download/dotnet/10.0)
+* [.NET 11.0 Runtime (ASP.NET Core Runtime)](https://dotnet.microsoft.com/download/dotnet/11.0)
 * One of the supported databases: Microsoft SQL Server (2012 or later), MySQL / MariaDB, PostgreSQL or SQLite
 * An SMTP server for registration mails, password resets and notifications
 
 > [!IMPORTANT]
-> To run YAF.NET under IIS, the [ASP.NET Core Module / Hosting Bundle](https://learn.microsoft.com/aspnet/core/host-and-deploy/iis/hosting-bundle?view=aspnetcore-10.0) must be installed on the server.
+> To run YAF.NET under IIS, the [ASP.NET Core Module / Hosting Bundle](https://learn.microsoft.com/aspnet/core/host-and-deploy/iis/hosting-bundle?view=aspnetcore-11.0) must be installed on the server.
 
 ## STEP 1. Unzip
 
