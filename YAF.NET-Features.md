@@ -1,6 +1,6 @@
 # YAF.NET Features
 
-* Written in C# and ASP.NET Core (YAF.NET v4: .NET 10, YAF.NET v3: .NET Framework 4.8.1)
+* Written in C# and ASP.NET Core (YAF.NET v4: .NET 11, YAF.NET v3: .NET Framework 4.8.1)
 * Open source under the [Apache License 2.0](https://github.com/YAFNET/YAFNET/blob/master/LICENSE.md)
 * 100% free
 

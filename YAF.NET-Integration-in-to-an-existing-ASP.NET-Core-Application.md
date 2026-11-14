@@ -1,6 +1,6 @@
 # Integrate YAF.NET v4 into an existing ASP.NET Core application
 
-This page shows how to add the forum to an existing ASP.NET Core (.NET 10) application. The forum runs inside its own [Razor Pages area](https://learn.microsoft.com/aspnet/core/mvc/controllers/areas) (`Forums` in the examples below), next to your own pages.
+This page shows how to add the forum to an existing ASP.NET Core (.NET 11) application. The forum runs inside its own [Razor Pages area](https://learn.microsoft.com/aspnet/core/mvc/controllers/areas) (`Forums` in the examples below), next to your own pages.
 
 > [!TIP]
 > A complete working example is available as the [YAF.NET Sample Application](https://github.com/YAFNET/YAF.SampleWebApplication/releases). It is a standard Visual Studio ASP.NET Core application with YAF.NET integrated as an area. Start from there if you are not sure about a step.
