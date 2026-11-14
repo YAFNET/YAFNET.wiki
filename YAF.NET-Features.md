@@ -26,7 +26,7 @@
 * Unicode (UTF-8) encoding
 * RSS & Atom feeds for all pages (e.g. forums, topics, active discussions)
 * Daily email digest
-* Available as stand-alone application, DNN module and integrated into your own application (NuGet packages)
+* Available as stand-alone application, [DNN](https://github.com/YAFNET/YAFNET-DNN) and [mojoPortal](https://github.com/YAFNET/YAFNET-mojoPortal) modules (v3 only) and integrated into your own application (NuGet packages)
 * Stable and secure
 * Great performance, even for forums with a large number of users and posts
 * Instant full text search
