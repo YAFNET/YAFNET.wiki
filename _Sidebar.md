@@ -24,6 +24,7 @@
 **Help**
 * [Troubleshooting](Troubleshooting)
 * [Support](Yet-Another-Forum-Community-Support)
+* [Support me on Ko-fi](https://ko-fi.com/w8tcha)
 
 **Development**
 * [Build with command line](Build-with-Command-Line)

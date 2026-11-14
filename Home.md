@@ -32,6 +32,7 @@ Upgrading from YAF.NET 3.x or older? See [Upgrade to YAF.NET v4](Upgrade-to-YAF-
 ## Troubleshooting
 * [Troubleshooting](Troubleshooting) - logs, IIS errors and common problems
 * [Community support](Yet-Another-Forum-Community-Support)
+* Like YAF.NET? [Support me on Ko-fi](https://ko-fi.com/w8tcha)
 
 ## Development
 * [Build with the command line](Build-with-Command-Line)
