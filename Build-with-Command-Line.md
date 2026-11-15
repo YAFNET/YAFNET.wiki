@@ -19,7 +19,23 @@
    npm run build
    ```
 
-   This runs the default Grunt task. If you have installed the Grunt CLI globally (`npm install -g grunt-cli`), `grunt` works as well.
+   This runs the default task of `build.js` (`node build.js` works as well): it bundles the JavaScript with webpack, collects the Font Awesome icons used by the forum and compiles the CSS of the forum and of all themes.
+
+   > [!NOTE]
+   > Since v4.0.11 the build uses the Node script `build.js`. Grunt and the `Gruntfile.js` are gone, a global `grunt-cli` is not needed anymore.
+
+   Other tasks you can run with `npm run [task]`:
+
+   | Task | Description |
+   |------|-------------|
+   | `css` | Only compiles the CSS (forum, admin and all themes), without the JavaScript. |
+   | `webpack` | Only bundles the JavaScript. |
+   | `emailTemplates` | Builds the email templates of the themes with `bootstrap-email`. |
+   | `webp` | Converts the images to WebP. |
+   | `themeKit` | Creates the npm package `@yafnet/theme-kit` in `yafsrc/YAFNET.ThemeKit`, see [Themes](Customization). |
+   | `updateVersionNumber` | Writes the version of `package.json` into the project and NuGet files. |
+
+   The full list is in the `scripts` section of `package.json`.
 
 3. Build the solution for your database from the `yafsrc` folder:
 

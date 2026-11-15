@@ -21,8 +21,12 @@
 
    ![Restore npm packages](https://github.com/YAFNET/YAFNET/assets/722575/356f6944-d245-48bb-b0a1-5f847af5094b)
 
-3. Compile the JavaScript and CSS files: open **View > Other Windows > Task Runner Explorer** and run the **default** task of the `Gruntfile.js`.
+3. Compile the JavaScript and CSS files: open **View > Terminal**, change to the `yafsrc/YetAnotherForum.NET` folder and run:
 
-   ![Task Runner Explorer](https://github.com/YAFNET/YAFNET/assets/722575/a67bd6da-f17f-4a09-a721-c5658f591992)
+   ```cmd
+   npm run build
+   ```
+
+   This runs the default task of `build.js`. Since v4.0.11 the build no longer uses Grunt, so there is no `Gruntfile.js` in the Task Runner Explorer anymore. The other tasks are listed in [Build with the command line](Build-with-Command-Line).
 
 4. Build the solution, or start the web project with **F5**. Set the connection string in `appsettings.json` first (see [Installation](Installation-YAF.NET-v4.x.x#step-4-edit-appsettingsjson)).
