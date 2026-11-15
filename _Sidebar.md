@@ -7,7 +7,8 @@
 * [Installation (IIS)](Installation-YAF.NET-v4.x.x)
 * [Hosting on Linux with nginx](Hosting-on-Linux-with-nginx)
 * [Integration (ASP.NET Core)](YAF.NET-Integration-in-to-an-existing-ASP.NET-Core-Application)
-* [Upgrade to v4](Upgrade-to-YAF-v4)
+* [Update v4 to a newer v4](Upgrade-YAF.NET-v4.x.x)
+* [Upgrade from v3 to v4](Upgrade-to-YAF-v4)
 
 **Configuration**
 * [BoardConfiguration Settings](BoardConfiguration-Settings)

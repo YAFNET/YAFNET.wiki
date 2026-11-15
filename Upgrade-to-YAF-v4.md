@@ -1,5 +1,8 @@
 # Upgrade from YAF.NET 3.x (or earlier) to YAF.NET v4.x.x
 
+> [!TIP]
+> Already on v4? See [Upgrade YAF.NET v4 to a newer v4 version](Upgrade-YAF.NET-v4.x.x).
+
 YAF.NET v4 runs on ASP.NET Core (.NET 11) instead of the .NET Framework. The database is upgraded automatically, but the files are completely different, and the settings move from the `web.config` to the `appsettings.json`.
 
 > [!IMPORTANT]

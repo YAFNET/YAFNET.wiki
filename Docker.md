@@ -87,6 +87,9 @@ The database is stored in a named volume (`mssql-data`, `mysql-data`, `postgresq
 
 `docker compose down -v` **removes the volume and deletes all forum data.**
 
+> [!WARNING]
+> The uploads and images (`wwwroot/uploads`, `wwwroot/images`) are not in a volume. They are deleted when the container is recreated, e.g. by an update. See [Upgrade YAF.NET v4 - Docker](Upgrade-YAF.NET-v4.x.x#docker) for how to keep them.
+
 ### Database backup
 
 All compose files mount the named volume `yaf-backups` to `/app/App_Data/Backups`: the backups of **Admin > Database > Backup** (the database with the uploads and images) are stored there and survive container updates. With SQL Server the volume is also mounted into `sql-server-db` (`/var/opt/mssql/backup`, set as `BoardConfiguration__SqlServerBackupFolder`), because SQL Server writes the backup file itself; the service `sql-server-backup-init` runs once and gives SQL Server write access to the volume. See [Database Backup](Database-Backup).
