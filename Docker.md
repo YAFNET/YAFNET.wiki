@@ -83,12 +83,23 @@ The forum needs a working SMTP server for registration mails, password resets an
 
 ## Data
 
-The database is stored in a named volume (`mssql-data`, `mysql-data`, `postgresql-data` or `sqlite-data`), so it survives `docker compose down` and container updates. With SQLite the database file is `/data/yafnet.db` in the volume `sqlite-data`.
+Everything the forum needs to keep is stored in named volumes, so it survives `docker compose down` and container updates:
 
-`docker compose down -v` **removes the volume and deletes all forum data.**
+| Volume | Path in the container | Content |
+|---|---|---|
+| `mssql-data`, `mysql-data`, `postgresql-data` or `sqlite-data` | depends on the database | the database; with SQLite the file `/data/yafnet.db` |
+| `yaf-uploads` | `/app/wwwroot/uploads` | the uploaded files (attachments, album images) |
+| `yaf-images` | `/app/wwwroot/images` | avatars, logos, category, forum and medal images |
+| `yaf-backups` | `/app/App_Data/Backups` | the database backups, see [Database backup](#database-backup) |
+
+`docker compose down -v` **removes the volumes and deletes all forum data.**
+
+A new, empty volume is filled with the files of the image (e.g. the default medals) when it is mounted the first time. After that the volume keeps its content: images that a newer version of YAF.NET adds to `wwwroot/images` are not copied into an existing `yaf-images` volume.
+
+With [`StaticFilesRoot`](BoardConfiguration-Settings#files-and-folders) or [`MultiBoardFolders`](BoardConfiguration-Settings#files-and-folders) the uploads and images are in other folders (e.g. `wwwroot/1/uploads` for board 1); mount a volume to each of them instead.
 
 > [!WARNING]
-> The uploads and images (`wwwroot/uploads`, `wwwroot/images`) are not in a volume. They are deleted when the container is recreated, e.g. by an update. See [Upgrade YAF.NET v4 - Docker](Upgrade-YAF.NET-v4.x.x#docker) for how to keep them.
+> The compose files before v4.0.12 didn't store `wwwroot/uploads` and `wwwroot/images` in a volume, they were deleted when the container was recreated, e.g. by an update. If your compose file doesn't have the volumes `yaf-uploads` and `yaf-images` yet, see [Upgrade YAF.NET v4 - Docker](Upgrade-YAF.NET-v4.x.x#docker) before you update.
 
 ### Database backup
 

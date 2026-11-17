@@ -69,12 +69,19 @@ See [Hosting on Linux with nginx - Updating](Hosting-on-Linux-with-nginx#updatin
 
 ### Docker
 
-An update pulls the new image and recreates the container. Everything in a volume is kept: the database (`mssql-data`, `mysql-data`, `postgresql-data` or `sqlite-data`) and the backups (`yaf-backups`). The environment variables in the compose file are kept as well.
+An update pulls the new image and recreates the container. Everything in a volume is kept: the database (`mssql-data`, `mysql-data`, `postgresql-data` or `sqlite-data`), the uploads (`yaf-uploads`), the images (`yaf-images`) and the backups (`yaf-backups`). The environment variables in the compose file are kept as well. An update is:
+
+```bash
+docker compose -f docker-compose-SqlServer.yml pull
+docker compose -f docker-compose-SqlServer.yml up -d
+```
+
+#### Compose files before v4.0.12
 
 > [!WARNING]
-> The compose files of YAF.NET **don't store `wwwroot/uploads` and `wwwroot/images` in a volume**. They are in the container, and recreating the container deletes them: all attachments, album images, avatars and your own logos are lost.
+> The compose files before v4.0.12 **didn't store `wwwroot/uploads` and `wwwroot/images` in a volume**. They are in the container, and recreating the container deletes them: all attachments, album images, avatars and your own logos are lost.
 
-Before the first update, copy them out of the running container (the name of the container may differ, see `docker ps`):
+Check the `volumes` of the `yafnet` service in your compose file. If `yaf-uploads` and `yaf-images` are missing, copy the files out of the running container before the update (the name of the container may differ, see `docker ps`):
 
 ```bash
 docker cp yafnet:/app/wwwroot/uploads ./uploads
@@ -90,7 +97,7 @@ docker cp ./uploads/. yafnet:/app/wwwroot/uploads/
 docker cp ./images/. yafnet:/app/wwwroot/images/
 ```
 
-or, better, store them in volumes, so the next updates keep them automatically. Add to the `yafnet` service and to the `volumes` section at the end of the compose file:
+or, better, store them in volumes as the current compose files do, so the next updates keep them automatically. Add to the `yafnet` service and to the `volumes` section at the end of the compose file:
 
 ```yaml
 services:
