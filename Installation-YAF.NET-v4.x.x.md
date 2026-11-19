@@ -5,7 +5,7 @@
 
 ## Requirements
 
-* [.NET 11.0 Runtime (ASP.NET Core Runtime)](https://dotnet.microsoft.com/download/dotnet/11.0)
+* [.NET 10.0](https://dotnet.microsoft.com/download/dotnet/10.0) or [.NET 11.0](https://dotnet.microsoft.com/download/dotnet/11.0) Runtime (ASP.NET Core Runtime); v4.0.11 needs .NET 11, v4.0.12 and later run on both
 * One of the supported databases: Microsoft SQL Server (2012 or later), MySQL / MariaDB, PostgreSQL or SQLite
 * An SMTP server for registration mails, password resets and notifications
 

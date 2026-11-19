@@ -2,7 +2,7 @@
 
 **YetAnotherForum.NET** (YAF.NET) is an open source discussion forum for ASP.NET Core: [about YAF.NET](About-YAF.NET) and its [features](YAF.NET-Features).
 
-This documentation is for **YAF.NET v4** (.NET 11). Pages for older versions are in the [legacy section](#legacy-yafnet-v3-and-older) at the end.
+This documentation is for **YAF.NET v4** (.NET 10 or .NET 11). Pages for older versions are in the [legacy section](#legacy-yafnet-v3-and-older) at the end.
 
 ## Getting started
 

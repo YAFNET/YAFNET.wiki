@@ -13,7 +13,7 @@ This is the setup Microsoft recommends for ASP.NET Core on Linux, see [Host ASP.
 
 ## STEP 1. Install the ASP.NET Core Runtime
 
-Install the **ASP.NET Core Runtime 11.0** as described in [Install .NET on Linux](https://learn.microsoft.com/dotnet/core/install/linux) for your distribution, e.g. on Ubuntu:
+Install the **ASP.NET Core Runtime 11.0** (or **10.0** for YAF.NET v4.0.12 and later) as described in [Install .NET on Linux](https://learn.microsoft.com/dotnet/core/install/linux) for your distribution, e.g. on Ubuntu:
 
 ```bash
 sudo apt-get update
@@ -21,7 +21,7 @@ sudo apt-get install -y aspnetcore-runtime-11.0
 dotnet --list-runtimes
 ```
 
-The output must contain `Microsoft.AspNetCore.App 11.0.x`.
+The output must contain `Microsoft.AspNetCore.App 11.0.x` (or `10.0.x` with `aspnetcore-runtime-10.0` for v4.0.12 and later).
 
 ## STEP 2. Copy the files
 

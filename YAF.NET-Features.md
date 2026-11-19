@@ -1,6 +1,6 @@
 # YAF.NET Features
 
-* Written in C# and ASP.NET Core (YAF.NET v4: .NET 11, YAF.NET v3: .NET Framework 4.8.1)
+* Written in C# and ASP.NET Core (YAF.NET v4: .NET 10 or .NET 11, YAF.NET v3: .NET Framework 4.8.1)
 * Open source under the [Apache License 2.0](https://github.com/YAFNET/YAFNET/blob/master/LICENSE.md)
 * 100% free
 
@@ -17,6 +17,7 @@
 * Polls
 * Real-time chat and private messages
 * Real-time notifications
+* Real-time updates: new topics and posts appear without reloading the page (also for guests)
 * Browser push notifications and installable as Progressive Web App (PWA)
 * Timestamps are displayed in relative time
 * Drag & drop upload of multiple images and other files
@@ -64,6 +65,7 @@ See [Protect YAF.NET against spam bots](Protect-YAF.NET-against-Spam-BOTS).
 ## Topics
 
 * Real-time topic and forum notifications
+* New topics move to the top of the topic list and new replies appear on the last page of an open topic without reloading
 * Topic and forum email notifications
 * Shows the users who are viewing the topic
 * New post indicator
@@ -137,7 +139,7 @@ See [Protect YAF.NET against spam bots](Protect-YAF.NET-against-Spam-BOTS).
 * Mass user import / export
 * Database maintenance
 * Run SQL queries
-* Database backup: nightly zipped backups of the database, uploads and images to download (host admin, see [Database Backup](Database-Backup))
+* Database backup: nightly or on-demand zipped backups of the database, uploads and images to download (host admin, all four databases, see [Database Backup](Database-Backup))
 
 ## Task manager
 

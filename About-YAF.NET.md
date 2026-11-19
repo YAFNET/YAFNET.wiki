@@ -4,10 +4,10 @@
 
 | Version       | Platform                         |
 |---------------|----------------------------------|
-| YAF.NET v4.x  | ASP.NET Core, .NET 11            |
+| YAF.NET v4.x  | ASP.NET Core, .NET 10 or .NET 11 |
 | YAF.NET v3.x  | ASP.NET, .NET Framework 4.8.1    |
 
-YAF.NET v4 runs on every server that supports .NET 11: Windows (IIS or Kestrel), Linux and [Docker](Docker).
+YAF.NET v4 runs on every server that supports .NET 10 or .NET 11 (since v4.0.12; v4.0.11 needs .NET 11): Windows (IIS or Kestrel), Linux and [Docker](Docker).
 
 ## Supported databases
 

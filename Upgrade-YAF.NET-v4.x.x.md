@@ -13,11 +13,14 @@ An update replaces the program files of the forum. Your settings (`appsettings.j
 2. Read the release notes of **every** version between yours and the new one on the [releases page](https://github.com/YAFNET/YAFNET/releases). They list changed settings and breaking changes, see also [Notes for specific versions](#notes-for-specific-versions) below.
 3. Check whether the new version needs a newer .NET version:
 
-   | YAF.NET          | .NET     |
-   |------------------|----------|
-   | v4.0.0 - v4.0.2  | .NET 9   |
-   | v4.0.3 - v4.0.10 | .NET 10  |
-   | v4.0.11 and later | .NET 11 |
+   | YAF.NET           | .NET               |
+   |-------------------|--------------------|
+   | v4.0.0 - v4.0.2   | .NET 9             |
+   | v4.0.3 - v4.0.10  | .NET 10            |
+   | v4.0.11           | .NET 11            |
+   | v4.0.12 and later | .NET 10 or .NET 11 |
+
+   From v4.0.12 the same package runs on .NET 10 and on .NET 11: it targets .NET 10 and uses .NET 11 when only .NET 11 is installed. Coming from v4.0.11 you don't have to change anything.
 
    If the .NET version changes, install the new runtime **before** you update the files:
 
@@ -145,6 +148,7 @@ If the forum doesn't start, see [Troubleshooting](Troubleshooting), e.g. **HTTP 
 
 | Version | Notes |
 |---------|-------|
+| v4.0.12 | Runs on **.NET 10 or .NET 11**: a server with only .NET 10 (LTS) doesn't need .NET 11 anymore, a server with .NET 11 keeps working. |
 | v4.0.11 | Needs **.NET 11** (install the new Hosting Bundle / runtime first). New public URLs (`/topic/1/name`, ...): the old URLs redirect permanently to the new ones. The thanks button is replaced by reactions, existing thanks are shown as *love*. New [Database Backup](Database-Backup) page. Custom themes are built with the [theme kit](Customization). |
 | v4.0.10 | All users have to log in again once after the update. Behind a reverse proxy or CDN in a public network (e.g. Cloudflare), add its addresses to the new setting [`TrustedProxies`](BoardConfiguration-Settings#security), otherwise all users get the address of the proxy, see [Reverse proxy and Cloudflare](Reverse-Proxy-and-Cloudflare). Run **Admin > ReIndex** once, to remove hidden post content from the search index. Custom BBCode rules that implement `IReplaceRule` directly must be changed to the new async methods. |
 | v4.0.3  | Needs **.NET 10**. |
