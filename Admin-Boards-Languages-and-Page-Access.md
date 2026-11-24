@@ -105,7 +105,7 @@ Some tips:
 Members of a role with **Is Admin** are board admins. A board admin can only open the admin pages that the host admin allows. Pages they aren't allowed to open don't appear in their **Admin** menu, and a direct link shows **Host Admin permissions required!**. Host admins can always open all pages.
 
 > [!IMPORTANT]
-> A new board admin has no pages at all, **not even the Admin Index**, until you save their page access once. Do this every time you add someone to an admin role.
+> A new board admin can only open the **Admin Index** until you save their page access. Its actions (approving or deleting unverified users, editing users, banning IP addresses from **Who is Online**) also need access to the **Users** and **Banned IPs** pages. Save the page access every time you add someone to an admin role.
 
 ### The admin list
 
@@ -139,7 +139,7 @@ Many admin pages have a separate page for adding and editing, with its own switc
 | List page | Its edit pages |
 |---|---|
 | **Categories & Forums** | **Add/Edit Forum**, **Add/Edit Category**, **Delete Forum** |
-| **BBCode Extensions** | **YafBBCode Extensions** (the edit page) |
+| **BBCode Extensions** | **BBCode Extension** (the edit page) |
 | **Access Masks** | **Add/Edit Access Masks** |
 | **Roles** | **Add/Edit Role** |
 | **Users** | **Edit User**, **New User** |
@@ -151,7 +151,7 @@ The **All** switch of a section is the easiest way to give a list page together 
 ### Examples
 
 - **User manager** (approves, edits and suspends members): **Admin Index**, **Users**, **Edit User**, **New User**, and, if they should handle spam, the pages of **Spam Protection**.
-- **Content admin** (forums and texts): the **Settings** section without **Board Settings**, plus **Tags**, **Attachments** and **Restore & Delete Topics**.
+- **Content admin** (forums and texts): the **Settings** section without **Board Settings**, plus **Topic Tags**, **User Attachments** and **Restore & Delete Topics**.
 
 > [!TIP]
 > Only give **Roles**, **Access Masks** and **Edit User** to people you fully trust. With them, an admin can give themselves or others more rights in the forums.

@@ -47,7 +47,7 @@ Log in with an admin account. The header has two extra menus:
 | **Spam Protection** | **Spam Event Log**, **Spam Check Words**, **Banned Emails**, **Banned IPs**, **Banned Names**, **Banned User Agents**, **Banned Countries** | [Spam protection](Protect-YAF.NET-against-Spam-BOTS) |
 | **Users and Roles** | **Custom Profile Definitions**, **Access Masks**, **Roles**, **Users**, **Ranks**, **Medals** | [Users, Roles and Permissions](Admin-Users-Roles-and-Permissions) |
 | | **Mail**, **Digest** | [Mail and Notifications](Admin-Mail-and-Notifications) |
-| **Maintenance** | **Attachments**, **Tags** | [Content](Admin-Content) |
+| **Maintenance** | **User Attachments**, **Topic Tags** | [Content](Admin-Content) |
 | | **Prune Topics**, **Restore & Delete Topics**, **Private Messages**, **Event Log** | [Maintenance](Admin-Maintenance) |
 
 ### Host menu (host admin only)
@@ -85,7 +85,7 @@ Log in with an admin account. The header has two extra menus:
 A board admin can only open the admin pages that the host admin allows. The **Admin** menu only lists those pages. Other pages show **Host Admin permissions required!**
 
 > [!IMPORTANT]
-> A new admin starts with no allowed pages, not even the **Admin Index**. After you add a user to an admin role, open **Host > Admin Page Access**, pick the user, choose the pages they need and click **Save**.
+> A new admin can only open the **Admin Index**; its actions on users and banned IP addresses also need access to these pages. After you add a user to an admin role, open **Host > Admin Page Access**, pick the user, choose the pages they need and click **Save**.
 
 How to do this is explained in [Boards, Languages and Page Access](Admin-Boards-Languages-and-Page-Access#admin-page-access).
 

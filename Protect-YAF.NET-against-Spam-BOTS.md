@@ -58,8 +58,8 @@ Choose the action in **Handling of Bots during Registration:** in the same secti
 
 | Option | What happens |
 |---|---|
-| **Do nothing** | The account is created, but no verification mail and no registration notification is sent. The account stays unapproved. |
-| **Approve User & Log User & Send Admin an Email** | The account is created (unapproved) and all admins of the board get a mail with a link to the user, so you can check it and approve or delete it. |
+| **Do nothing** | The user is registered as usual (verification mail, registration notification); the detection is only logged. |
+| **Log User & Send Admin an Email (a new account waits for the approval of an admin)** | The account is created (unapproved, no verification mail) and all admins of the board get a mail with a link to the user, so you can check it and approve or delete it. The user is told that an admin has to approve the account. |
 | **Block User** (**recommended**) | The registration is refused with *Sorry, Spammers are not allowed in the Forum!* No account is created. |
 
 The same option is used when an existing user puts a spam word into the profile home page or the signature (see the next section).
@@ -71,7 +71,7 @@ YAF.NET has its own list of spam words (including URLs) in **Admin > Spam Protec
 The list is used for:
 
 * **Posts**, when **Internal Spam Check Words** is selected (see [Content checking](#content-checking)).
-* The **home page** in the profile and the **signature**. This check is always on. When a user with fewer posts than **User Post Count to be ignored from Spam Check:** saves one of them with a spam word, **Handling of Bots during Registration:** decides what happens: **Approve User & Log User & Send Admin an Email** writes it to the Spam Event Log, **Block User** deletes the user with all posts (and bans the user when **Automatically Ban IP Address of Detected Bot:** is on), **Do nothing** does nothing.
+* The **home page** in the profile and the **signature**. This check is always on. When a user with fewer posts than **User Post Count to be ignored from Spam Check:** saves one of them with a spam word, **Handling of Bots during Registration:** decides what happens: **Log User & Send Admin an Email** writes it to the Spam Event Log, **Block User** deletes the user with all posts (and bans the user when **Automatically Ban IP Address of Detected Bot:** is on), **Do nothing** does nothing.
 
 Each entry is a **regular expression**, not case sensitive, that is searched anywhere in the text. A plain word like `viagra` works as expected. Characters like `.`, `+`, `?` and `(` have a special meaning: to block the domain `spam.example`, write `spam\.example`.
 
@@ -95,7 +95,7 @@ In **Choose a SPAM Service for Automatic SPAM Checking:** select:
 * **Internal Spam Check Words** (the default, **recommended**) - checks the post against the spam check words.
 * **Disabled** - no spam word check of posts.
 
-The external BlogSpam.NET service is no longer supported. A forum that still has it saved uses the internal spam check words, but the list shows **Disabled** for that value: choose **Internal Spam Check Words** and save.
+The external BlogSpam.NET service is no longer supported. A forum that still has it saved uses the internal spam check words, and the list shows **Internal Spam Check Words**.
 
 Independent of the service, a post is also detected as spam when it contains more links than **Allowed Number of URLs before flagged as SPAM:** (default `10`).
 

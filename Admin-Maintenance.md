@@ -38,9 +38,6 @@ Not pruned are:
 > [!TIP]
 > Prune without **Permanently remove from DB:** first, check the result in the recycle bin, and then delete the topics for good there.
 
-> [!NOTE]
-> The confirmation says the process is irreversible. That is only true with **Permanently remove from DB:**; otherwise the topics can be restored.
-
 ## Restore & Delete Topics
 
 The recycle bin of the board. When a user, moderator or admin deletes a topic or a post, it is only flagged as deleted and stays here until you restore it or delete it for good. **Admin > Maintenance > Restore & Delete Topics**
@@ -90,11 +87,11 @@ The types are:
 
 | Type | Written when |
 |---|---|
-| **Error**, **Sql Error** | an error occurred (the entry contains the error message and the stack trace) |
+| **Error**, **SQL Error** | an error occurred (the entry contains the error message and the stack trace) |
 | **Warning**, **Information**, **Debug**, **Trace** | the application writes a warning or an information, e.g. a task was finished |
 | **Login Failure** | a login failed |
 | **User Suspended**, **User Unsuspended**, **User Deleted** | a user was suspended, un-suspended or deleted |
-| **Ip Ban Set**, **Ip Ban Lifted**, **Ip Ban Detected** | an IP address was banned or un-banned, or a request of a banned IP address, country or user agent was blocked |
+| **IP Ban Set**, **IP Ban Lifted**, **IP Ban Detected** | an IP address was banned or un-banned, or a request of a banned IP address, country or user agent was blocked |
 | **Spam Bot Reported**, **Spam Bot Detected**, **Spam Message Reported**, **Spam Message Detected** | the spam checks found a bot or a spam post, or a spammer was reported |
 
 Which types are written is set in [Host Settings > Logs](Admin-Host-Settings#logs) (**Log scope**).
@@ -107,6 +104,8 @@ Each entry shows the type, the source, the time and the user (if any) with a sum
 
 - **Delete** at an entry deletes this entry.
 - **Clean Up** deletes all entries of the board (after a confirmation).
+
+Each entry belongs to the board it was written on, and each board lists and deletes only its own entries. Entries without a board and without a user (e.g. of background tasks) are listed on every board; only a host admin deletes them.
 
 You don't have to clean up by hand: the log keeps at most **Max event log messages** entries (default `1050`) for at most **Max number of days for event log** days (default `365`); older entries are deleted when the page is opened. Both are set in [Host Settings > Logs](Admin-Host-Settings#logs).
 

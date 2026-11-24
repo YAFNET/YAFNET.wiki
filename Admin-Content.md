@@ -6,8 +6,8 @@ This page covers the admin pages that deal with what users write and upload:
 |---|---|---|
 | [BBCode Extensions](#bbcode-extensions) | **Admin > Settings > BBCode Extensions** | Custom BB codes (media embeds, hide tags, your own codes) |
 | [Replace Words](#replace-words) | **Admin > Settings > Replace Words** | The bad word filter |
-| [Tags](#tags) | **Admin > Maintenance > Tags** | The tags users add to their topics |
-| [Attachments](#attachments) | **Admin > Maintenance > Attachments** | All uploaded files of the board |
+| [Tags](#tags) | **Admin > Maintenance > Topic Tags** | The tags users add to their topics |
+| [Attachments](#attachments) | **Admin > Maintenance > User Attachments** | All uploaded files of the board |
 
 The allowed file types and the maximum upload size are host settings, see [Allowed file extensions and size](#allowed-file-extensions-and-size).
 
@@ -36,13 +36,13 @@ A new board (and every upgrade) imports the extensions from `wwwroot/resources/B
 | `[HIDE-THANKS=x]` | Content only for users who received at least *x* reactions. |
 | `[HIDE-POSTS=x]` | Content only for users with at least *x* posts. |
 | `[GROUP-HIDE=Role1;Role2]` | Content only for members of the given roles (separated by `;`); `[GROUP-HIDE]` without roles shows it to all registered users. |
-| `[ATTACH]` | Shows an attachment (by its number) in the post. Inserted by the attachment upload of the editor. |
+| `[ATTACH]` | Shows an attachment (by its ID) in the post. Inserted by the attachment upload of the editor. |
 | `[ALBUMIMG]` | Shows an album image (by its number) in the post. |
 
 What these codes do for the users is described in the forum help (**Help** in the header).
 
 > [!WARNING]
-> Don't delete `[ATTACH]`, `[ALBUMIMG]` or `[MEDIA]`: the editor and the attachments depend on them. If you delete an extension that is used in posts, the posts show the raw BB code text instead. Because the upgrade imports the XML file again, deleted default codes come back after an upgrade, and the default codes you changed are reset.
+> Don't delete `[ATTACH]`, `[ALBUMIMG]` or `[MEDIA]`: the editor and the attachments depend on them. If you delete an extension that is used in posts, the posts show the raw BB code text instead. Because the upgrade imports the XML file again, deleted default codes come back after an upgrade. Default codes you changed are kept: the upgrade only updates the codes that are still as installed, and writes a warning to the event log when a changed code has a new version (import the file to get it).
 
 ### The list
 
@@ -50,7 +50,7 @@ The page lists the extensions by name, with their description, the **Exec Order:
 
 - **Add new BBCode** creates a new extension.
 - **Export Selected to XML** downloads the selected extensions (tick them, or **Select all**) as `BBCodeExport.xml`.
-- **Import List** uploads such an XML file (see [Import and export](#import-and-export)).
+- **Import from XML** uploads such an XML file (see [Import and export](#import-and-export)).
 
 ### Edit a BB code
 
@@ -59,12 +59,9 @@ The page lists the extensions by name, with their description, the **Exec Order:
 | Field | Description |
 |---|---|
 | **Name:** | The name of the code, e.g. `NOTE`. It is shown in the list and used as the default toolbar command. |
-| **Exec Order:** | A number from 0 to 32767. Meant as the order in which the extensions are applied (lowest first); see the note below. |
+| **Exec Order:** | A number from 0 to 32767: the order in which the extensions are applied, lowest first. |
 | **Description:** | The text users see: the tooltip of the toolbar button, or the entry in the **More BBCode** menu of the editor. Usually the code with a placeholder, e.g. `[NOTE]Your text[/NOTE]`. Text in `[localization=TAG]default text[/localization]` is replaced by the text `TAG` of the language page `BBCODEMODULE`, so the description is translated. |
 | **Use Toolbar:** | On: the code gets its own button in the editor toolbar. Off: it is listed in the **More BBCode** menu (the plug icon). The toolbar button shows the Font Awesome *brand* icon with the name of the code (`fab fa-name`), so it only has a visible icon for names like `youtube` or `twitter`; for other codes leave it off. |
-
-> [!NOTE]
-> In the current version the extensions are processed in the order they come from the database, not by **Exec Order:**. If one code depends on another, test the result.
 
 #### Regular Expression
 
@@ -106,7 +103,7 @@ Users write `[note]Please read the rules first.[/note]` and see the text in a bl
 ### Import and export
 
 - **Export Selected to XML** saves the selected extensions with all fields as `BBCodeExport.xml` (root element `YafBBCodeList`, one `YafBBCode` element per code).
-- **Import List** opens a dialog to upload such a file. An extension with a **new name** is added; an extension whose name exists already is **overwritten** with the values of the file. Entries with an invalid search expression are skipped. The message says how many codes were imported.
+- **Import from XML** opens a dialog to upload such a file. An extension with a **new name** is added; an extension whose name exists already is **overwritten** with the values of the file. Entries with an invalid search expression are skipped. The message says how many codes were imported.
 
 Use this to copy BB codes from one board to another, or to back up your own codes before an upgrade.
 
@@ -149,7 +146,7 @@ Click **Test** to open the test box, enter a sentence and click **Test**: the pa
 
 Users can add **tags** to their topics (the **Tags:** field when they create a topic or edit its first post). A tag that doesn't exist yet is created automatically, so there is no "new tag" button for admins. Very common words (the list `COMMON_WORDS` of the language file) are not saved as tags. On a topic, the tags are shown and link to the search for all topics with that tag.
 
-**Admin > Maintenance > Tags** (the page title is **Topic Tags**) lists all tags of the board:
+**Admin > Maintenance > Topic Tags** lists all tags of the board:
 
 - **Search tags** filters the list by part of the name.
 - The badge of each tag shows the number of topics with the tag; click it (**Show Topic(s)**) to search for these topics. Tags that are no longer used show `0`; they are not removed automatically.
@@ -159,7 +156,7 @@ Use it to clean up typos, duplicates or unwanted tags.
 
 ## Attachments
 
-**Admin > Maintenance > Attachments** (the page title is **User Attachments**) lists all files uploaded by the users of the board, newest first. Each entry shows:
+**Admin > Maintenance > User Attachments** lists all files uploaded by the users of the board, newest first. Each entry shows:
 
 - a preview of an image or an icon for the file type, and the file name,
 - the user who uploaded it, the size and the number of **Downloads**,

@@ -42,7 +42,7 @@ Read-only information about the server, useful when you ask for help or report a
 | **Max Post Size:** | `32767` | The maximum size of a post in bytes. 0 = unlimited (not recommended). |
 | **Post Flood Delay:** | `30` | Seconds a user has to wait before the next post. Admins and moderators are not limited. |
 
-The switch **Abandon Sessions for "Don't Track" Users:** is still shown, but it is not saved and has no effect in YAF.NET v4.
+**Abandon Sessions for "Don't Track" Users:** (off): search engines and bots get no session. A crawler doesn't keep the session cookie, so without this setting every request of a crawler starts a new session that is kept in the memory of the server for hours. Browsers and crawlers that keep the cookie are not affected.
 
 ### Password Strength Settings *(board)*
 
@@ -141,17 +141,13 @@ The first section of the Features tab turns forum features on or off.
 | **Allow Users Hide Poll Results:** | on | The creator can hide the results until the poll is closed. |
 | **Allow Users Poll Images:** | off | Users can add images to poll choices (admins always can). |
 
-The field **Max. File Size for User Poll Images:** is not saved and has no effect in YAF.NET v4.
-
 Who may create polls or vote is set in the access masks.
 
 ### Private Messages
 
 | Setting | Default | Description |
 |---|---|---|
-| **Allow Private Messages:** | on | Turns private messages on. You also have to set the number of private messages per role and/or rank. |
-
-The switch **Allow Private Message Notifications:** is not saved and has no effect in YAF.NET v4; users choose the email notification for private messages in their own settings.
+| **Allow Private Messages:** | on | Turns private messages on: users can send private messages to each other. |
 
 ### Hot (Popular) Topic Settings *(board)*
 

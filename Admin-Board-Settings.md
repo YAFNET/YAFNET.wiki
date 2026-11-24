@@ -39,7 +39,7 @@ Every setting on this page belongs to the **current board**. With several boards
 | **Default Page Size** | The number of entries per page in the lists (5, 10, 20, 25 or 50 entries) for new users. Users can change it in their settings. | 5 Entries |
 
 > [!NOTE]
-> **Default Notification Setting:** and **Default Send Digest "On" for New Users?** (in the **Digest** section) are applied to users that an admin creates with **Admin > Users and Roles > Users > New User** and to users imported with **Import User(s)**. Users who register themselves on the registration page currently start with the notification setting **Notification for topics or forums you've selectively watched** and without the digest; they can change both in their profile. **Default Page Size** is used for all new users.
+> **Default Notification Setting:** and **Default Send Digest "On" for New Users?** (in the **Digest** section) are applied to users that an admin creates with **Admin > Users and Roles > Users > New User** and to users imported with **Import User(s)**. They are also applied to users who register themselves on the registration page. **Default Page Size** is used for all new users.
 
 ### Mails
 
@@ -49,6 +49,7 @@ Every setting on this page belongs to the **current board**. With several boards
 | **Send Email Notification On User Register to Emails:** | A list of addresses, separated by a semicolon (`;`), that get a mail each time a new user registers, e.g. `admin@example.com;moderator@example.com`. No mail is sent for registrations that the spam check detects as a bot (see [Spam protection](Protect-YAF.NET-against-Spam-BOTS)). Leave it empty to send no mails. | empty |
 | **Email Moderators On New Moderated Post:** | Sends a mail to the moderators of the forum when a new post needs their approval (a moderated forum, or a post that the spam check flagged as unapproved). | On |
 | **Email Moderators On a Reported Post:** | Sends a mail to the moderators of the forum when a user reports a post (only on the first report of a post). | On |
+| **Email Users on Medal Award:** | Sends a mail to a user who is awarded a medal (not for the medals of a role). | On |
 
 ### Digest
 
@@ -88,7 +89,7 @@ Open **Admin > Settings > Board Announcement**.
 
 ### Create an announcement
 
-1. Enter the text in **Announcement Message:**. The text is shown as it is, so you can use HTML (e.g. `<a href="...">`, `<strong>`), but no BBCode. The **Preview** below shows how the announcement looks.
+1. Enter the text in **Announcement Message:**. It is formatted like a post: use BB codes such as `[b]`, `[i]` or `[url]` (HTML is shown as text). The **Preview** below shows how the announcement looks while you type.
 2. Choose the color in **Type:**: `primary`, `secondary`, `success`, `danger`, `warning`, `info` (default), `light` or `dark`. These are the Bootstrap alert colors of the theme, e.g. `warning` for maintenance or `danger` for important notices.
 3. Choose how long it is shown in **Announcement visible for...**: click **1 day**, **1 week** or **1 month**, or enter a number and choose **month**, **days** or **hours**. The time counts from the moment you save. The default is 1 day.
 4. Click **Save**.

@@ -37,7 +37,7 @@ The board-wide rights and limits combine like this:
 | Upload and download of attachments | Role (**Upload Access**, **Download Access**) | Allowed if any role allows it. These are board-wide, not per forum. |
 | Max number of chars in a signature | Roles and rank | The highest value of all roles and the rank |
 | Albums and images per album | Roles and rank | The highest value of all roles and the rank |
-| Signature BBCodes | Roles and rank | One list wins: of the lists of the roles, the one that comes last alphabetically; then the longer of that list and the rank's list. The lists are **not** merged, so give the role with the most BBCodes the complete list. |
+| Signature BBCodes | Roles and rank | All BBCodes of the lists of all roles and the rank |
 | Name color (style) | Roles and rank | The style of the role with the lowest **Priority** that has one; if no role has a style, the rank style |
 
 > [!NOTE]
@@ -227,7 +227,7 @@ Click a user name (or **Edit**) in the user list. The header shows the user with
 | Group | Tab | Description |
 |---|---|---|
 | Account | **User Details** | Name, display name, e-mail, join date and last visit (read only). The status (**Is Guest**, **User Disabled**, or **Not Approved** with **Approve user**). **Rank**: the user's rank. **Moderate all Posts**: every post of the user needs approval by a moderator. **Exclude from Active Users**: the user isn't shown in the active user lists. **Host Admin** (only for host admins): makes the user a host admin. |
-| | **User Roles** | The roles of the user as switches. **Send User Notification?** mails the user the roles that were added or removed. |
+| | **User Roles** | The roles of the user as switches. **Send User Notification?** mails the user the roles that were added or removed. A user keeps at least one role: saving without any role is refused. |
 | | **User Password** | Set a new password. **Send Email Notification** mails the new password to the user. Not shown for the guest. |
 | Profile | **User Profile** | The profile fields (display name, real name, birthday, location, homepage, interests, ...) and the custom profile fields. |
 | | **User Settings** | E-mail address, language, theme, page size, **Hide me from active users** and the activity stream. |
@@ -263,7 +263,7 @@ A suspended user can't use the forum: every page shows the suspension message wi
 | **Ban IP Addresses of User?** | Adds the IP addresses to **Banned IPs**. |
 | **Ban User Name of User?** | Adds the name to **Banned Names**. |
 | **Suspend or Delete this Account?** | **Delete Account**, or **Suspend this account for 5 years** (no mail is sent). |
-| **Delete all Posts for User?** | Shows how many posts the user has (**View All** opens them in the search). These posts are **always** deleted by **Kill User and Ban**. |
+| **Posts of the user that are deleted:** | How many posts the user has (**View All** opens them in the search). These posts are **always** deleted by **Kill User and Ban**. |
 | **Report User as BOT to StopForumSpam.com** | Only shown when a StopForumSpam API key is set. |
 
 **Kill User and Ban** asks for confirmation; the bans and the deleted posts can't be undone. Admins and the guest can't be killed. See [Spam protection](Protect-YAF.NET-against-Spam-BOTS).

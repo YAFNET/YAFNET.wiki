@@ -22,8 +22,9 @@ All mails go through one SMTP server. It is set in the `MailConfiguration` secti
 | `Host` | The SMTP server. |
 | `Port` | The port, usually `587` (submission) or `25`. |
 | `UserName`, `Password` | The login of the mail account. The forum only logs in when **both** are set. |
+| `Security` | Optional. The encryption of the connection, see below. |
 
-The connection is encrypted with STARTTLS when the server offers it. Ports with an encrypted connection from the start (SSL/TLS, usually `465`) are not supported: use port `587` with STARTTLS instead.
+By default the encryption depends on the port: on port `465` the connection is encrypted from the start (SSL/TLS), on all other ports with STARTTLS when the server offers it. For a server that needs something else, set `Security` to `SslOnConnect` (SSL/TLS from the start), `StartTls` (STARTTLS required), `StartTlsWhenAvailable` or `None`.
 
 In Docker, set the values as environment variables (`MailConfiguration__Host`, `MailConfiguration__Port`, ...), see [Docker](Docker). The settings are read at startup, so restart the application after a change.
 
@@ -59,7 +60,7 @@ Every mail has a text template in the language files (see [E-mail templates](#e-
 | Change e-mail address | The user changes their e-mail address: a link to confirm the new address | `CHANGEEMAIL` | **Allow Email Change** (**Host > Host Settings**) |
 | New password set by an admin | **Edit User > User Password** with **Send Email Notification** | `PASSWORDRETRIEVAL_ADMIN` | Per change |
 | Account created by import | **Import User(s)**: the user name and a generated password | `NOTIFICATION_ON_REGISTER` | Always on import |
-| Medal awarded | A medal is awarded to the user (the first time, not to a role) | `NOTIFICATION_ON_MEDAL_AWARDED` | Always |
+| Medal awarded | A medal is awarded to the user (the first time, not to a role) | `NOTIFICATION_ON_MEDAL_AWARDED` | **Email Users on Medal Award** (Board Settings) |
 | Roles changed | **Edit User > User Roles** with **Send User Notification?** | `NOTIFICATION_ROLE_ASSIGNMENT`, `NOTIFICATION_ROLE_UNASSIGNMENT` | Per change (not for the bulk role actions) |
 | Suspended | **Edit User > User Suspend** or the bulk **Suspend**, with the reason and end date | `NOTIFICATION_ON_SUSPENDING_USER` | Always (not for **Suspend this account for 5 years** in Kill & Ban) |
 | Suspension ended | The suspension is removed or has ended | `NOTIFICATION_ON_SUSPENDING_ENDED_USER` | Always |
@@ -67,7 +68,7 @@ Every mail has a text template in the language files (see [E-mail templates](#e-
 | Mail from a member | A member writes to another member from the profile | (the member's text) | **Allow Email Sending** (**Host > Host Settings**); users can block it in their profile |
 
 > [!NOTE]
-> YAF.NET doesn't send an e-mail for a new private message; members see new messages in the forum. The switch **Allow Private Message Notifications** in **Host > Host Settings > Features** currently has no effect.
+> YAF.NET doesn't send an e-mail for a new private message; members see new messages in the forum.
 
 ### To admins and moderators
 
@@ -115,7 +116,7 @@ Each mail is sent as plain text and as HTML. For the HTML version, the text is p
 | **Subject** | The subject (required). |
 | **Message** | The text. It is sent as plain text, BBCodes and HTML are not formatted. |
 
-**Send Mail** asks for confirmation with the role and the number of recipients, then sends the mails right away from the **Forum Email**. A user who is in several roles gets one mail per role you send to.
+**Send Mail** asks for confirmation with the role and the number of recipients, then sends the mails right away from the **Forum Email** and shows to how many recipients the mail was sent. If the role has no member with an e-mail address, nothing is sent and a warning says so. A user who is in several roles gets one mail per role you send to.
 
 > [!TIP]
 > To reach all members, send to the start role (on a new board *Registered Users*). Note that members of other roles who are not in it (for example admins) don't get the mail.
@@ -162,7 +163,7 @@ When the digest is on:
 | Button | Description |
 |---|---|
 | **Force Digest Send** | Sends the digest to all members who receive it within the next minutes, without waiting for the night. It counts as the digest of the period: the next one follows after **Hours Between Digest Sending**. |
-| **Send Test Digest** | Enter an **Email** and click **Send Test**: sends *your* digest (the topics you can read in the current period) to that address. If there are no new or active topics, there is nothing to send, so test on a board with recent posts. |
+| **Send Test Digest** | Enter an **Email** and click **Send Test**: sends *your* digest (the topics you can read in the current period) to that address and says so. If there are no new or active topics, the digest is empty: nothing is sent and a warning says so, so test on a board with recent posts. |
 
 ## Push notifications
 

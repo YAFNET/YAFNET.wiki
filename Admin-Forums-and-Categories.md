@@ -29,7 +29,7 @@ The page shows one card per category, in the order of the board, with its forums
 Each forum row shows:
 
 - The name and the description.
-- Badges: **Locked**, **Moderated**, **Test** (the forum has **No posts count** on), **Link** (the forum has a **Remote URL**).
+- Badges: **Locked**, **Moderated**, **Posts not counted** (the forum has **No posts count** on), **Link** (the forum has a **Remote URL**).
 - The number of topics and posts and the time of the last post (not for link forums).
 - The buttons **Edit**, **Copy** and **Delete**. Right-click a row for the same actions plus **New Category** and **New Forum**.
 
@@ -123,7 +123,7 @@ One row per role with the access mask the role has in this forum. See [Access pe
 |---|---|
 | **Forum Image:** | An image shown instead of the default forum icon on the board index (see [Images](#category-and-forum-images)). **None** uses the default icon. |
 | **Theme:** | A theme for the pages of this forum (topic list, topics), if it should differ from the board theme. A theme the user chose in their profile has priority. Leave **Choose a theme** for the board theme. See [Themes](Customization). |
-| **Styles:** | Stored with the forum, but currently not used when the forum is shown. Leave it empty. |
+| **Styles:** | CSS styles of the forum name in the forum lists (board index, sub-forums, forum page), e.g. `color: red; font-weight: bold;`. Leave it empty for the normal look. |
 
 ### Change the order
 
