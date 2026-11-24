@@ -41,8 +41,22 @@ A new board (and every upgrade) imports the extensions from `wwwroot/resources/B
 
 What these codes do for the users is described in the forum help (**Help** in the header).
 
+### Required extensions
+
+`[ATTACH]`, `[MEDIA]`, `[USERLINK]` and `[ALBUMIMG]` are marked **Required**: the forum itself uses them (the attachments of the posts, the **Insert Media** button of the editor, the member links of `@` mentions and the album images). They have no delete button and their name can't be changed, but you can edit everything else.
+
 > [!WARNING]
-> Don't delete `[ATTACH]`, `[ALBUMIMG]` or `[MEDIA]`: the editor and the attachments depend on them. If you delete an extension that is used in posts, the posts show the raw BB code text instead. Because the upgrade imports the XML file again, deleted default codes come back after an upgrade. Default codes you changed are kept: the upgrade only updates the codes that are still as installed, and writes a warning to the event log when a changed code has a new version (import the file to get it).
+> If you delete another extension that is used in posts, the posts show the raw BB code text instead.
+
+### Upgrades and Restore Default
+
+The upgrade imports `BBCodeExtensions.xml` again:
+
+- A default extension you deleted is added again.
+- An extension that is still as installed is updated to the new version.
+- An extension you changed is kept, and the upgrade writes a warning to the event log when the forum has a new version of it.
+
+**Restore Default** (in the list and the right-click menu of each default extension) replaces one extension with the version of `BBCodeExtensions.xml`, e.g. after an edit that broke it. Your changes to that extension are lost; the following upgrades update it again. Importing the whole file replaces all default extensions.
 
 ### The list
 
