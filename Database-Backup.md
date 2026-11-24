@@ -2,7 +2,7 @@
 
 Since v4.0.11 YAF.NET can back up its database itself: on demand, or every night. The backups are zip files in a folder of the application, and you can download them from the admin area. Each backup contains the database **and the files of the forum**: the uploaded files (attachments, album images) and the images (avatars, category, forum and medal images, logos).
 
-The page is under **Admin > Database > Backup**. Only the **host admin** can see it, because a backup contains the whole database (all boards, users and password hashes).
+The page is under **Host > Database > Database Backup**. Only the **host admin** can see it, because a backup contains the whole database (all boards, users and password hashes).
 
 The menu entry and the page are **only shown when a backup is possible** on your server. If you don't see them, open **Admin > Host Settings > Server Info**: the field *Database Backup* shows why the backup is not available.
 

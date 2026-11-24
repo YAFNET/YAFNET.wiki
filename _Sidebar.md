@@ -16,9 +16,18 @@
 * [Push notifications](Push-Notifications)
 
 **Administration**
-* [Private forum](Setup-a-Private-Forum---Admin-has-to-approve-new-Users)
+* [Admin guide](Admin-Guide)
+* [Forums and categories](Admin-Forums-and-Categories)
+* [Users, roles and permissions](Admin-Users-Roles-and-Permissions)
+* [Board settings](Admin-Board-Settings)
+* [Host settings](Admin-Host-Settings)
+* [Content](Admin-Content)
+* [Mail and notifications](Admin-Mail-and-Notifications)
 * [Spam protection](Protect-YAF.NET-against-Spam-BOTS)
+* [Maintenance](Admin-Maintenance)
+* [Boards, languages, page access](Admin-Boards-Languages-and-Page-Access)
 * [Database backup](Database-Backup)
+* [Private forum](Setup-a-Private-Forum---Admin-has-to-approve-new-Users)
 * [Change the board logo](Change-Board-Logo)
 * [Themes](Customization)
 

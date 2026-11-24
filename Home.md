@@ -23,6 +23,17 @@ Updating an existing v4 forum to a newer v4 release? See [Upgrade YAF.NET v4 to 
 * [Push notifications](Push-Notifications)
 
 ## Administration
+The [Admin guide](Admin-Guide) explains the admin area of the forum, with the first steps after the installation:
+
+* [Forums and categories](Admin-Forums-and-Categories) - the structure of the forum, forum settings and moderators
+* [Users, roles and permissions](Admin-Users-Roles-and-Permissions) - roles, access masks, users, ranks and medals
+* [Board settings](Admin-Board-Settings) and [host settings](Admin-Host-Settings)
+* [Content](Admin-Content) - BB codes, replace words, tags and attachments
+* [Mail and notifications](Admin-Mail-and-Notifications) - the emails of the forum, mass mail and digest
+* [Maintenance](Admin-Maintenance) - prune, recycle bin, event log and database tools
+* [Boards, languages and admin page access](Admin-Boards-Languages-and-Page-Access)
+
+Tasks:
 * [Set up a private forum (admin has to approve new users)](Setup-a-Private-Forum---Admin-has-to-approve-new-Users)
 * [Protect YAF.NET against spam bots](Protect-YAF.NET-against-Spam-BOTS)
 * [Database backup (nightly zipped backups to download)](Database-Backup)

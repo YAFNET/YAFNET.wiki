@@ -9,7 +9,7 @@ An update replaces the program files of the forum. Your settings (`appsettings.j
 
 ## STEP 1. Check the new version
 
-1. **Admin > Upgrade > Version Check** shows your version and the latest stable version, with a link to the download.
+1. The version check on **Admin > Admin Index** shows your version and the latest stable version, with a link to the download.
 2. Read the release notes of **every** version between yours and the new one on the [releases page](https://github.com/YAFNET/YAFNET/releases). They list changed settings and breaking changes, see also [Notes for specific versions](#notes-for-specific-versions) below.
 3. Check whether the new version needs a newer .NET version:
 
@@ -30,7 +30,7 @@ An update replaces the program files of the forum. Your settings (`appsettings.j
 
 ## STEP 2. Back up
 
-1. **Back up the database.** Since v4.0.11 you can use **Admin > Database > Backup > Backup now** and download the zip, see [Database Backup](Database-Backup). Otherwise use the tools of your database.
+1. **Back up the database.** Since v4.0.11 you can use **Host > Database > Database Backup > Backup now** and download the zip, see [Database Backup](Database-Backup). Otherwise use the tools of your database.
 2. **Back up the forum folder**, at least:
 
    | File / folder | Why |
@@ -40,7 +40,7 @@ An update replaces the program files of the forum. Your settings (`appsettings.j
    | `wwwroot/uploads`, `wwwroot/images` | Attachments, album images, avatars, logos, category, forum and medal images. With `StaticFilesRoot` or `MultiBoardFolders` they are in sub folders, see [BoardConfiguration Settings](BoardConfiguration-Settings#files-and-folders). |
    | The SQLite database file | With SQLite and the default connection string (`Data Source=yafnet.db`) the database is `yafnet.db` **in the forum folder**. |
    | `wwwroot/css/themes/[your theme]` | Your own theme, see [Themes](Customization). |
-   | `App_Data/Backups` | The backups of Admin > Database > Backup (default `BackupFolder`). |
+   | `App_Data/Backups` | The backups of Host > Database > Database Backup (default `BackupFolder`). |
 
 ## STEP 3. Replace the files
 
@@ -138,7 +138,7 @@ Open the forum in your browser. The first request upgrades the database; with a 
 
 Then check:
 
-* **Admin > Upgrade > Version Check** shows the new version.
+* The version check on **Admin > Admin Index** shows the new version.
 * **Admin > Event Log** contains no errors from the upgrade.
 * If styles or scripts look broken, reload the page without the browser cache (`Ctrl` + `F5`).
 

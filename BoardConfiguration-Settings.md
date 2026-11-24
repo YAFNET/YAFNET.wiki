@@ -35,7 +35,7 @@ The connection string itself is set in `ConnectionStrings:DefaultConnection`.
 
 ## Database backup
 
-The settings of the database backup (Admin > Database > Backup, since v4.0.11). See [Database Backup](Database-Backup) for the setup of each database and the limitations.
+The settings of the database backup (Host > Database > Database Backup, since v4.0.11). See [Database Backup](Database-Backup) for the setup of each database and the limitations.
 
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
