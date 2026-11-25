@@ -28,7 +28,7 @@ This page shows how to add the forum to an existing ASP.NET Core (.NET 10 or .NE
    dotnet add package YAFNET.Data.SqlServer
    ```
 
-3. (Optional) Install [YAFNET.UI.Chat](https://www.nuget.org/packages/YAFNET.UI.Chat/) if you want the real-time chat. The chat is a Blazor component, see the optional lines in `Program.cs` below.
+3. (Optional) Install [YAFNET.UI.Chat](https://www.nuget.org/packages/YAFNET.UI.Chat/) if you want the real-time chat room at `/Chat` (a Razor Page with a SignalR hub, Blazor is not needed). It only needs the `AllChatHub` line in `Program.cs` below.
 
 > [!NOTE]
 > If you want to customize the forum pages instead of using the `YAFNET.RazorPages` package, copy the `Areas` and `wwwroot` folders from the [Razor Pages source](https://github.com/YAFNET/YAFNET/tree/master/yafsrc/YAFNET.UI/YAFNET.RazorPages) into your project and add the [YAFNET.Web](https://www.nuget.org/packages/YAFNET.Web) package instead:
@@ -69,9 +69,6 @@ builder.Services.AddRazorPages(options =>
 // the second parameter is a comma separated list of routes the service worker (PWA) pre-caches
 builder.Services.AddYafCore(builder.Configuration, "/Forums");
 
-// only needed for the chat (YAFNET.UI.Chat)
-builder.Services.AddServerSideBlazor();
-
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
@@ -104,9 +101,7 @@ app.MapControllers();
 app.MapYafHubs();
 
 // only needed for the chat (YAFNET.UI.Chat)
-app.MapBlazorHub();
 app.MapHub<YAF.UI.Chat.AllChatHub>("/AllChatHub");
-app.MapFallbackToPage("/_Host");
 
 await app.RunAsync();
 ```
