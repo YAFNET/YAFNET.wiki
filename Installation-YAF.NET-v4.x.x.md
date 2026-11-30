@@ -89,4 +89,6 @@ Open the forum in your browser, e.g. `https://localhost/`. You are redirected to
 2. creates the database tables,
 3. creates the board and the admin account.
 
+Since v4.1.0 the forum can also install itself without the wizard, with the values of the wizard in the `appsettings.json`, the user secrets or environment variables: see [Install without the wizard](BoardConfiguration-Settings#install-without-the-wizard-410).
+
 If something goes wrong, see [Troubleshooting](Troubleshooting).

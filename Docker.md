@@ -59,6 +59,21 @@ environment:
 
 A list of all board configuration settings can be found on the [BoardConfiguration Settings](BoardConfiguration-Settings) page.
 
+### Install without the wizard
+
+Since v4.1.0 the forum can install itself on the first request, without the installation wizard. Add the values of the wizard to the `environment` of the `yafnet` service:
+
+```yaml
+environment:
+  - BoardConfiguration__Install__ForumName=My Forum
+  - BoardConfiguration__Install__ForumEmail=forum@example.com
+  - BoardConfiguration__Install__AdminUserName=admin
+  - BoardConfiguration__Install__AdminEmail=admin@example.com
+  - BoardConfiguration__Install__AdminPassword=...
+```
+
+The values are only used while no forum is installed; remove the password after the first start. All settings and what happens after an error: [Install without the wizard](BoardConfiguration-Settings#install-without-the-wizard-410).
+
 ### Reverse proxy
 
 If you put a reverse proxy (nginx, Traefik, Caddy, ...) in front of the forum, the client address is taken from its `X-Forwarded-For` header. Proxies in private networks, like another container, are trusted automatically. A proxy or CDN in a public network (e.g. Cloudflare) must be added to [`TrustedProxies`](BoardConfiguration-Settings#security) (see [Reverse proxy and Cloudflare](Reverse-Proxy-and-Cloudflare), also for the `https` links behind a proxy):

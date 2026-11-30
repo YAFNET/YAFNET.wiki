@@ -57,6 +57,39 @@ The settings of the database backup (Host > Database > Database Backup, since v4
 | `ReferrerPolicy` | string | `no-referrer` | The `Referrer-Policy` header. It controls how much information the browser sends to other sites when a user follows a link. |
 | `ContentSecurityPolicy` | string | empty | The `Content-Security-Policy` header. It protects against XSS attacks by allowing content only from sources you list. Not sent when empty. |
 
+## Install without the wizard (4.1.0+)
+
+With the values of the installation wizard in the section `BoardConfiguration:Install`, the forum installs itself on the first request: it creates the tables, the board and the admin, before anyone can open the wizard. This is useful for Docker, scripts and test environments.
+
+| Setting | Required | Description |
+|---------|----------|-------------|
+| `ForumName` | yes | The name of the forum. |
+| `ForumEmail` | yes | The email address of the forum, the sender of the mails. |
+| `AdminUserName` | yes | The name of the admin (host admin). Without it the section is not used and the wizard is shown. |
+| `AdminEmail` | yes | The email address of the admin. |
+| `AdminPassword` | yes | The password of the admin. It must meet the password rules of the forum. |
+| `ForumDescription` | no | The description of the forum. |
+| `Culture` | no | The language of the forum, one of the forum languages, e.g. `de-DE`. Default: `en-US`. |
+| `ForumBaseUrlMask` | no | The address of the forum, e.g. `https://forum.example.com/`. Default: the address of the first request. |
+
+```json
+"BoardConfiguration": {
+    "Install": {
+        "ForumName": "My Forum",
+        "ForumEmail": "forum@example.com",
+        "AdminUserName": "admin",
+        "AdminEmail": "admin@example.com",
+        "AdminPassword": "..."
+    }
+}
+```
+
+Keep the password out of the `appsettings.json`: set it in the user secrets (development) or as an environment variable, e.g. `BoardConfiguration__Install__AdminPassword` (see [Docker](Docker#install-without-the-wizard)).
+
+* The section is only used while no forum is installed. After the installation it is ignored, remove the password then.
+* The database must exist and be reachable (with SQLite the file is created). Without a database connection the request shows the error, the next request tries again.
+* If a value is missing, the culture is unknown or the installation fails (e.g. the password doesn't meet the password rules), the error is written to the log and the installation wizard is shown. The forum tries the installation from the configuration once after each start.
+
 ## Legacy membership migration
 
 These settings are only needed if you upgrade a forum from a version **before 3.0**, which still used the ASP.NET Membership provider. Without them, old passwords can't be verified and users can't log in. Skip them on a new installation.
