@@ -31,7 +31,7 @@
 * Stable and secure
 * Great performance, even for forums with a large number of users and posts
 * Instant full text search
-* 27 included [Bootstrap Themes](https://github.com/thomaspark/bootswatch)
+* 29 included themes, 26 of them [Bootswatch themes](https://github.com/thomaspark/bootswatch)
 
 ## Member management
 
