@@ -13,7 +13,7 @@ This is the setup Microsoft recommends for ASP.NET Core on Linux, see [Host ASP.
 
 ## STEP 1. Install the ASP.NET Core Runtime
 
-Install the **ASP.NET Core Runtime 11.0** (or **10.0** for YAF.NET v4.0.12 and later) as described in [Install .NET on Linux](https://learn.microsoft.com/dotnet/core/install/linux) for your distribution, e.g. on Ubuntu:
+Install the **ASP.NET Core Runtime 11.0** (or **10.0** for YAF.NET v4.1.0 and later) as described in [Install .NET on Linux](https://learn.microsoft.com/dotnet/core/install/linux) for your distribution, e.g. on Ubuntu:
 
 ```bash
 sudo apt-get update
@@ -21,11 +21,11 @@ sudo apt-get install -y aspnetcore-runtime-11.0
 dotnet --list-runtimes
 ```
 
-The output must contain `Microsoft.AspNetCore.App 11.0.x` (or `10.0.x` with `aspnetcore-runtime-10.0` for v4.0.12 and later).
+The output must contain `Microsoft.AspNetCore.App 11.0.x` (or `10.0.x` with `aspnetcore-runtime-10.0` for v4.1.0 and later).
 
 ## STEP 2. Copy the files
 
-1. Download the package for your database from the [releases page](https://github.com/YAFNET/YAFNET/releases), e.g. `YAF.Sqlite-vX.X.X.zip`. The same packages are used on Windows and Linux.
+1. Download the package for your database from the [releases page](https://github.com/YAFNET/YAFNET/releases), e.g. `YAF.Sqlite-vX.X.X.zip`. The same packages are used on Windows and Linux. On an **ARM64** server (e.g. a Raspberry Pi) use `YAF.SqliteData-vX.X.X.zip` for SQLite (Microsoft.Data.Sqlite, see [SQLite: two packages](Installation-YAF.NET-v4.x.x#sqlite-two-packages)); its connection string has no `Version=3`.
 2. Create a user for the forum and unzip the package to `/var/www/yafnet`:
 
    ```bash

@@ -16,6 +16,7 @@
    | MySQL / MariaDB      | `YAF.NET-MySql.slnx`       |
    | PostgreSQL           | `YAF.NET-PostgreSQL.slnx`  |
    | SQLite               | `YAF.NET-Sqlite.slnx`      |
+   | SQLite (Microsoft.Data.Sqlite, e.g. ARM64) | `YAF.NET-SqliteData.slnx` |
 
 2. Restore the Node packages: in Solution Explorer, right-click **npm** in the web project and select **Restore Packages**.
 

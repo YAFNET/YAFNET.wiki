@@ -5,7 +5,7 @@
 
 ## Requirements
 
-* [.NET 10.0](https://dotnet.microsoft.com/download/dotnet/10.0) or [.NET 11.0](https://dotnet.microsoft.com/download/dotnet/11.0) Runtime (ASP.NET Core Runtime); v4.0.11 needs .NET 11, v4.0.12 and later run on both
+* [.NET 10.0](https://dotnet.microsoft.com/download/dotnet/10.0) or [.NET 11.0](https://dotnet.microsoft.com/download/dotnet/11.0) Runtime (ASP.NET Core Runtime); v4.0.11 needs .NET 11, v4.1.0 and later run on both
 * One of the supported databases: Microsoft SQL Server (2012 or later), MySQL / MariaDB, PostgreSQL or SQLite
 * An SMTP server for registration mails, password resets and notifications
 
@@ -15,6 +15,24 @@
 ## STEP 1. Unzip
 
 Download the install package for your database from the [releases page](https://github.com/YAFNET/YAFNET/releases) and unzip it into the folder the forum will run from.
+
+| Database | Package |
+|----------|---------|
+| Microsoft SQL Server | `YAF.SqlServer-vX.X.X.zip` |
+| MySQL / MariaDB | `YAF.MySql-vX.X.X.zip` |
+| PostgreSQL | `YAF.PostgreSQL-vX.X.X.zip` |
+| SQLite | `YAF.Sqlite-vX.X.X.zip` (System.Data.SQLite) or `YAF.SqliteData-vX.X.X.zip` (Microsoft.Data.Sqlite) |
+
+### SQLite: two packages
+
+Since v4.1.0 there are two SQLite packages. Both use the same database file format, so a forum can switch between them.
+
+| Package | Provider | `ConnectionProviderName` | Connection string | Use it |
+|---------|----------|--------------------------|-------------------|--------|
+| `YAF.Sqlite` | System.Data.SQLite | `System.Data.SQLite` | `Data Source=yafnet.db;Version=3;` | the default package |
+| `YAF.SqliteData` | Microsoft.Data.Sqlite | `Microsoft.Data.Sqlite` | `Data Source=yafnet.db` | on **ARM64**: Windows on ARM, Apple silicon, Raspberry Pi; also on x64 |
+
+The settings of each package are in its `appsettings.json`. To switch a forum to the other package, unzip the other package into a **new** folder (the data provider of the old package must not stay in the forum folder), copy your `appsettings.json`, the `wwwroot/uploads` and `wwwroot/images` folders and the database file into it (see [Update](Upgrade-YAF.NET-v4.x.x)), and change `ConnectionProviderName` and the connection string.
 
 ## STEP 2. Configure IIS
 

@@ -9,6 +9,8 @@ Prebuilt images are published on Docker Hub as [`yafnet/yafnet`](https://hub.doc
 | PostgreSQL           | `docker-compose-PostgreSQL.yml`  | `yafnet/yafnet:latest-postgresql` |
 | SQLite               | `docker-compose-Sqlite.yml`      | `yafnet/yafnet:latest-sqlite`     |
 
+The SQLite image uses System.Data.SQLite. There is no image for the second SQLite package (Microsoft.Data.Sqlite, see [SQLite: two packages](Installation-YAF.NET-v4.x.x#sqlite-two-packages)).
+
 ## Requirements
 
 - Docker with the Compose plugin (`docker compose`, Compose v2)
@@ -99,7 +101,7 @@ A new, empty volume is filled with the files of the image (e.g. the default meda
 With [`StaticFilesRoot`](BoardConfiguration-Settings#files-and-folders) or [`MultiBoardFolders`](BoardConfiguration-Settings#files-and-folders) the uploads and images are in other folders (e.g. `wwwroot/1/uploads` for board 1); mount a volume to each of them instead.
 
 > [!WARNING]
-> The compose files before v4.0.12 didn't store `wwwroot/uploads` and `wwwroot/images` in a volume, they were deleted when the container was recreated, e.g. by an update. If your compose file doesn't have the volumes `yaf-uploads` and `yaf-images` yet, see [Upgrade YAF.NET v4 - Docker](Upgrade-YAF.NET-v4.x.x#docker) before you update.
+> The compose files before v4.1.0 didn't store `wwwroot/uploads` and `wwwroot/images` in a volume, they were deleted when the container was recreated, e.g. by an update. If your compose file doesn't have the volumes `yaf-uploads` and `yaf-images` yet, see [Upgrade YAF.NET v4 - Docker](Upgrade-YAF.NET-v4.x.x#docker) before you update.
 
 ### Database backup
 

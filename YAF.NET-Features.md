@@ -8,7 +8,7 @@
 * Microsoft SQL Server / SQL Server Express (2012 or later)
 * MySQL / MariaDB
 * PostgreSQL
-* SQLite
+* SQLite (with System.Data.SQLite, or with Microsoft.Data.Sqlite e.g. on ARM64)
 
 ## General features
 

@@ -45,6 +45,7 @@
    | MySQL / MariaDB      | `dotnet build YAF.NET-MySql.slnx`        |
    | PostgreSQL           | `dotnet build YAF.NET-PostgreSQL.slnx`   |
    | SQLite               | `dotnet build YAF.NET-Sqlite.slnx`       |
+   | SQLite (Microsoft.Data.Sqlite, e.g. ARM64) | `dotnet build YAF.NET-SqliteData.slnx` |
 
 ## Run
 

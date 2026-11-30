@@ -87,7 +87,7 @@ The Bootswatch themes also import `_bootswatch.scss` right after Bootstrap. Keep
 The npm package [`@yafnet/theme-kit`](https://www.npmjs.com/package/@yafnet/theme-kit) contains the sources of all themes included in YAF.NET, the forum styles the themes need, and the command line tool `yafnet-theme`.
 
 > [!IMPORTANT]
-> Use the kit with the version of your forum, e.g. `@yafnet/theme-kit@4.0.11` for YAF.NET 4.0.11. The themes contain the styles for the forum markup and the Bootstrap version of a release.
+> Use the kit with the version of your forum, e.g. `@yafnet/theme-kit@4.1.1` for YAF.NET 4.1.1. The themes contain the styles for the forum markup and the Bootstrap version of a release.
 
 ### Requirements
 
@@ -108,7 +108,7 @@ The npm package [`@yafnet/theme-kit`](https://www.npmjs.com/package/@yafnet/them
    mkdir my-forum-theme
    cd my-forum-theme
    npm init -y
-   npm install --save-dev @yafnet/theme-kit@4.0.11
+   npm install --save-dev @yafnet/theme-kit@4.1.1
    ```
 
 2. Create the theme, here `mytheme` as a copy of the Bootswatch theme `cosmo` (without `--from` the `yaf` theme is used):
@@ -169,7 +169,7 @@ npx yafnet-theme build
 * The YAF.NET source code of **the same version as your forum**, e.g. from the [releases](https://github.com/YAFNET/YAFNET/releases) (`Source code (zip)`) or with git:
 
   ```cmd
-  git clone --branch v4.0.11 https://github.com/YAFNET/YAFNET.git
+  git clone --branch v4.1.1 https://github.com/YAFNET/YAFNET.git
   ```
 
 * [Node.js](https://nodejs.org/) (LTS version) to compile the CSS.

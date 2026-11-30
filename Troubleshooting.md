@@ -27,7 +27,7 @@ Turn the log off again when you are done. It isn't rotated and grows without lim
 | Error | Cause and solution |
 |-------|--------------------|
 | **HTTP Error 500.19** (error code `0x8007000d`) | The ASP.NET Core Module is missing. Install the [ASP.NET Core Hosting Bundle](https://learn.microsoft.com/aspnet/core/host-and-deploy/iis/hosting-bundle?view=aspnetcore-11.0) and restart IIS (`iisreset`). If you installed IIS after the Hosting Bundle, run the Hosting Bundle installer again (repair). |
-| **HTTP Error 500.31** - Failed to load ASP.NET Core runtime | The .NET runtime is missing. Install the ASP.NET Core Hosting Bundle for .NET 11 (v4.0.12 and later also run with the Hosting Bundle for .NET 10). |
+| **HTTP Error 500.31** - Failed to load ASP.NET Core runtime | The .NET runtime is missing. Install the ASP.NET Core Hosting Bundle for .NET 11 (v4.1.0 and later also run with the Hosting Bundle for .NET 10). |
 | **HTTP Error 500.30** - ASP.NET Core app failed to start | The forum crashed during startup, usually because of an invalid `appsettings.json` (e.g. a missing comma) or a wrong connection string. Turn on the stdout log to see the exception. |
 | **HTTP Error 502.5** - Process Failure | Same as 500.30 for the out-of-process hosting model. |
 | **HTTP Error 403.14** - Forbidden | The site doesn't point to the forum folder, or the ASP.NET Core Module isn't installed. |

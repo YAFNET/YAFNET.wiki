@@ -11,6 +11,7 @@ When you run YAF.NET with Docker, every setting can also be set as an environmen
 | `BoardID` | integer | `1` | The ID of the board shown by this application. You can create as many boards as you want (Host > Boards); each one works as a separate forum with its own users. |
 | `CategoryID` | integer | `0` | If set, the main page shows only this category. `0` shows all categories. |
 | `AllowLoginAndLogoff` | boolean | `true` | Turns the forum's own log in / log off on or off. Set it to `false` if the main application handles the log in. |
+| `HostManagesAccounts` | boolean | `false` | (4.1.0+) For a forum inside another application that manages the user accounts (e.g. the [Umbraco integration](Umbraco-Integration)). The login links go to `Account/Login?ReturnUrl=...` instead of opening the login box, so the application can redirect them to its own login page. Password recovery, password change, two-factor authentication, email change, account deletion, the admin password change and the user creation/import are hidden and blocked. The forum doesn't register its service worker and web manifest, the push notifications still work. See [Your application manages the accounts](YAF.NET-Integration-in-to-an-existing-ASP.NET-Core-Application#your-application-manages-the-accounts-410). |
 | `GDPRControllerAddress` | string | empty | The email address shown on the privacy page in the GDPR section. |
 | `UrlRewritingMode` | string | empty | How special characters in URLs are handled:<br>`Unicode` - replaces URL symbols with Unicode characters<br>`Translit` - replaces Unicode characters with ASCII characters<br>empty - replaces non-ASCII characters with dashes |
 
@@ -18,7 +19,7 @@ When you run YAF.NET with Docker, every setting can also be set as an environmen
 
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
-| `ConnectionProviderName` | string | empty | The database provider. Must match the data package you use:<br>`Microsoft.Data.SqlClient` - SQL Server<br>`MySql.Data.MySqlClient` - MySQL / MariaDB<br>`Npgsql Data Provider` - PostgreSQL<br>`System.Data.SQLite` - SQLite |
+| `ConnectionProviderName` | string | empty | The database provider. Must match the data package you use:<br>`Microsoft.Data.SqlClient` - SQL Server<br>`MySql.Data.MySqlClient` - MySQL / MariaDB<br>`Npgsql Data Provider` - PostgreSQL<br>`System.Data.SQLite` - SQLite (package `YAFNET.Data.Sqlite`)<br>`Microsoft.Data.Sqlite` - SQLite with Microsoft.Data.Sqlite (package `YAFNET.Data.Sqlite.Data`, 4.1.0+), see [SQLite: two packages](Installation-YAF.NET-v4.x.x#sqlite-two-packages) |
 | `DatabaseObjectQualifier` | string | `yaf_` | The prefix of all YAF.NET tables. Only change it if you know what you are doing. |
 | `DatabaseOwner` | string | `dbo` | The owner (schema) of the YAF.NET database objects. Only change it if you know what you are doing. |
 | `SqlCommandTimeout` | integer | `99999` | The SQL command timeout in seconds. `0` means unlimited. |
