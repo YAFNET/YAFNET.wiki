@@ -15,6 +15,7 @@ Choose how you want to run the forum:
 | Linux with nginx | [Hosting on Linux with nginx](Hosting-on-Linux-with-nginx) |
 | Inside your own ASP.NET Core application | [Integration into an existing ASP.NET Core application](YAF.NET-Integration-in-to-an-existing-ASP.NET-Core-Application) |
 | Inside an Umbraco site | [YAF.NET in Umbraco](Umbraco-Integration) |
+| With single sign-on (OpenID Connect, SAML2, Entra ID...) | [Single sign-on](Single-Sign-On) |
 
 Updating an existing v4 forum to a newer v4 release? See [Upgrade YAF.NET v4 to a newer v4 version](Upgrade-YAF.NET-v4.x.x). Upgrading from YAF.NET 3.x or older? See [Upgrade to YAF.NET v4](Upgrade-to-YAF-v4).
 

@@ -167,6 +167,8 @@ When you open the forum for the first time, you are redirected to the installati
 
 By default the forum has its own login, registration and account pages. If your application has its own, the forum can use them. This is how the [Umbraco integration](Umbraco-Integration) works.
 
+To sign the users in with an identity provider (OpenID Connect, SAML2, Entra ID...), see [Single sign-on](Single-Sign-On).
+
 ### The forum uses the login of your application
 
 Set `HostManagesAccounts` in the `BoardConfiguration` section:
@@ -197,6 +199,7 @@ builder.Services.AddYafCore(builder.Configuration, "/Forums", useHostIdentity: t
 * Add the `Identity.Application` cookie before `AddYafCore`, for example with `AddIdentity`: the forum refreshes and ends sign-ins with it.
 * The accounts stay in the forum tables (`AspNetUsers`, `AspNetRoles`). To keep them in your own tables, register your own `IUserStore<AspNetUsers>` and `IRoleStore<AspNetRoles>`; they replace the stores of the forum.
 * A signed in user is the forum user with the same user name.
+* External logins (`SignInManager.ExternalLoginSignInAsync`, `UserManager.AddLoginAsync`) need the forum user store of YAF.NET 4.1.2 or later, see [Single sign-on](Single-Sign-On#troubleshooting).
 
 ### Your application has its own middleware pipeline
 
