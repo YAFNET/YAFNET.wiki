@@ -106,6 +106,8 @@ See [Protect YAF.NET against spam bots](Protect-YAF.NET-against-Spam-BOTS).
 * Favorite topics list
 * User albums
 * Reputation system with reputation bar
+* Achievements (trophies) for posts, reactions and reputation, shown on the profile and up to 3 next to each post
+* Medals for users and groups
 * User read tracking
 * User info hover cards
 * Block other users
