@@ -122,7 +122,7 @@ The first section of the Features tab turns forum features on or off.
 | **Allow Email Topic:** | on | Users can send a topic by email. |
 | **Disable "NoFollow" Tag on Links on Posts Older Than:** | `0` | Days after which links in posts no longer get `nofollow` (only with **Use "NoFollow" Tag in Links:** on the Display tab). 0 = always `nofollow`. |
 | **Days before posts are locked:** | `0` | Days after which users can no longer edit or delete their posts. 0 = no limit. Admins are not limited. |
-| **Enable Share Menu:** | **Registered Users** | Who sees the share menu of a topic (send by email, copy link): **Forbidden**, **Registered Users** or **All Users**. |
+| **Enable Share Menu:** | **Registered Users** | Who sees the share menu of a topic (send by email, copy link): **Administrators only**, **Registered Users** or **All Users**. |
 
 ### Hover Cards Settings
 
@@ -165,7 +165,7 @@ A topic is shown as hot when it has at least the given views **or** replies and 
 |---|---|---|
 | **Show Atom Links:** | off | Shows the Atom feed links in the forum. |
 | **Max. Topics on the Forum Feed:** *(board)* | `20` | Number of topics in a feed. |
-| **Posts Feeds Access:** / **Post Latest Feeds Access:** / **Topics Feeds Access:** | **Registered Users** | Who can read each feed: **Forbidden**, **Registered Users** or **All Users**. |
+| **Posts Feeds Access:** / **Post Latest Feeds Access:** / **Topics Feeds Access:** | **Registered Users** | Who can read each feed: **Administrators only**, **Registered Users** or **All Users**. |
 
 ### Geolocation Settings
 
@@ -186,6 +186,31 @@ A topic is shown as hot when it has at least the given views **or** replies and 
 | **Min. Value to allow Add Reputation:** | `1` | The reputation a user needs to give reputation. |
 | **Min. Value to allow Remove Reputation:** | `100` | The reputation a user needs to remove reputation. |
 
+### New Members (4.2.0+)
+
+Limits for new members, against spam bots and spammers who register and post at once. A member is new while having fewer posts than **New until posts:** or for **New for days:** after the registration (when both are set, until both are reached). Admins and moderators are never new. With 0 for both (the default) nobody is new and the limits are off.
+
+| Setting | Default | Description |
+|---|---|---|
+| **New until posts:** | `0` | A member is new while having fewer posts than this (0: the posts don't count). |
+| **New for days:** | `0` | A member is new for this many days after the registration (0: the days don't count). |
+| **Posts per day:** | `0` | The most topics and replies a new member can write in 24 hours (0: no limit). |
+| **No links:** | off | New members can't post links or images from other sites (in posts, edits and the signature). |
+| **No private messages:** | off | New members can't send private messages (also not in the chat). |
+| **No uploads:** | off | New members can't upload attachments. |
+
+A new member who hits a limit gets a message that says so. The moderation queue shows the badge **New member** next to their posts (see [Moderator Guide](Moderator-Guide)).
+
+### Warnings (4.2.0+)
+
+Moderators warn the author of a post with **Warn User** in the menu of the post, see [Warnings](Moderator-Guide#warnings-420).
+
+| Setting | Default | Description |
+|---|---|---|
+| **Warning points that suspend a member** | `10` | When the active points of the warnings of a member reach this number, the member is suspended. 0: warnings never suspend. |
+| **Days of the suspension** | `7` | The days a member is suspended who reached the warning points. |
+| **Days the points of a warning count** | `30` | The preset of the warning page, the moderator can change it for each warning. 0: the points always count. |
+
 ### Message Notification Settings
 
 **Notification Bar Display Duration:** (default `30`): seconds the notification messages (e.g. "saved") stay on the screen.
@@ -204,8 +229,9 @@ What the forum shows. The most important settings:
 | **Show Deleted Messages to All:** | off | The note is shown to everybody, not only to admins, moderators and the author. |
 | **Show Links in New Window:** | on | Links in posts open in a new tab. |
 | **Use "NoFollow" Tag in Links:** | on | Adds `nofollow` to links in posts, so spammers gain nothing from search engines. |
-| **Show Help:** | **All Users** | Who can use the forum help (the **Help** link in the header): **Forbidden**, **Registered Users** or **All Users**. |
-| **Show Team Page:** | **Forbidden** | Who sees the **Team** link (the admins and moderators). |
+| **Show Help:** | **All Users** | Who can use the forum help (the **Help** link in the header): **Administrators only**, **Registered Users** or **All Users**. |
+| **Show Team Page:** | **Administrators only** | Who sees the **Team** link (the admins and moderators). |
+| **Show Calendar:** (4.2.0+) | **All Users** | Who sees the **Calendar** link in the header and the calendar with the events of the topics. The events themselves are shown in their topics for everyone who can read the topic. |
 | **Show YetAnotherForum Version:** | on | Shows the version in the footer. Turn it off if you don't want to show it. |
 | **Hide Copyright:** *(board)* | off | Removes the copyright and the link to YAF.NET from the footer. |
 | **Use 2 Column Board layout** *(board)* | off | Shows the forums in the left column and the active discussions and statistics in the right one. |
@@ -243,14 +269,14 @@ Other switches (all on by default unless noted):
 | **Allow Email Sending:** | on | Users can send emails to each other through the forum. |
 | **Allow Email Change:** | on | Users can change their email address. |
 | **Allow Moderators View IPs:** | off | Moderators see the IP addresses of posts. |
-| **Allow Topics With Same Name:** | **Forbidden** | Who may create a topic with a subject that already exists. |
+| **Allow Topics With Same Name:** | **Administrators only** | Who may create a topic with a subject that already exists. |
 | **Allow Forums With Same Name:** | off | Allows forums with the same name. |
 | **Report Post Permissions:** | **Registered Users** | Who can report posts. |
 | **Active Users Viewing Permissions:** | **Registered Users** | Who can see the active users list. |
 | **Profile Viewing Permissions:** | **Registered Users** | Who can see the profiles of other users. |
 | **Members List Viewing Permissions:** | **Registered Users** | Who can see the members list. |
 
-The lists offer **Forbidden**, **Registered Users** and **All Users** (guests included).
+The lists offer **Administrators only**, **Registered Users** and **All Users** (guests included). Before 4.2.0 the first choice was called **Forbidden**; it always meant that only the administrators have the access.
 
 ## Avatars
 
@@ -260,6 +286,7 @@ The lists offer **Forbidden**, **Registered Users** and **All Users** (guests in
 | **Allow User Avatar uploading:** | off | Users can upload their own avatar. |
 | **Avatar Size:** | `50000` | Maximum size of an uploaded avatar in bytes. Empty = no limit. |
 | **Avatar Width:** / **Avatar Height:** | `200` / `100` | Maximum size in pixels. |
+| **Avatar of users without an avatar:** (4.2.0+) | **Initials** | The picture of the users who have no avatar of their own (uploaded or from the gallery): **Initials** (the initials of the name on a colored background, as before), **Identicon (GitHub style)**, **Pixel**, **Marble**, **Bauhaus**, **Rings**, **Sunset** or **Face**. The page shows a preview of each style. Each user always gets the same picture (it is built from the user key), the pattern styles are square. Saving another style removes the cached avatars, so the new style is shown at once. |
 
 ## Cache
 

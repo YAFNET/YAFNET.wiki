@@ -226,7 +226,7 @@ Click a user name (or **Edit**) in the user list. The header shows the user with
 
 | Group | Tab | Description |
 |---|---|---|
-| Account | **User Details** | Name, display name, e-mail, join date and last visit (read only). The status (**Is Guest**, **User Disabled**, or **Not Approved** with **Approve user**). **Rank**: the user's rank. **Moderate all Posts**: every post of the user needs approval by a moderator. **Exclude from Active Users**: the user isn't shown in the active user lists. **Host Admin** (only for host admins): makes the user a host admin. |
+| Account | **User Details** | Name, display name, e-mail, join date and last visit (read only). The number of **Failed Logins:** and whether the account is **Locked Out:** (after 10 failed logins, with the time the lockout ends); **Unlock** resets the failed logins and ends the lockout (4.2.0+). The status (**Is Guest**, **User Disabled**, or **Not Approved** with **Approve user**). **Rank**: the user's rank. **Moderate all Posts**: every post of the user needs approval by a moderator. **Exclude from Active Users**: the user isn't shown in the active user lists. **Host Admin** (only for host admins): makes the user a host admin. |
 | | **User Roles** | The roles of the user as switches. **Send User Notification?** mails the user the roles that were added or removed. A user keeps at least one role: saving without any role is refused. |
 | | **User Password** | Set a new password. **Send Email Notification** mails the new password to the user. Not shown for the guest. |
 | Profile | **User Profile** | The profile fields (display name, real name, birthday, location, homepage, interests, ...) and the custom profile fields. |
@@ -240,7 +240,7 @@ Click a user name (or **Edit**) in the user list. The header shows the user with
 
 ### Suspend a user
 
-A suspended user can't use the forum: every page shows the suspension message with the reason and the end date. The suspension ends by itself at the end date.
+A suspended user can't use the forum: every page shows the suspension message with the reason and the end date. The suspension ends by itself at the end date. Since 4.2.0 members are also suspended automatically when their warnings reach the warning points of the forum, see [Warnings](Moderator-Guide#warnings-420).
 
 1. Open **Edit User > User Suspend** (or tick users in the list and use **Suspend**).
 2. Enter a **Suspend Reason** (the user sees it) and the duration in days, hours or minutes.
@@ -323,6 +323,7 @@ Medals are shown in the user profile and, if **Show Medals** is on (**Host > Hos
 | **Data Type** | **Text**, **Number** or **Check** (a checkbox). |
 | **Length** | The maximum length of the value. |
 | **Show in User Info** | Shows the value in the user info next to each post. |
+| **Visible to** (4.2.0+) | Who sees the value in the profile and in the user info of the posts: **Administrators only**, **Registered Users** or **All Users** (the default). The member always sees the own value. The list shows the setting of the fields that are not visible to all users. |
 | **Show on Register Page** | Asks for the field on the registration page. |
 | **Required** | The field must be filled. |
 | **Default Value** | Pre-filled in the field when the user has no value yet. Useful for required fields. |

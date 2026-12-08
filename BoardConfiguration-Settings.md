@@ -33,6 +33,7 @@ The connection string itself is set in `ConnectionStrings:DefaultConnection`.
 | `StaticFilesRoot` | string | empty | Loads uploads and images from a sub folder of `wwwroot`, e.g. `wwwroot/[StaticFilesRoot]/uploads`. Needed when YAF.NET is integrated as an area, e.g. `Forums/`. |
 | `MultiBoardFolders` | boolean | `false` | Uses a separate folder for each board for uploads and images, e.g. `wwwroot/1/uploads` for board `1` (combined with `StaticFilesRoot`: `wwwroot/[StaticFilesRoot]1/uploads`). |
 | `Area` | string | empty | The name of the Razor Pages area when YAF.NET is embedded into another application, e.g. `Forums`. See [Integration into an existing ASP.NET Core application](YAF.NET-Integration-in-to-an-existing-ASP.NET-Core-Application). |
+| `PluginsFolder` | string | `Plugins` | (4.2.0+) The folder of the [plugins](Plugins), relative to the application folder. |
 
 ## Database backup
 

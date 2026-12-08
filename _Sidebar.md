@@ -19,6 +19,7 @@
 
 **Administration**
 * [Admin guide](Admin-Guide)
+* [Moderator guide](Moderator-Guide)
 * [Forums and categories](Admin-Forums-and-Categories)
 * [Users, roles and permissions](Admin-Users-Roles-and-Permissions)
 * [Board settings](Admin-Board-Settings)
@@ -41,6 +42,7 @@
 **Development**
 * [Build with command line](Build-with-Command-Line)
 * [Build with Visual Studio](Build-with-Visual-Studio)
+* [Plugins](Plugins)
 
 **Legacy (v3 and older)**
 * [Installation v3](Installation-YAF.NET-v3.x.x)

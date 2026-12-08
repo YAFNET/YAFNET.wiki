@@ -27,7 +27,7 @@ Every setting on this page belongs to the **current board**. With several boards
 | Setting | Description | Default |
 |---|---|---|
 | **Theme:** | The theme of the board. Users can choose their own theme when **Allow User Change Theme:** is on in the Host Settings, and a forum can have its own theme (**Admin > Settings > Categories & Forums**, edit a forum). See [Themes](Customization). | `yaf` |
-| **Board Logo:** | The logo in the header, in the mail templates and in the RSS/Atom feeds. The list shows the images of the `images/Logos` folder; the preview below the list shows the selected logo. If you don't select a logo, the current one is kept. How to add your own logo: [Change the board logo](Change-Board-Logo). | `YAFLogo.svg` |
+| **Board Logo:** | The logo in the header, in the mail templates and in the RSS/Atom feeds. The list shows the images of the `images/Logos` folder; the preview below the list shows the selected logo. If you don't select a logo, the current one is kept. **Upload logo** (4.2.0+) uploads a new logo and **Create app icons** (4.2.0+) creates the favicon and the icons of the installed app from the current logo, see [Change the board logo](Change-Board-Logo). | `YAFLogo.svg` |
 | **Show Topic Default:** | The preselected time range of the topic list of a forum (all topics, or only the topics from the last day, two days, week, two weeks, month, two months, six months or year). Users can change it on the topic list. | All |
 | **Default Collapsible Panel State** | Whether the categories on the start page (and the forum panel on a topic list) are **Expanded** or **Collapsed** when a user opens the forum. Users can open and close each panel; this is remembered for their session. | Expanded |
 

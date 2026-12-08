@@ -110,6 +110,15 @@ The **Add/Edit Forum** page has these sections.
 
 The two last options are only shown when **Pre-moderated:** is on.
 
+Automatic locking (4.2.0+), also in this section:
+
+| Setting | Description |
+|---|---|
+| **Lock topics after days without a post** | Topics without a new post for this number of days are locked. Sticky topics and announcements stay open. Empty or 0: never. |
+| **Lock solved topics after days** | Topics with a marked answer are locked this number of days after their last post. Empty or 0: never. |
+
+The background task *AutoLockTopics* checks the forums every hour (the first time one minute after the start of the application). Deleted, moved and already locked topics are skipped. Moderators can still reply in a locked topic and unlock it with **Manage Topic > Unlock Topic**.
+
 > [!TIP]
 > You can also moderate a single user in all forums: **Moderate all Posts** on the user's page, see [Users, Roles and Permissions](Admin-Users-Roles-and-Permissions).
 

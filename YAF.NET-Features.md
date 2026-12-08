@@ -15,6 +15,7 @@
 * Unlimited boards, categories and forums
 * User photo albums with automatic thumbnails
 * Polls
+* Events with a calendar: a topic can carry an event (date, location), members say they are going, download it for their calendar app (iCalendar), and the calendar page shows the events of all forums by month (4.2.0+)
 * Real-time chat and private messages
 * Real-time notifications
 * Real-time updates: new topics and posts appear without reloading the page (also for guests)
@@ -32,6 +33,7 @@
 * Great performance, even for forums with a large number of users and posts
 * Instant full text search
 * 29 included themes, 26 of them [Bootswatch themes](https://github.com/thomaspark/bootswatch)
+* [Plugins](Plugins): add your own pages, menu links, controllers and event handlers without changing the forum (4.2.0+)
 
 ## Member management
 
@@ -41,6 +43,9 @@
 * Role-specific colors
 * Login with user name, display name or email and password
 * Two-factor authentication (2FA)
+* Passkeys: sign in without a password with fingerprint, face, device PIN or a security key (4.2.0+)
+* Limits for new members: posts per day, no links, no private messages, no uploads until a number of posts or days (4.2.0+)
+* Warnings with points that suspend a member automatically (4.2.0+)
 
 ## Security
 
@@ -50,6 +55,7 @@
 * Ban lists for IP addresses, email addresses, user names, countries and user agents
 * Bad word replacement
 * Rate limiting and security headers
+* Account lockout after failed logins, admins can unlock the account (4.2.0+)
 
 ## Spam protection
 * Block spam messages and their users with the spam words list
@@ -70,12 +76,15 @@ See [Protect YAF.NET against spam bots](Protect-YAF.NET-against-Spam-BOTS).
 * Shows the users who are viewing the topic
 * New post indicator
 * Printer-friendly topic view
-* Tools to manage topics - edit, delete, move, etc.
+* Tools to manage topics - edit, delete, move, lock, merge and split (4.2.0+), etc.
 * Subscribe to a topic via Atom or RSS feed
 * Topic timestamps are displayed in relative time, e.g. "4 minutes ago"
 * The topic starter can mark a reply as the answer
 * Show similar topic titles
 * Topic tags
+* Unread topics list, jump to the first unread post and mark a topic as unread again (4.2.0+)
+* Scheduled topics (publish later) and sticky topics with an end date (4.2.0+)
+* Automatic locking of topics after days without a post or after they were solved, per forum (4.2.0+)
 
 ## Posting & community
 
@@ -92,7 +101,9 @@ See [Protect YAF.NET against spam bots](Protect-YAF.NET-against-Spam-BOTS).
 * Thanks system
 * Post timestamps are displayed in relative time, e.g. "4 minutes ago"
 * Real-time notifications when a user is mentioned or quoted in a message
-* Message drafts are saved automatically
+* Drafts of new topics and replies are saved automatically (also the quick reply) and restored when the page is opened again, "My Drafts" lists them (4.2.0+)
+* Wiki posts that all members can edit (4.2.0+)
+* Bookmarks for single posts with notes, "My Bookmarks" lists them (4.2.0+)
 
 ## Member features
 
@@ -111,12 +122,13 @@ See [Protect YAF.NET against spam bots](Protect-YAF.NET-against-Spam-BOTS).
 * User read tracking
 * User info hover cards
 * Block other users
+* Download my data: all data the forum keeps about the member as a ZIP file (JSON and the uploaded files) (4.2.0+)
 
 ## Avatar options
 
 * Avatar galleries defined by the admin
 * Custom avatars - users can upload an image or specify a URL
-* Default text avatar with a unique color and the initials of the user name
+* Generated avatars for users without an avatar: the initials of the user name with a unique color, or (4.2.0+) identicon, pixel, marble, Bauhaus, rings, sunset or face
 
 ## Attachments
 
@@ -131,13 +143,27 @@ See [Protect YAF.NET against spam bots](Protect-YAF.NET-against-Spam-BOTS).
 * Email notifications for new posts in forums or topics
 * Block users
 
+## Moderation
+
+* Moderation queue with bulk approve / delete and information about the author (posts, member since, new member, moderator notes, IP) (4.2.0+)
+* Reported posts
+* Merge and split topics (4.2.0+)
+* Warnings with points and automatic suspension (4.2.0+)
+* Canned replies shared by the moderators (4.2.0+)
+* Moderator notes on the profile of a member (4.2.0+)
+
+See the [Moderator Guide](Moderator-Guide).
+
 ## Web-based administration
 
 * Edit user accounts
 * Approve user accounts
 * Anti-spam settings
-* Board statistics
+* Board statistics and dashboard charts (posts and new topics of the last 30 days, most active forums (4.2.0+))
 * Mass email to all users or a specific role
+* Mail queue: mails are sent in the background and sent again when the mail server fails or throttles, with an hourly limit and a page to see and resend them (4.2.0+)
+* Upload the board logo (also SVG) and create the favicon and the app icons from it (4.2.0+)
+* Custom profile fields with a visibility setting (4.2.0+)
 * Mass user import / export
 * Database maintenance
 * Run SQL queries

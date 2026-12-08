@@ -34,6 +34,7 @@ The [Admin guide](Admin-Guide) explains the admin area of the forum, with the fi
 * [Mail and notifications](Admin-Mail-and-Notifications) - the emails of the forum, mass mail and digest
 * [Maintenance](Admin-Maintenance) - prune, recycle bin, event log and database tools
 * [Boards, languages and admin page access](Admin-Boards-Languages-and-Page-Access)
+* [Moderator guide](Moderator-Guide) - the moderation queue, merge and split topics, warnings, canned replies and moderator notes
 
 Tasks:
 * [Set up a private forum (admin has to approve new users)](Setup-a-Private-Forum---Admin-has-to-approve-new-Users)
@@ -50,6 +51,7 @@ Tasks:
 ## Development
 * [Build with the command line](Build-with-Command-Line)
 * [Build with Visual Studio](Build-with-Visual-Studio)
+* [Plugins](Plugins) - add your own pages and menu links without changing the forum
 
 ## Legacy: YAF.NET v3 and older
 

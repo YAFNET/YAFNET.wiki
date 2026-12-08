@@ -1,6 +1,6 @@
 # Mail and Notifications
 
-This page explains how YAF.NET sends e-mails: where the mail server is configured, which mails the forum sends and when, how you change their texts, and the two admin pages **Admin > Users and Roles > Mail** (mails to a role, mail test) and **Admin > Users and Roles > Digest** (the daily digest). Browser push notifications are explained on their own page, [Push notifications](Push-Notifications).
+This page explains how YAF.NET sends e-mails: where the mail server is configured, which mails the forum sends and when, how you change their texts, the mail queue (4.2.0+), and the two admin pages **Admin > Users and Roles > Mail** (mails to a role, mail test) and **Admin > Users and Roles > Digest** (the daily digest). Browser push notifications are explained on their own page, [Push notifications](Push-Notifications).
 
 ## Setting up mail
 
@@ -23,6 +23,7 @@ All mails go through one SMTP server. It is set in the `MailConfiguration` secti
 | `Port` | The port, usually `587` (submission) or `25`. |
 | `UserName`, `Password` | The login of the mail account. The forum only logs in when **both** are set. |
 | `Security` | Optional. The encryption of the connection, see below. |
+| `MaxMailsPerHour` | Optional (4.2.0+). The most mails the forum sends in one hour, e.g. the hourly limit of your hoster. The other mails wait in the [mail queue](#mail-queue-420). Empty or 0: no limit. |
 
 By default the encryption depends on the port: on port `465` the connection is encrypted from the start (SSL/TLS), on all other ports with STARTTLS when the server offers it. For a server that needs something else, set `Security` to `SslOnConnect` (SSL/TLS from the start), `StartTls` (STARTTLS required), `StartTlsWhenAvailable` or `None`.
 
@@ -38,9 +39,27 @@ The mails are sent from the **Forum Email** with the **Board Name** as sender na
 
 ### When sending fails
 
-- Errors are written to the **Event Log** (**Admin > Maintenance > Event Log**), for example a wrong password or an unknown host. The page itself goes on: a post is saved even if the notification mail fails.
+Since 4.2.0 every mail goes through the [mail queue](#mail-queue-420), so no mail is lost when the mail server is not reachable or throttles the sending:
+
+- A mail the mail server can't take now is sent again later (after 1, 5, 15 and 30 minutes, then every 1 to 4 hours, for 3 days). A mail it refuses for good (e.g. an unknown address) is not sent again.
+- If the mail server reports a sending limit (for example the hourly limit of a hoster), the waiting mails are **paused for one hour** (also after a restart of the application) and then sent.
+- Errors are written to the **Event Log** (**Admin > Maintenance > Event Log**) and shown in **Host > Mail Queue**. The admin dashboard warns the host admin about failed mails and a throttled mail server.
 - A refused recipient doesn't stop the other mails of a batch (digest, watch notifications, mails to a role).
-- If the mail server reports a sending limit (for example the hourly limit of a hoster), the forum writes one warning to the Event Log and **pauses all sending for one hour**. The mails of that hour are not sent later.
+
+The test mails (**Mail Testing**, the digest test and the installation) are still sent at once and show the error of the mail server.
+
+Before 4.2.0 the mails were sent directly: a failed mail was lost, and while sending was paused after a sending limit, the mails of that hour were not sent later.
+
+### Mail queue (4.2.0+)
+
+Every mail of the forum is saved in the table `MailQueue` first and sent in the background by the task *MailSendTask* (every minute), so a post no longer waits for the mail server. **Host > Mail Queue** (host admins) lists the mails with the recipient, the subject, when it was queued and sent, the **Attempts**, the **Next attempt** and the **Last error** of the mail server. The buttons **All**, **Waiting**, **Failed** and **Sent** (with the number of mails) filter the list.
+
+- **Send now** sends a waiting or failed mail at once, **Delete** deletes it.
+- **Send all now** sends all waiting and failed mails, e.g. after the mail settings were fixed.
+- **Delete failed mails** deletes all failed mails.
+- The page shows when the mail server throttles the sending and, with `MaxMailsPerHour`, how many mails were sent in the last hour.
+
+Sent mails are deleted after 2 days, failed mails after 30 days. The waiting and failed mails to a deleted user are deleted with the user.
 
 See also [Troubleshooting](Troubleshooting).
 

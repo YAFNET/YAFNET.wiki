@@ -2,7 +2,7 @@
 
 This guide is for the administrators of a YAF.NET v4 forum. This page explains who can open the admin area, where to find each page and what to do after the installation. Each part of the admin area has its own page, linked below.
 
-For the members of your forum there is the forum help (**Help** in the header). It explains posting, private messages, the profile and the other end-user features.
+For the members of your forum there is the forum help (**Help** in the header). It explains posting, private messages, the profile and the other end-user features. For moderators there is the [Moderator Guide](Moderator-Guide).
 
 ## Admins and host admins
 
@@ -58,6 +58,7 @@ Log in with an admin account. The header has two extra menus:
 | **Boards** | Create, edit and delete boards | [Boards, Languages and Page Access](Admin-Boards-Languages-and-Page-Access#boards) |
 | **Admin Page Access** | Choose which admin pages each board admin can open | [Boards, Languages and Page Access](Admin-Boards-Languages-and-Page-Access#admin-page-access) |
 | **Languages** | The language files and the language editor | [Boards, Languages and Page Access](Admin-Boards-Languages-and-Page-Access#languages) |
+| **Mail Queue** (4.2.0+) | The waiting, failed and sent mails | [Mail and Notifications](Admin-Mail-and-Notifications#mail-queue-420) |
 | **Database** | **DB Maintenance**, **Run SQL Query**, **Database Backup** | [Maintenance](Admin-Maintenance), [Database backup](Database-Backup) |
 | **Restart App** | Restarts the application (all boards) | [Maintenance](Admin-Maintenance) |
 
@@ -71,8 +72,11 @@ Log in with an admin account. The header has two extra menus:
 |---|---|
 | Version check | The installed version (**YAF.NET 4.x.x**). It also shows either **Up to date** or **A New Version is available!**. If a new version is out, a box at the top of the page has a **Download Upgrade Package** link. The forum checks the latest release on GitHub once a day. For updating, see [Update v4 to a newer v4](Upgrade-YAF.NET-v4.x.x). |
 | Key figures | **Number of posts** (with **Posts per day**), **Number of topics** (with **Topics per day**), **Number of users** (with **Users per day**), **Number of forums** (with **Number of categories**), **Size of database** and **Board started**. Deleted topics and posts are not counted. |
+| Mail queue warning (4.2.0+) | Only for host admins, when mails could not be sent or the mail server throttles the sending, with a link to **Host > Mail Queue**. See [Mail and Notifications](Admin-Mail-and-Notifications#mail-queue-420). |
+| **Posts in the last 30 days** (4.2.0+) | A chart of the posts and the new topics of every day (approved and not deleted, updated every 10 minutes) |
+| **Most active forums (30 days)** (4.2.0+) | The ten forums with the most posts in the last 30 days |
 | **New user registrations by month** | A chart of the registrations in the last two years |
-| **Task Manager** | The background tasks of the forum (for example the digest or the nightly backup), whether each one is **Running** or **Finished**, and how long it has been running |
+| **Task Manager** | The background tasks of the forum (for example the digest, the nightly backup, and since 4.2.0 *MailSendTask*, *ScheduledTopics* and *AutoLockTopics*), whether each one is **Running** or **Finished**, and how long it has been running |
 | **User browser(s)**, **User platform(s)**, **User country(s)** | Charts of the browsers, operating systems and countries of the visitors who are online right now. The country chart only appears when the GeoIP country database (`GeoIP.dat` in `wwwroot`) is installed. |
 | **Who is Online** | Each visitor (members, guests and search engine bots) with the page they are on, the IP address and its number of requests, the user agent and the referrer. The IP address links to an IP lookup service (set in [Host Settings](Admin-Host-Settings)). **Add Banned IP Address** bans the IP right away. |
 | **Unverified Users** | The users who have registered but are not approved yet. For each one you can **Edit User**, **Resend Email Verification**, **Approve user** or **Delete user**. **Approve All** approves all of them. **Delete All More Than Days Old** deletes the unapproved users that registered more than the given number of days ago. |
@@ -102,7 +106,7 @@ When the installation wizard is done, you are logged in as the host admin. Go th
 7. **Set up backups.** Turn on the nightly backup (**Host > Database > Database Backup**) or use the backup of your hosting provider. See [Database backup](Database-Backup).
 8. **Behind a proxy?** If the forum runs behind a reverse proxy or CDN (for example Cloudflare), set `TrustedProxies`. Otherwise all visitors get the IP address of the proxy, and IP bans and the spam checks don't work. See [Reverse proxy and Cloudflare](Reverse-Proxy-and-Cloudflare).
 9. **Add more admins.** Put the people who help you into an admin role, or a moderator role for single forums. Then give each board admin their pages in **Host > Admin Page Access** (see [above](#admin-page-access)).
-10. **Optional:** set up [push notifications](Push-Notifications), and look through the other [BoardConfiguration settings](BoardConfiguration-Settings).
+10. **Optional:** set up [push notifications](Push-Notifications), the [limits for new members](Admin-Host-Settings#new-members-420) and the [warnings](Admin-Host-Settings#warnings-420), and look through the other [BoardConfiguration settings](BoardConfiguration-Settings). To add your own pages, see [Plugins](Plugins).
 
 If something doesn't work, see [Troubleshooting](Troubleshooting). Errors are listed in **Admin > Maintenance > Event Log**.
 
@@ -112,6 +116,7 @@ If something doesn't work, see [Troubleshooting](Troubleshooting). Errors are li
 - [Host Settings](Admin-Host-Settings)
 - [Forums and Categories](Admin-Forums-and-Categories)
 - [Users, Roles and Permissions](Admin-Users-Roles-and-Permissions)
+- [Moderator Guide](Moderator-Guide)
 - [Content](Admin-Content)
 - [Mail and Notifications](Admin-Mail-and-Notifications)
 - [Maintenance](Admin-Maintenance)
