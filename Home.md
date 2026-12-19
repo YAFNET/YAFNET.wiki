@@ -40,6 +40,7 @@ Tasks:
 * [Set up a private forum (admin has to approve new users)](Setup-a-Private-Forum---Admin-has-to-approve-new-Users)
 * [Protect YAF.NET against spam bots](Protect-YAF.NET-against-Spam-BOTS)
 * [Database backup (nightly zipped backups to download)](Database-Backup)
+* [Move a forum to another database (SQL Server, PostgreSQL, MySQL / MariaDB, SQLite)](Database-Converter)
 * [Change the board logo](Change-Board-Logo)
 * [Create a new theme or modify an existing one](Customization)
 

@@ -30,6 +30,7 @@
 * [Maintenance](Admin-Maintenance)
 * [Boards, languages, page access](Admin-Boards-Languages-and-Page-Access)
 * [Database backup](Database-Backup)
+* [Move to another database](Database-Converter)
 * [Private forum](Setup-a-Private-Forum---Admin-has-to-approve-new-Users)
 * [Change the board logo](Change-Board-Logo)
 * [Themes](Customization)

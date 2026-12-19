@@ -181,5 +181,6 @@ Debug builds of YAF.NET have a **Test Generator** in the **Host** menu that crea
 - [Admin guide](Admin-Guide)
 - [Host Settings](Admin-Host-Settings) (the log settings)
 - [Database Backup](Database-Backup)
+- [Move a forum to another database](Database-Converter)
 - [Protect YAF.NET against spam bots](Protect-YAF.NET-against-Spam-BOTS)
 - [Troubleshooting](Troubleshooting)

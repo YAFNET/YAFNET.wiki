@@ -2,6 +2,9 @@
 
 This page describes how to move an existing YAF.NET **v3** database from Microsoft SQL Server to SQLite.
 
+> [!TIP]
+> The newer [YAFNET.DbConverter](Database-Converter) also creates the views, supports all databases of YAF.NET, and can upgrade the forum to v4 at the same time.
+
 > [!WARNING]
 > Back up your database and your forum files before you start.
 
