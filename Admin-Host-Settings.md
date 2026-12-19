@@ -11,6 +11,7 @@ The settings of the board itself (name, theme, language, ...) are on the board s
 - Every setting has an info button next to its label with a short help text.
 - Size fields are in **bytes** unless noted otherwise (1 MB = 1048576 bytes). An empty size field means "no limit".
 - A number field that is empty or not a number keeps its old value when you save; a "... Per Page" value must be at least 1.
+- **History** (4.2.0+) at the top opens the [Settings History](Admin-Board-Settings#settings-history-420): who changed which setting, with undo.
 
 ## Server Info
 
@@ -198,6 +199,7 @@ Limits for new members, against spam bots and spammers who register and post at 
 | **No links:** | off | New members can't post links or images from other sites (in posts, edits and the signature). |
 | **No private messages:** | off | New members can't send private messages (also not in the chat). |
 | **No uploads:** | off | New members can't upload attachments. |
+| **Show the limits:** | on | New members see a notice with their limits, and when they end, at the top of the pages. They can hide it until the browser is closed. It is only shown when a limit is on. |
 
 A new member who hits a limit gets a message that says so. The moderation queue shows the badge **New member** next to their posts (see [Moderator Guide](Moderator-Guide)).
 
@@ -210,6 +212,16 @@ Moderators warn the author of a post with **Warn User** in the menu of the post,
 | **Warning points that suspend a member** | `10` | When the active points of the warnings of a member reach this number, the member is suspended. 0: warnings never suspend. |
 | **Days of the suspension** | `7` | The days a member is suspended who reached the warning points. |
 | **Days the points of a warning count** | `30` | The preset of the warning page, the moderator can change it for each warning. 0: the points always count. |
+
+### Moderation log and appeals (4.2.0+)
+
+These settings are in the **Warnings** section. What the log contains and how appeals work is explained in the [Moderator Guide](Moderator-Guide#moderation-log-420).
+
+| Setting | Default | Description |
+|---|---|---|
+| **Show the moderation log to** | **Registered Users** | Who sees the moderation log with the actions in the forums they can read. Moderators always see it, and every member sees the decisions about their own posts, topics and account. The link to the log is on the **Team** page, which only administrators see by default: change **Show Team Page:** (Display tab) if the members should find it there. |
+| **Show the names of the moderators in the moderation log** | off | Off: the members see "A moderator" instead of the name. Moderators and admins always see the names. |
+| **Days to appeal** | `14` | How many days a member can appeal against a decision. 0: no appeals. |
 
 ### Message Notification Settings
 
@@ -249,6 +261,8 @@ Other switches (all on by default unless noted):
 | **Show Groups in profile:** (off) | Shows the roles of a user in the profile. |
 | **Show Users Browsing:**, **Show Similar Topics:**, **Show Forum Jump Box:**, **Show Medals:** | Elements of the topic and forum pages. |
 | **Show Moved Topics:** | A moved topic leaves a link in the old forum. |
+| **Enable Achievements** (4.1.0+) | The members unlock [achievements](Admin-Users-Roles-and-Permissions#achievements-410) (trophies). |
+| **Show the experts of the forums** (4.2.0+) | The members with the most accepted answers and reactions in a forum in the last 12 months (at most 5 per forum) get an **Expert** badge with their posts there and are listed below the topics of the forum. The profile of a member shows the forums they are **Known for**. The experts are updated every hour. |
 | **Sub Forums In Forums List:** (`5`) | How many sub forums are listed under a forum. |
 | **Scroll to unread/first post** *(board)*, **Show Scroll Back to Top Button** *(board)* | Scrolling behaviour of the topic pages. |
 | **Use Custom Context Menus in Posts:** | A right click in a post opens the forum menu (quote, ...) instead of the browser menu. |
@@ -275,6 +289,7 @@ Other switches (all on by default unless noted):
 | **Active Users Viewing Permissions:** | **Registered Users** | Who can see the active users list. |
 | **Profile Viewing Permissions:** | **Registered Users** | Who can see the profiles of other users. |
 | **Members List Viewing Permissions:** | **Registered Users** | Who can see the members list. |
+| **Print View Permissions:** (4.2.0+) | **Registered Users** | Who can open the print view of a topic (all posts on one page, which bots like to use to read the content of the forum). Saving a topic for reading offline needs it too. Before 4.2.0 everyone could open the print view. |
 
 The lists offer **Administrators only**, **Registered Users** and **All Users** (guests included). Before 4.2.0 the first choice was called **Forbidden**; it always meant that only the administrators have the access.
 

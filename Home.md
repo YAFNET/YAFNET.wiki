@@ -34,7 +34,7 @@ The [Admin guide](Admin-Guide) explains the admin area of the forum, with the fi
 * [Mail and notifications](Admin-Mail-and-Notifications) - the emails of the forum, mass mail and digest
 * [Maintenance](Admin-Maintenance) - prune, recycle bin, event log and database tools
 * [Boards, languages and admin page access](Admin-Boards-Languages-and-Page-Access)
-* [Moderator guide](Moderator-Guide) - the moderation queue, merge and split topics, warnings, canned replies and moderator notes
+* [Moderator guide](Moderator-Guide) - the moderation queue, merge and split topics, warnings, the moderation log and appeals, canned replies and moderator notes
 
 Tasks:
 * [Set up a private forum (admin has to approve new users)](Setup-a-Private-Forum---Admin-has-to-approve-new-Users)

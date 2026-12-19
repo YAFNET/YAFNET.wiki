@@ -1,11 +1,12 @@
 # Board Settings and Board Announcement
 
-This page explains the two pages under **Admin > Settings**:
+This page explains these pages under **Admin > Settings**:
 
 * **Board Settings**: the name, language, theme, logo and mail address of the board, and the defaults for new users and new forums.
 * **Board Announcement**: a message shown at the top of every forum page.
+* **Settings History** (4.2.0+): who changed which setting, with undo.
 
-Host admins can always open both pages. A board admin needs the pages in **Host > Admin Page Access** (see [Admin page access](Admin-Guide#admin-page-access)).
+Host admins can always open these pages. A board admin needs the pages in **Host > Admin Page Access** (see [Admin page access](Admin-Guide#admin-page-access)).
 
 ## Board Settings
 
@@ -108,6 +109,21 @@ When the end time has passed, the announcement disappears and is deleted automat
 ### Dismissing
 
 Users can close the announcement with the **×** button. This only hides it on the current page: it is shown again on the next page, until it ends or you remove it. Keep important announcements short, and remove them when they are no longer needed.
+
+## Settings History (4.2.0+)
+
+**Admin > Settings > Settings History** keeps every save of the [Host Settings](Admin-Host-Settings), the Board Settings (also the logo) and the Board Announcement that changed a value. The **History** button on the Host Settings and Board Settings pages opens it too.
+
+Each version, the newest first, shows who saved it, when and on which page, and the value of each changed setting **Before** and **After** the save. Passwords and keys are shown as *hidden*. **Search a setting** finds the versions that changed a setting.
+
+* **Undo** gives all settings of a version their old values back.
+* **Restore** gives a single setting its old value back.
+
+A setting that was changed again after the version keeps its current value; the page tells you which ones. The undo is saved as a new version marked **Undo of**, so you can undo it as well.
+
+Not in the history are the values the forum changes itself (e.g. statistics or the time of the last digest) and changes made before the update to 4.2.0: the history starts with the first save after the update.
+
+A board admin with access to the page sees and restores only the settings of their own board, a host admin sees all settings.
 
 ## See also
 

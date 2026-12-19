@@ -23,6 +23,7 @@
 * Timestamps are displayed in relative time
 * Drag & drop upload of multiple images and other files
 * Mark topic(s) or forum(s) as read
+* Reading offline: the watched topics, and any other topic you save, can be read without a connection; texts written offline are saved as drafts when you are online again (4.2.0+)
 * WYSIWYG BBCode editor
 * Multilingual support (also for RTL languages)
 * Unicode (UTF-8) encoding
@@ -45,6 +46,7 @@
 * Two-factor authentication (2FA)
 * Passkeys: sign in without a password with fingerprint, face, device PIN or a security key (4.2.0+)
 * Limits for new members: posts per day, no links, no private messages, no uploads until a number of posts or days (4.2.0+)
+* New members see their limits, and when they end, at the top of the pages (4.2.0+)
 * Warnings with points that suspend a member automatically (4.2.0+)
 
 ## Security
@@ -67,6 +69,8 @@ See [Protect YAF.NET against spam bots](Protect-YAF.NET-against-Spam-BOTS).
 
 * Unlimited number of categories, forums and sub forums per board
 * Permissions can be set per role or for individual users
+* Product versions per forum: topics tell which version they apply to and are marked as outdated when a newer version is out (4.2.0+)
+* Forum experts: the members with the most accepted answers and reactions in a forum get an "Expert" badge (4.2.0+)
 
 ## Topics
 
@@ -85,6 +89,8 @@ See [Protect YAF.NET against spam bots](Protect-YAF.NET-against-Spam-BOTS).
 * Unread topics list, jump to the first unread post and mark a topic as unread again (4.2.0+)
 * Scheduled topics (publish later) and sticky topics with an end date (4.2.0+)
 * Automatic locking of topics after days without a post or after they were solved, per forum (4.2.0+)
+* Conversations: a reply shows which post it answers, and the posts that reply to or quote each other can be read on their own page as a reply tree (4.2.0+)
+* "Changed since your last visit": shows what was edited in a post since you read it, also when a quoted post was changed after the reply (4.2.0+)
 
 ## Posting & community
 
@@ -121,6 +127,7 @@ See [Protect YAF.NET against spam bots](Protect-YAF.NET-against-Spam-BOTS).
 * Medals for users and groups
 * User read tracking
 * User info hover cards
+* "Known for" on the profile: the forums where the member has accepted answers and reactions (4.2.0+)
 * Block other users
 * Download my data: all data the forum keeps about the member as a ZIP file (JSON and the uploaded files) (4.2.0+)
 
@@ -151,6 +158,8 @@ See [Protect YAF.NET against spam bots](Protect-YAF.NET-against-Spam-BOTS).
 * Warnings with points and automatic suspension (4.2.0+)
 * Canned replies shared by the moderators (4.2.0+)
 * Moderator notes on the profile of a member (4.2.0+)
+* Public moderation log: the decisions of the moderators with their reason, the names of the moderators are hidden from the members by default (4.2.0+)
+* Appeals: a member can appeal against a decision, another moderator decides and an accepted appeal undoes deletions, locks, warnings and suspensions (4.2.0+)
 
 See the [Moderator Guide](Moderator-Guide).
 
@@ -164,6 +173,9 @@ See the [Moderator Guide](Moderator-Guide).
 * Mail queue: mails are sent in the background and sent again when the mail server fails or throttles, with an hourly limit and a page to see and resend them (4.2.0+)
 * Upload the board logo (also SVG) and create the favicon and the app icons from it (4.2.0+)
 * Custom profile fields with a visibility setting (4.2.0+)
+* Community Health: replies, response times, unanswered topics and regular posters who stopped posting, compared with the period before (4.2.0+)
+* Access Check: shows what a member or a role can do in each forum, and why (4.2.0+)
+* Settings History: who changed which setting and when, undo a whole save or restore a single value (4.2.0+)
 * Mass user import / export
 * Database maintenance
 * Run SQL queries

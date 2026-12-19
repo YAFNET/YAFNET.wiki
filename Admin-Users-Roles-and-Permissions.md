@@ -1,6 +1,6 @@
 # Users, Roles and Permissions
 
-This page explains who can do what in your forum and how you manage the members. You find the pages under **Admin > Users and Roles**: **Custom Profile Definitions**, **Access Masks**, **Roles**, **Users**, **Ranks** and **Medals**. (**Mail** and **Digest** are in the same menu section, see [Mail and Notifications](Admin-Mail-and-Notifications).)
+This page explains who can do what in your forum and how you manage the members. You find the pages under **Admin > Users and Roles**: **Custom Profile Definitions**, **Access Masks**, **Access Check** (4.2.0+), **Roles**, **Users**, **Ranks**, **Medals** and **Achievements** (4.1.0+). (**Mail** and **Digest** are in the same menu section, see [Mail and Notifications](Admin-Mail-and-Notifications).)
 
 A board admin only sees the pages the host admin allows them, see [Admin page access](Admin-Guide#admin-page-access).
 
@@ -28,6 +28,8 @@ Example: Anna is in *Registered Users* (*Member Access* in all forums) and in *H
 > Because rights only add up, you can't lock a user out of a forum with an extra role. Remove the user from the roles that give the access instead. This is also why the [private forum](Setup-a-Private-Forum---Admin-has-to-approve-new-Users) setup moves users from one role to the other.
 
 Besides the roles, a user can have their **own access mask** in a forum. An admin sets it on the moderation page of the forum (**Moderate** in the header, choose the forum, **Members** > **Invite User**: pick the user and an access mask). It adds up with the role access masks in the same way.
+
+To see the result for a member or a role, use the [Access Check](#access-check-420) (4.2.0+).
 
 The board-wide rights and limits combine like this:
 
@@ -136,6 +138,18 @@ The rights:
 | **Delete Access** | Deleting one's own posts. |
 
 Uploading and downloading attachments are not part of the access mask; they are the **Upload Access** and **Download Access** switches of the role.
+
+## Access Check (4.2.0+)
+
+**Admin > Users and Roles > Access Check** answers questions like "Why can't Anna post in this forum?". Enter a user name or display name and click **Check member**, or choose a role and click **Check role**. The **Access Check** buttons on **Edit User** and **Edit Role** open the page for that user or role.
+
+- **The summary** shows the roles of the member (click a role to check it), how many forums the member can read and whether the roles allow uploads and downloads. It also tells you when the member is suspended or not approved yet, or when the [limits for new members](Admin-Host-Settings#new-members-420) apply.
+- **The table** lists all forums with the nine rights of the access masks.
+- **Click a forum** to see why: for each right, the access masks that give it (from the roles and the member's own access mask). It also explains when the forum is invisible to the member because no mask applies, when it is locked and when it is moderated.
+
+The check of a role shows only what this role gives. The other roles and the own access masks of a member can give more.
+
+The page only shows the rights, it doesn't change anything and doesn't sign you in as the member.
 
 ## Users
 
@@ -310,6 +324,21 @@ After you saved the medal, the page shows who has it:
 - **Medal Group Holders** > **Add Group**: the same for a **Group** (role). All members of the role show the medal.
 
 Medals are shown in the user profile and, if **Show Medals** is on (**Host > Host Settings > Display**), with the posts.
+
+## Achievements (4.1.0+)
+
+Members unlock achievements (trophies) automatically with their posts, topics, reactions, membership days and reputation. **Admin > Users and Roles > Achievements** lists them by what they count, with the number of members who have each one. A board starts with a set of default achievements.
+
+| Field | Description |
+|---|---|
+| **Name**, **Description**, **Icon** | What the members see. |
+| **Counts**, **Goal** | What is counted and the number that has to be reached. |
+| **Second goal counts**, **Second goal** | Optional: both goals have to be reached. |
+| **Points** | The achievement points the member gets. |
+| **Rarity** | How rare the achievement is; it sets the color of the trophy. |
+| **Active** | Inactive achievements can't be unlocked and aren't listed. Members who have one keep it. |
+
+**Check all members** awards the achievements to all members who have already reached them, e.g. after you added a new one. To turn the achievements off, use **Enable Achievements** (**Host > Host Settings > Display**).
 
 ## Custom Profile Definitions
 

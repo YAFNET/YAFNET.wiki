@@ -119,6 +119,14 @@ Automatic locking (4.2.0+), also in this section:
 
 The background task *AutoLockTopics* checks the forums every hour (the first time one minute after the start of the application). Deleted, moved and already locked topics are skipped. Moderators can still reply in a locked topic and unlock it with **Manage Topic > Unlock Topic**.
 
+Product versions (4.2.0+), also in this section:
+
+| Setting | Description |
+|---|---|
+| **Product versions** | For a forum about a product: its versions, separated by commas, the oldest first, e.g. `3.2, 4.0, 4.1`. The last one is the current version. Empty: the topics have no version. |
+
+With product versions, a new topic tells which version it applies to (**Applies to version**, the current version by default, or **Any version**), and the topic lists show the version as a badge. See [Keep answers up to date with product versions](#keep-answers-up-to-date-with-product-versions-420).
+
 > [!TIP]
 > You can also moderate a single user in all forums: **Moderate all Posts** on the user's page, see [Users, Roles and Permissions](Admin-Users-Roles-and-Permissions).
 
@@ -209,6 +217,15 @@ To hide a whole set of forums, put them in their own category; you still set the
 4. Click **Save**.
 
 The waiting posts are under **Moderate** (in the header) **> Unapproved Posts**. Until a moderator approves a post, the other users don't see it.
+
+### Keep answers up to date with product versions (4.2.0+)
+
+1. **Edit** the forum and enter the versions of your product in **Product versions**, the oldest first.
+2. When you release a new version, add it at the end of the list.
+
+The topics about an older version are then marked as **Outdated** and show a notice that their answers may no longer apply. The topic starter, the author of the accepted answer and the moderators can confirm with **Still applies to ...** that a topic is also valid for the current version. Who replies to an outdated topic is asked to tell which version the answer applies to.
+
+The topic starter or a moderator can change the version of a topic by editing its first post.
 
 ### Move a forum to another category
 

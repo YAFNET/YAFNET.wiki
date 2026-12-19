@@ -41,11 +41,12 @@ Log in with an admin account. The header has two extra menus:
 | Section | Pages | Guide page |
 |---|---|---|
 | **Admin Index** | The dashboard (see below) | this page |
-| **Settings** | **Board Announcement**, **Board Settings** | [Board Settings](Admin-Board-Settings) |
+| **Community Health** (4.2.0+) | How active the community is and which topics wait for a reply | [this page](#community-health-420) |
+| **Settings** | **Board Announcement**, **Board Settings**, **Settings History** (4.2.0+) | [Board Settings](Admin-Board-Settings) |
 | | **Categories & Forums** | [Forums and Categories](Admin-Forums-and-Categories) |
 | | **Replace Words**, **BBCode Extensions** | [Content](Admin-Content) |
 | **Spam Protection** | **Spam Event Log**, **Spam Check Words**, **Banned Emails**, **Banned IPs**, **Banned Names**, **Banned User Agents**, **Banned Countries** | [Spam protection](Protect-YAF.NET-against-Spam-BOTS) |
-| **Users and Roles** | **Custom Profile Definitions**, **Access Masks**, **Roles**, **Users**, **Ranks**, **Medals** | [Users, Roles and Permissions](Admin-Users-Roles-and-Permissions) |
+| **Users and Roles** | **Custom Profile Definitions**, **Access Masks**, **Access Check** (4.2.0+), **Roles**, **Users**, **Ranks**, **Medals**, **Achievements** (4.1.0+) | [Users, Roles and Permissions](Admin-Users-Roles-and-Permissions) |
 | | **Mail**, **Digest** | [Mail and Notifications](Admin-Mail-and-Notifications) |
 | **Maintenance** | **User Attachments**, **Topic Tags** | [Content](Admin-Content) |
 | | **Prune Topics**, **Restore & Delete Topics**, **Private Messages**, **Event Log** | [Maintenance](Admin-Maintenance) |
@@ -84,6 +85,21 @@ Log in with an admin account. The header has two extra menus:
 > [!TIP]
 > Check the **Unverified Users** list regularly. If many of them look like bots, see [Spam protection](Protect-YAF.NET-against-Spam-BOTS). If you want to approve every new member yourself, see [Private forum](Setup-a-Private-Forum---Admin-has-to-approve-new-Users).
 
+## Community Health (4.2.0+)
+
+**Admin > Community Health** shows how the community of the board did in the last **7**, **30** or **90 days**, compared with the same number of days before. A board admin needs the page in [Admin page access](#admin-page-access).
+
+| Part | What it shows |
+|---|---|
+| Key figures | **New topics**, **Replies**, **Active posters** and **New members** with their change in percent, the topics that got a reply from another member (**Answered**), the topics **Answered within 24 hours** and the median **Time to the first reply**. Replies of the topic starter don't count as an answer. |
+| **Topics without a reply, by age** | All open topics without a reply, from less than a day to more than 30 days old |
+| **Waiting longest for a first reply** | The topics of the period that still have no reply, the oldest first |
+| **Forums** | The new topics, the answered share and the time to the first reply of each forum |
+| **Regulars who stopped posting** | Members with at least 5 posts in the period before and none since, with their last post and last visit. **Message** sends them a private message. |
+
+> [!TIP]
+> Start with **Waiting longest for a first reply**: new members often don't come back when their first topic gets no answer.
+
 ## Admin page access
 
 A board admin can only open the admin pages that the host admin allows. The **Admin** menu only lists those pages. Other pages show **Host Admin permissions required!**
@@ -106,7 +122,7 @@ When the installation wizard is done, you are logged in as the host admin. Go th
 7. **Set up backups.** Turn on the nightly backup (**Host > Database > Database Backup**) or use the backup of your hosting provider. See [Database backup](Database-Backup).
 8. **Behind a proxy?** If the forum runs behind a reverse proxy or CDN (for example Cloudflare), set `TrustedProxies`. Otherwise all visitors get the IP address of the proxy, and IP bans and the spam checks don't work. See [Reverse proxy and Cloudflare](Reverse-Proxy-and-Cloudflare).
 9. **Add more admins.** Put the people who help you into an admin role, or a moderator role for single forums. Then give each board admin their pages in **Host > Admin Page Access** (see [above](#admin-page-access)).
-10. **Optional:** set up [push notifications](Push-Notifications), the [limits for new members](Admin-Host-Settings#new-members-420) and the [warnings](Admin-Host-Settings#warnings-420), and look through the other [BoardConfiguration settings](BoardConfiguration-Settings). To add your own pages, see [Plugins](Plugins).
+10. **Optional:** set up [push notifications](Push-Notifications), the [limits for new members](Admin-Host-Settings#new-members-420), the [warnings](Admin-Host-Settings#warnings-420) and the [moderation log and appeals](Admin-Host-Settings#moderation-log-and-appeals-420), and look through the other [BoardConfiguration settings](BoardConfiguration-Settings). To add your own pages, see [Plugins](Plugins).
 
 If something doesn't work, see [Troubleshooting](Troubleshooting). Errors are listed in **Admin > Maintenance > Event Log**.
 

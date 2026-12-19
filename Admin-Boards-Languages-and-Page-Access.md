@@ -116,7 +116,7 @@ To add someone to the list, add them to an admin role: **Admin > Users and Roles
 ### Give an admin access to pages
 
 1. Click the admin's name or **Edit**. The page **Page Access For** *name* opens.
-2. The pages are grouped like the admin menu: **Admin Index**, **Settings**, **Spam Protection**, **Users and Roles** and **Maintenance**. Each page has a switch with its title and its internal name (for example `Admin_Users`).
+2. The pages are grouped like the admin menu: **Admin Index**, **Settings**, **Spam Protection**, **Users and Roles** and **Maintenance**. Each page has a switch with its title and its internal name (for example `Admin_Users`). **Community Health**, **Settings History** and **Access Check** (4.2.0+) are in the group **Other pages** at the end.
 3. Turn on the pages the admin needs. The **All** switch in a section header turns all pages of that section on or off.
 4. Click **Save**.
 
@@ -145,6 +145,7 @@ Many admin pages have a separate page for adding and editing, with its own switc
 | **Users** | **Edit User**, **New User** |
 | **Ranks** | **Add/Edit Rank** |
 | **Medals** | **Add/Edit Medal** |
+| **Achievements** (4.1.0+) | **Edit Achievement** |
 
 The **All** switch of a section is the easiest way to give a list page together with its edit pages.
 
@@ -152,6 +153,7 @@ The **All** switch of a section is the easiest way to give a list page together 
 
 - **User manager** (approves, edits and suspends members): **Admin Index**, **Users**, **Edit User**, **New User**, and, if they should handle spam, the pages of **Spam Protection**.
 - **Content admin** (forums and texts): the **Settings** section without **Board Settings**, plus **Topic Tags**, **User Attachments** and **Restore & Delete Topics**.
+- **Community manager** (4.2.0+): **Admin Index**, **Community Health** and **Access Check**.
 
 > [!TIP]
 > Only give **Roles**, **Access Masks** and **Edit User** to people you fully trust. With them, an admin can give themselves or others more rights in the forums.

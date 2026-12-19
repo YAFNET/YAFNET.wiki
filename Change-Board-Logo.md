@@ -24,6 +24,10 @@ The empty border of the logo is cut off, and the icons get the chosen background
 
 The icons can't be created from an SVG logo (the dialog says so): upload the logo as PNG, JPG, GIF or WebP first.
 
+## A logo for the dark mode (4.2.0+)
+
+To show another logo in the dark mode, put a second image next to the board logo in the `images/Logos` folder and add `-dark` to its name: for `MyLogo.png` the dark logo is `MyLogo-dark.png`. Both files need the same file type. The forum shows it while the dark mode is on; the dark logo is not listed in **Board Logo**.
+
 ## Copy the logo yourself
 
 1. Copy your logo into the `wwwroot/images/Logos` folder of the forum.

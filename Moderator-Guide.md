@@ -1,12 +1,12 @@
 # Moderator Guide
 
-This page is for the moderators of a YAF.NET v4 forum and for the admins who set up moderation. It explains the moderation queue, the tools to manage topics and posts, warnings, canned replies and moderator notes. The members find a shorter version in the forum help (**Help > Moderator Guide**).
+This page is for the moderators of a YAF.NET v4 forum and for the admins who set up moderation. It explains the moderation queue, the tools to manage topics and posts, warnings, the moderation log and appeals, canned replies and moderator notes. The members find a shorter version in the forum help (**Help > Moderator Guide**).
 
 ## Who is a moderator
 
 A user is a moderator of a forum when one of their roles has an access mask with **Moderator Access** in that forum, or when the user was added as a moderator of the forum. How to set this up: [Make someone a moderator of one forum](Admin-Users-Roles-and-Permissions#make-someone-a-moderator-of-one-forum) and [Forum moderators](Admin-Forums-and-Categories#forum-moderators). Admins are moderators of all forums.
 
-Moderators see **Moderate** in the header. The page lists the forums they moderate with the number of **Unapproved Posts** and **Reported Posts**, and the links to **Moderate topics** of each forum and to **Canned Replies** (4.2.0+).
+Moderators see **Moderate** in the header. The page lists the forums they moderate with the number of **Unapproved Posts** and **Reported Posts**, and the links to **Moderate topics** of each forum, to **Canned Replies**, **Moderation Log** and **Appeals** (4.2.0+).
 
 ## The moderation queue
 
@@ -81,6 +81,32 @@ The limits are set by the host admin in **Host > Host Settings > Features > Warn
 | **Days of the suspension** | `7` |
 | **Days the points of a warning count** | `30` (0: the points always count) |
 
+## Moderation log (4.2.0+)
+
+Every decision of a moderator about the post, topic or account of another member is written to the moderation log with its reason: deleted, restored, edited and moved posts, deleted, locked, unlocked, moved, merged and split topics, warnings, suspensions and their end. The member gets a notification. What you do with your own posts and topics is not logged.
+
+Open it on the **Team** page or on **Moderate** with **Moderation Log**. Who sees what:
+
+- **Members** see the actions in the forums they can read, by default without the name of the moderator ("A moderator").
+- **Warnings and suspensions** are only shown to the member and the moderators.
+- **Concerning me** lists the decisions about the own posts, topics and account.
+
+The host admin sets who can see the log and whether it shows the names, see [Host Settings](Admin-Host-Settings#moderation-log-and-appeals-420).
+
+> [!TIP]
+> Always enter a reason when you delete a post or warn a member. The member reads it, and it prevents many appeals.
+
+## Appeals (4.2.0+)
+
+A member can appeal once against a decision, by default within 14 days (**Days to appeal** in the Host Settings), with **Appeal** in **Concerning me** of the moderation log.
+
+The open appeals are on **Moderate > Appeals**. Another moderator of the forum decides, not the one who made the decision; appeals against suspensions are only decided by administrators. Administrators can decide every appeal that is not about themselves.
+
+- **Accept** undoes the decision: the deleted post or topic is restored, the topic is unlocked, the warning is removed or the suspension ends. Moved, merged, split and edited posts and topics are not changed back, do that yourself if needed.
+- **Reject** needs an **Answer**.
+
+The member gets a notification with the answer.
+
 ## Canned replies (4.2.0+)
 
 Canned replies are answers moderators give often, e.g. "Please use the search first" or the rules for signatures. They are managed on **Moderate > Canned Replies**: **Add canned reply** with a **Title** and the **Text** (BB code), edit or delete them. All moderators and admins of the board share them, a board can have up to 100.
@@ -102,5 +128,5 @@ Against spam bots and spammers, the host admin can limit what new members do (po
 - [Admin Guide](Admin-Guide)
 - [Forums and Categories](Admin-Forums-and-Categories) - pre-moderated forums, automatic locking and forum moderators
 - [Users, Roles and Permissions](Admin-Users-Roles-and-Permissions) - suspend, ban and delete users
-- [Host Settings](Admin-Host-Settings) - warnings and new members
+- [Host Settings](Admin-Host-Settings) - warnings, moderation log, appeals and new members
 - [Spam protection](Protect-YAF.NET-against-Spam-BOTS)
