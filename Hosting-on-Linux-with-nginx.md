@@ -37,7 +37,7 @@ The output must contain `Microsoft.AspNetCore.App 11.0.x` (or `10.0.x` with `asp
    ```
 
 > [!IMPORTANT]
-> Don't skip the `chmod`. `unzip` applies the file and folder permissions stored in the zip file, and these can be missing write access. `chown` only changes the owner, not the permissions. Without write access the forum can't create folders like `wwwroot/Search_Data` (search index) or save uploads, and fails with errors such as `Access to the path '/var/www/yafnet/wwwroot/Search_Data' is denied`.
+> Don't skip the `chmod`. `unzip` applies the file and folder permissions stored in the zip file, and these can be missing write access. `chown` only changes the owner, not the permissions. Without write access the forum can't create folders like `App_Data/Search_Data` (search index, `wwwroot/Search_Data` before v4.2.2) or save uploads, and fails with errors such as `Access to the path '/var/www/yafnet/App_Data/Search_Data' is denied`.
 >
 > `u+rwX,go+rX,go-w` gives the forum user read and write access, everybody else read-only access. The capital `X` sets the execute (open) permission only on folders, not on files.
 

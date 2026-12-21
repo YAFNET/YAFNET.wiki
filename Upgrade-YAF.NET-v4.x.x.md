@@ -148,6 +148,7 @@ If the forum doesn't start, see [Troubleshooting](Troubleshooting), e.g. **HTTP 
 
 | Version | Notes |
 |---------|-------|
+| v4.2.2 | The search index is moved from `wwwroot/Search_Data` to `App_Data/Search_Data`, change it with the new setting [`SearchIndexFolder`](BoardConfiguration-Settings#search-index-folder-422). The user the forum runs as (IIS: the application pool identity) needs write access to `App_Data`, otherwise the index stays in the old folder. All posts are indexed again once after the update; on a large board the search doesn't find all posts until this is finished. |
 | v4.2.0 | The print view of topics is only open for registered users (before: everyone), change it with **Print View Permissions:** in [Host Settings > Permission](Admin-Host-Settings#permission). The new moderation log is visible for registered users and members can appeal against moderation decisions, see [Moderation log and appeals](Admin-Host-Settings#moderation-log-and-appeals-420). |
 | v4.1.0 | Runs on **.NET 10 or .NET 11**: a server with only .NET 10 (LTS) doesn't need .NET 11 anymore, a server with .NET 11 keeps working. |
 | v4.0.11 | Needs **.NET 11** (install the new Hosting Bundle / runtime first). New public URLs (`/topic/1/name`, ...): the old URLs redirect permanently to the new ones. The thanks button is replaced by reactions, existing thanks are shown as *love*. New [Database Backup](Database-Backup) page. Custom themes are built with the [theme kit](Customization). |

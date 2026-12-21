@@ -79,7 +79,13 @@ Check the **Max File Size** in the host settings, and the upload limit of your p
 
 ### "Lock obtain timed out" or "Access to the path ... is denied" on Linux
 
-For example:
+For example (the search index is in `App_Data/Search_Data` since v4.2.2, in `wwwroot/Search_Data` before):
+
+```
+The search index folder "/var/www/yafnet/App_Data/Search_Data" cannot be written by the user "yafnet" the forum runs as (...).
+```
+
+or in older versions:
 
 ```
 Lock obtain timed out: SharingNativeFSLock@/var/www/yafnet/wwwroot/Search_Data/write.lock:
@@ -95,7 +101,7 @@ sudo chmod -R u+rwX,go+rX,go-w /var/www/yafnet
 sudo systemctl restart yafnet
 ```
 
-Do this after every update as well, see [Hosting on Linux with nginx](Hosting-on-Linux-with-nginx#step-2-copy-the-files).
+Do this after every update as well, see [Hosting on Linux with nginx](Hosting-on-Linux-with-nginx#step-2-copy-the-files). If you changed the folder of the search index with [`SearchIndexFolder`](BoardConfiguration-Settings#search-index-folder-422), the forum user needs write access to that folder as well.
 
 ### Images, avatars or uploads are missing after moving from Windows to Linux
 

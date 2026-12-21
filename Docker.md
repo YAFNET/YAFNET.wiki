@@ -113,6 +113,8 @@ Everything the forum needs to keep is stored in named volumes, so it survives `d
 
 A new, empty volume is filled with the files of the image (e.g. the default medals) when it is mounted the first time. After that the volume keeps its content: images that a newer version of YAF.NET adds to `wwwroot/images` are not copied into an existing `yaf-images` volume.
 
+The search index (`/app/App_Data/Search_Data` since v4.2.2) is not in a volume: after the container is recreated, all posts are indexed again automatically. On a large board you can keep it with an additional volume mounted to that path.
+
 With [`StaticFilesRoot`](BoardConfiguration-Settings#files-and-folders) or [`MultiBoardFolders`](BoardConfiguration-Settings#files-and-folders) the uploads and images are in other folders (e.g. `wwwroot/1/uploads` for board 1); mount a volume to each of them instead.
 
 > [!WARNING]

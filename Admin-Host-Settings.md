@@ -332,6 +332,8 @@ YAF.NET keeps some data in memory for the given time, so a change can take that 
 
 New and edited posts are added to the search index when they are saved, and the index is updated by a background task at night. If search results are missing or wrong (e.g. after a database restore or a migration), click **Re-Index Search** and confirm: all posts of the current board are indexed again. The badge **Re-index scheduled** shows that the re-index is waiting for the background task; it starts about 30 seconds after the next page request and can take a while on a large board.
 
+Since v4.2.2 all posts are also indexed again automatically when the index is missing, after the update to v4.2.2 and when the language of the board is changed. The index is stored in `App_Data/Search_Data`, see [`SearchIndexFolder`](BoardConfiguration-Settings#search-index-folder-422).
+
 ## Logs
 
 The settings of the [Event Log](Admin-Maintenance#event-log).

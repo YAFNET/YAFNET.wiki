@@ -34,6 +34,16 @@ The connection string itself is set in `ConnectionStrings:DefaultConnection`.
 | `MultiBoardFolders` | boolean | `false` | Uses a separate folder for each board for uploads and images, e.g. `wwwroot/1/uploads` for board `1` (combined with `StaticFilesRoot`: `wwwroot/[StaticFilesRoot]1/uploads`). |
 | `Area` | string | empty | The name of the Razor Pages area when YAF.NET is embedded into another application, e.g. `Forums`. See [Integration into an existing ASP.NET Core application](YAF.NET-Integration-in-to-an-existing-ASP.NET-Core-Application). |
 | `PluginsFolder` | string | `Plugins` | (4.2.0+) The folder of the [plugins](Plugins), relative to the application folder. |
+| `SearchIndexFolder` | string | `App_Data/Search_Data` | (4.2.2+) The folder of the [search index](#search-index-folder-422), relative to the application folder or an absolute path. The application needs write access, and the folder should not be in `wwwroot`. |
+
+### Search index folder (4.2.2+)
+
+The search index contains the texts of all posts, also of private forums. Up to v4.2.1 it was in `wwwroot/Search_Data`, since v4.2.2 it is outside of the web root in `App_Data/Search_Data`.
+
+* **Update from an older version:** the forum moves the existing index into the new folder. If the new folder can't be written, the index stays in `wwwroot/Search_Data`: give the user the forum runs as write access to the new folder and restart the forum.
+* **Change the folder later:** only the index in `wwwroot/Search_Data` is moved. In the new folder the index is created again from the posts; delete the old folder yourself.
+* **Backup:** not needed. If the index is missing, all posts are indexed again automatically after the forum is started. This can take a while on a large board; until then the search doesn't find all posts.
+* Each forum application needs its own folder, don't use the same one for two forums.
 
 ## Database backup
 
@@ -117,6 +127,7 @@ See [Upgrade to YAF.NET v4](Upgrade-to-YAF-v4#legacy-membership-settings) for ho
   "AllowLoginAndLogoff": true,
   "SqlCommandTimeout": 99999,
   "BackupFolder": "App_Data/Backups",
+  "SearchIndexFolder": "App_Data/Search_Data",
   "URLRewritingMode": "Unicode",
   "UseHttpsRedirection": true,
   "UseRateLimiter": true,

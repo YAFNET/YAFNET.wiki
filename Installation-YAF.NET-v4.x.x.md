@@ -40,7 +40,7 @@ Skip this step if you don't use IIS.
 
 1. Create a new website, or an application below an existing website, that points to the folder from step 1. See [Host ASP.NET Core on Windows with IIS](https://learn.microsoft.com/aspnet/core/host-and-deploy/iis/).
 2. Set the **.NET CLR version** of the application pool to **No Managed Code**.
-3. Give the application pool identity write access to the `wwwroot/uploads` and `wwwroot/images` folders (and to the database file when you use SQLite).
+3. Give the application pool identity write access to the `wwwroot/uploads`, `wwwroot/images` and `App_Data` folders (and to the database file when you use SQLite). The search index (since v4.2.2) and the database backups are stored in `App_Data`; create the folder if it doesn't exist.
 
 ## STEP 3. Create the database
 
