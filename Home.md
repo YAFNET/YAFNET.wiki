@@ -17,7 +17,7 @@ Choose how you want to run the forum:
 | Inside an Umbraco site | [YAF.NET in Umbraco](Umbraco-Integration) |
 | With single sign-on (OpenID Connect, SAML2, Entra ID...) | [Single sign-on](Single-Sign-On) |
 
-Updating an existing v4 forum to a newer v4 release? See [Upgrade YAF.NET v4 to a newer v4 version](Upgrade-YAF.NET-v4.x.x). Upgrading from YAF.NET 3.x or older? See [Upgrade to YAF.NET v4](Upgrade-to-YAF-v4).
+Updating an existing v4 forum to a newer v4 release? See [Upgrade YAF.NET v4 to a newer v4 version](Upgrade-YAF.NET-v4.x.x). Upgrading from YAF.NET 3.x? See [Upgrade from v3 to v4](Upgrade-to-YAF-v4). Upgrading from 1.x or 2.x? See [Upgrade from 1.x or 2.x to v4](Upgrade-from-YAF-v2-to-v4).
 
 ## Configuration
 * [BoardConfiguration Settings (appsettings.json)](BoardConfiguration-Settings)

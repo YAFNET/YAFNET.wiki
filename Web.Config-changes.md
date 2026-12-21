@@ -1,7 +1,7 @@
 # web.config changes from v2.30.16 to v3.2.14
 
 > [!NOTE]
-> Only needed when you upgrade a YAF.NET **v2** forum to v3. The [migration tool](https://yetanotherforum.net/MigrationTool) makes these changes for you; this page lists them for manual changes. See [Upgrade an existing installation](Upgrade-an-Existing-YAF.NET-Installation).
+> Only needed when you upgrade a YAF.NET **v2** forum to v3. To upgrade directly to v4, see [Upgrade from 1.x or 2.x to v4](Upgrade-from-YAF-v2-to-v4). The [migration tool](https://yetanotherforum.net/MigrationTool) makes these changes for you; this page lists them for manual changes. See [Upgrade an existing installation](Upgrade-an-Existing-YAF.NET-Installation).
 
 Remove the node:
 
@@ -119,7 +119,7 @@ Remove:
 
 ## IMPORTANT: Membership migration
 
-The membership settings must be moved to the `appSettings` section in the `app.config`. Without them, users can't log in with their old passwords.
+The membership settings must be moved to the `appSettings` section in the `app.config`. Only add the values that are in **your** `web.config`: with wrong settings users can't log in with their old passwords. The standard `web.config` of 2.x has no `hashCase` and no `hashHex`, then leave these two keys out (the defaults are `None` and `false`).
 
 The line:
 ```xml
@@ -142,7 +142,6 @@ and
 
 becomes in the `app.config`:
 ```xml
- <add key="YAF.LegacyMembershipPasswordFormat" value="Hashed" />
   <add key="YAF.LegacyMembershipHashCase" value="Upper" />
   <add key="YAF.LegacyMembershipHashHex" value="true" />
 ```

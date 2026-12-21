@@ -1,7 +1,7 @@
 # Upgrade an existing installation to YAF.NET v3.2.x
 
 > [!NOTE]
-> This page is for upgrading to the latest YAF.NET **v3** (.NET Framework 4.8.1). To upgrade to v4, see [Upgrade to YAF.NET v4](Upgrade-to-YAF-v4).
+> This page is for upgrading to the latest YAF.NET **v3** (.NET Framework 4.8.1). To upgrade to v4, see [Upgrade from v3 to v4](Upgrade-to-YAF-v4) or [Upgrade from 1.x or 2.x to v4](Upgrade-from-YAF-v2-to-v4) (v3 isn't needed in between).
 
 ## STEP 1. Backup
 

@@ -103,15 +103,17 @@ Keep the password out of the `appsettings.json`: set it in the user secrets (dev
 
 ## Legacy membership migration
 
-These settings are only needed if you upgrade a forum from a version **before 3.0**, which still used the ASP.NET Membership provider. Without them, old passwords can't be verified and users can't log in. Skip them on a new installation.
+These settings are only needed if you upgrade a forum from a version **before 3.0**, which still used the ASP.NET Membership provider. The defaults match a standard installation of 2.x; change them only if the old `web.config` has other values, otherwise users can't log in with their old passwords. Skip them on a new installation.
 
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
-| `LegacyMembershipHashAlgorithmType` | string | `MD5` | The hash algorithm of the old membership provider (`hashAlgorithmType`): `MD5`, `SHA1`, `SHA256`, `SHA384` or `SHA512`. |
-| `LegacyMembershipHashCase` | string | `Upper` | The case of the old password hashes (`hashCase`): `Upper`, `Lower` or `None`. |
+| `LegacyMembershipHashAlgorithmType` | string | `SHA1` | The hash algorithm of the old membership provider (`hashAlgorithmType`): `MD5`, `SHA1`, `SHA256`, `SHA384` or `SHA512`. |
+| `LegacyMembershipHashCase` | string | `None` | The case of the old password hashes (`hashCase`): `Upper`, `Lower` or `None`. |
 | `LegacyMembershipHashHex` | boolean | `false` | Whether the old password hashes are stored as hex (`hashHex`). |
 
-See [Upgrade to YAF.NET v4](Upgrade-to-YAF-v4#legacy-membership-settings) for how to take the values from an old `web.config`.
+Before v4.2.0 the defaults were `MD5` and `Upper`, which didn't match the passwords of 2.x.
+
+See [Check the password settings](Upgrade-from-YAF-v2-to-v4#step-5-check-the-password-settings) for how to take the values from an old `web.config`, or [Legacy membership settings](Upgrade-to-YAF-v4#legacy-membership-settings) if you upgrade from v3.
 
 ## Example
 

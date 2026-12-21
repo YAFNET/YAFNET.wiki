@@ -122,7 +122,7 @@ The converter can upgrade forums from **YAF.NET 1.9.6 or newer** to 4.2.0 while 
 
 1. Select the backup file or the SQLite database as **Source**, and an empty database as **Destination**.
 2. Start the conversion as in step 3. With **Replace the data of existing tables** the copy is upgraded automatically if the destination is empty or has the version 4.2.0. With **Create new tables** or a backup file as destination, the converter asks: click **Upgrade**.
-3. Set up the new website as in step 4. For the folders and settings of a v3 forum, see [Upgrade from v3 to v4](Upgrade-to-YAF-v4) (steps 4 and 5). If the forum was originally installed with a version before 3.0, you also need the [legacy membership settings](Upgrade-to-YAF-v4#legacy-membership-settings), otherwise users with old passwords can't log in.
+3. Set up the new website as in step 4. For the folders and settings of a v3 forum, see [Upgrade from v3 to v4](Upgrade-to-YAF-v4) (steps 4 and 5). For a v1 or v2 forum, see [Upgrade from 1.x or 2.x to v4](Upgrade-from-YAF-v2-to-v4) (steps 3 to 5): with wrong password settings users can't log in with their old passwords.
 
 * **SQL Server backups:** the upgrade needs SQL Server 2017 or newer as the server that restores the backup.
 * **Forums older than 3.0 with attachments stored as files:** the upgrade changes the names of the files, but the converter only has the database. If it shows this message at the end, rename the files in the folder `uploads` yourself, with the values of the table `yaf_Attachment`:

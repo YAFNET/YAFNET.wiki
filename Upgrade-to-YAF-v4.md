@@ -1,7 +1,7 @@
-# Upgrade from YAF.NET 3.x (or earlier) to YAF.NET v4.x.x
+# Upgrade from YAF.NET 3.x to YAF.NET v4.x.x
 
 > [!TIP]
-> Already on v4? See [Upgrade YAF.NET v4 to a newer v4 version](Upgrade-YAF.NET-v4.x.x).
+> Still on 1.x or 2.x? You can upgrade directly, see [Upgrade from 1.x or 2.x to v4](Upgrade-from-YAF-v2-to-v4). Already on v4? See [Upgrade YAF.NET v4 to a newer v4 version](Upgrade-YAF.NET-v4.x.x).
 
 YAF.NET v4 runs on ASP.NET Core (.NET 10 or .NET 11) instead of the .NET Framework. The database is upgraded automatically, but the files are completely different, and the settings move from the `web.config` to the `appsettings.json`.
 
@@ -93,13 +93,15 @@ A description of all settings can be found on the [BoardConfiguration Settings](
 
 ### Legacy membership settings
 
-Only needed if your forum was **originally installed with a version before 3.0** (ASP.NET Membership provider). If the `app.config` of your 3.x installation contains the `YAF.LegacyMembership...` keys, copy them to the `BoardConfiguration`. Otherwise users with old passwords can't log in.
+Only needed if your forum was **originally installed with a version before 3.0** (ASP.NET Membership provider). If the `app.config` of your 3.x installation contains the `YAF.LegacyMembership...` keys, copy them to the `BoardConfiguration`. Otherwise users who haven't logged in since the upgrade to v3 can't log in with their old password. If the keys don't exist, you don't need the settings: v3 and v4 have the same defaults (`SHA1`, `None`, `false`; in v4 since v4.2.0).
 
 | v3 `app.config` key                     | v4 `BoardConfiguration` setting     |
 |-----------------------------------------|-------------------------------------|
 | `YAF.LegacyMembershipHashAlgorithmType` | `LegacyMembershipHashAlgorithmType` |
 | `YAF.LegacyMembershipHashCase`          | `LegacyMembershipHashCase`          |
 | `YAF.LegacyMembershipHashHex`           | `LegacyMembershipHashHex`           |
+
+For example (use **your** values from the `app.config`):
 
 ```json
 "BoardConfiguration": {
@@ -109,6 +111,8 @@ Only needed if your forum was **originally installed with a version before 3.0**
   "LegacyMembershipHashHex": true
 }
 ```
+
+Encrypted passwords (`passwordFormat="Encrypted"` in the old `web.config`) only work in v3. Users who haven't logged in to v3 yet have to use **Forgot Password** in v4. For how to find out the format of the passwords, see [Check the password settings](Upgrade-from-YAF-v2-to-v4#step-5-check-the-password-settings).
 
 ## STEP 6. Automatic database upgrade
 

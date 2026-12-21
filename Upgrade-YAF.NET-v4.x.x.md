@@ -1,6 +1,6 @@
 # Upgrade YAF.NET v4 to a newer v4 version
 
-This page describes how to update an existing YAF.NET v4 installation to a newer v4 release, e.g. from v4.0.9 to v4.0.11. Coming from YAF.NET 3.x or older? See [Upgrade to YAF.NET v4](Upgrade-to-YAF-v4) instead.
+This page describes how to update an existing YAF.NET v4 installation to a newer v4 release, e.g. from v4.0.9 to v4.0.11. Coming from an older version? See [Upgrade from v3 to v4](Upgrade-to-YAF-v4) or [Upgrade from 1.x or 2.x to v4](Upgrade-from-YAF-v2-to-v4) instead.
 
 An update replaces the program files of the forum. Your settings (`appsettings.json`), the database and the uploaded files are kept. **The database is upgraded automatically** on the first request after the update: the forum compares the version stored in the database with its own version and runs the missing migrations. There is no separate upgrade wizard.
 

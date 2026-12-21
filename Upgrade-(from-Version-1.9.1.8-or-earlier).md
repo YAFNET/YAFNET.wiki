@@ -1,7 +1,7 @@
 # Upgrade from version 1.9.1.8 (or earlier) to YAF.NET v2.31.16
 
 > [!NOTE]
-> This page is only for very old forums. Upgrade to v2.31.16 first, then follow [Upgrade an existing installation](Upgrade-an-Existing-YAF.NET-Installation) to v3, and then [Upgrade to YAF.NET v4](Upgrade-to-YAF-v4).
+> This page is only for very old forums. From 1.9.1 or newer you can upgrade directly to v4, see [Upgrade from 1.x or 2.x to v4](Upgrade-from-YAF-v2-to-v4). With an older version, upgrade to v2.31.16 with this page first, and then to v4.
 
 ## STEP 1. Backup
 

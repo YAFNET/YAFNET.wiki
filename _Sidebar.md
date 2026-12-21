@@ -11,6 +11,7 @@
 * [Single sign-on (OIDC, SAML2)](Single-Sign-On)
 * [Update v4 to a newer v4](Upgrade-YAF.NET-v4.x.x)
 * [Upgrade from v3 to v4](Upgrade-to-YAF-v4)
+* [Upgrade from v1/v2 to v4](Upgrade-from-YAF-v2-to-v4)
 
 **Configuration**
 * [BoardConfiguration Settings](BoardConfiguration-Settings)
