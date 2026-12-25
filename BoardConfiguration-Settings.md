@@ -1,6 +1,6 @@
 # Board Configuration Settings
 
-All settings of the `BoardConfiguration` section in the **appsettings.json** of YAF.NET v4.
+All settings of the `BoardConfiguration` section in the **appsettings.json** of YAF.NET v4, and the section [`OpenTelemetry`](#opentelemetry-423).
 
 When you run YAF.NET with Docker, every setting can also be set as an environment variable, e.g. `BoardConfiguration__BoardID=1` (see [Docker](Docker#configuration)).
 
@@ -114,6 +114,51 @@ These settings are only needed if you upgrade a forum from a version **before 3.
 Before v4.2.0 the defaults were `MD5` and `Upper`, which didn't match the passwords of 2.x.
 
 See [Check the password settings](Upgrade-from-YAF-v2-to-v4#step-5-check-the-password-settings) for how to take the values from an old `web.config`, or [Legacy membership settings](Upgrade-to-YAF-v4#legacy-membership-settings) if you upgrade from v3.
+
+## OpenTelemetry (4.2.3+)
+
+The forum can send its traces, metrics and log entries with OTLP to an [OpenTelemetry](https://opentelemetry.io/) collector, e.g. Grafana, Jaeger, Seq or the .NET Aspire dashboard. It is off until you set an endpoint.
+
+This is an own section of the `appsettings.json`, **next to** `BoardConfiguration`, not inside it:
+
+```json
+"OpenTelemetry": {
+  "Endpoint": "http://localhost:4317",
+  "Protocol": "Grpc",
+  "ServiceName": "YetAnotherForum.NET"
+},
+"BoardConfiguration": {
+  ...
+}
+```
+
+| Setting | Type | Default | Description |
+|---------|------|---------|-------------|
+| `Endpoint` | string | empty | The full address of the collector, e.g. `http://localhost:4317`. Empty turns OpenTelemetry off. |
+| `Protocol` | string | `Grpc` | `Grpc` (usually port 4317) or `HttpProtobuf` (usually port 4318). With `HttpProtobuf` enter the address without `/v1/traces`, it is added automatically. |
+| `ServiceName` | string | `YetAnotherForum.NET` | The name of the forum in the monitoring tool. Use different names if you run more than one forum. |
+
+With Docker set them as environment variables, e.g. `OpenTelemetry__Endpoint=http://collector:4317`. Restart the forum after a change.
+
+The standard environment variables of OpenTelemetry work too: `OTEL_EXPORTER_OTLP_ENDPOINT` (turns it on as well), `OTEL_EXPORTER_OTLP_PROTOCOL`, `OTEL_EXPORTER_OTLP_HEADERS` (e.g. for an API key), `OTEL_SERVICE_NAME` and `OTEL_RESOURCE_ATTRIBUTES`. `Endpoint`, `Protocol` and `ServiceName` of the `appsettings.json` are used first.
+
+What is sent:
+
+* **Traces:** the requests, the requests the forum sends to other servers, and every run of a background task (`Task ...`).
+* **Metrics:** ASP.NET Core, the http client, the .NET runtime, and the metrics of the forum:
+
+  | Metric | Description |
+  |---|---|
+  | `yaf.eventlog.entries` | The entries written to the event log, by `type` (e.g. `Error`) |
+  | `yaf.eventlog.dropped` | The event log entries that were dropped because the database was too slow or not reachable |
+  | `yaf.mail.sent` | The mails of the mail queue, by `outcome`: `sent`, `refused`, `retry`, `given_up` or `throttled` |
+
+* **Log entries:** the log of the application, with the trace of the request they belong to.
+
+An error page shows the trace id of the request as **Reference**: search for it in your monitoring tool, or in **Admin > Event Log**.
+
+> [!NOTE]
+> The traces and log entries can contain personal data, e.g. user names or addresses of pages. Keep that in mind if the collector belongs to another company.
 
 ## Example
 

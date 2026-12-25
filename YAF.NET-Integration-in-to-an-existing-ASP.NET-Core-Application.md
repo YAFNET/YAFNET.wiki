@@ -112,6 +112,9 @@ await app.RunAsync();
 > [!NOTE]
 > `UseYafCore` already registers `UseStaticFiles`, `UseSession`, the anti-XSS middleware, `UseRouting`, `UseAuthentication` and `UseAuthorization`. Don't add them a second time.
 
+> [!TIP]
+> `AddYafCore` registers a health check of the forum database (`database`, since v4.2.3), it is part of the health checks of your application. If it has no address for them yet, add `app.UseHealthChecks("/health");` before `UseYafCore`.
+
 ## STEP 3. appsettings.json
 
 Add the following sections to your `appsettings.json`:

@@ -49,7 +49,7 @@ ASP.NET Core can't store its data protection keys, so they are lost on every res
 
 * **IIS:** in the advanced settings of the application pool, set **Load User Profile** to `True`.
 * **Linux:** the user the forum runs as needs a home folder, see [Hosting on Linux with nginx](Hosting-on-Linux-with-nginx#step-2-copy-the-files).
-* **Docker:** the keys are stored inside the container and are lost when it is recreated, e.g. after an update. Users have to log in again after updates.
+* **Docker:** the keys are lost when the container is recreated, e.g. by an update, if they are not in a volume. The compose files have the volume `yaf-keys` for them since v4.2.3; to add it to an older file see [Upgrade YAF.NET v4 - Docker](Upgrade-YAF.NET-v4.x.x#compose-files-before-v423).
 
 ### "429 Too Many Requests"
 

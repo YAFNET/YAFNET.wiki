@@ -108,6 +108,7 @@ Everything the forum needs to keep is stored in named volumes, so it survives `d
 | `yaf-uploads` | `/app/wwwroot/uploads` | the uploaded files (attachments, album images) |
 | `yaf-images` | `/app/wwwroot/images` | avatars, logos, category, forum and medal images |
 | `yaf-backups` | `/app/App_Data/Backups` | the database backups, see [Database backup](#database-backup) |
+| `yaf-keys` | `/root/.aspnet/DataProtection-Keys` | the keys that protect the login cookies (since v4.2.3) |
 
 `docker compose down -v` **removes the volumes and deletes all forum data.**
 
@@ -120,11 +121,27 @@ With [`StaticFilesRoot`](BoardConfiguration-Settings#files-and-folders) or [`Mul
 > [!WARNING]
 > The compose files before v4.1.0 didn't store `wwwroot/uploads` and `wwwroot/images` in a volume, they were deleted when the container was recreated, e.g. by an update. If your compose file doesn't have the volumes `yaf-uploads` and `yaf-images` yet, see [Upgrade YAF.NET v4 - Docker](Upgrade-YAF.NET-v4.x.x#docker) before you update.
 
+> [!NOTE]
+> The compose files before v4.2.3 didn't have the volume `yaf-keys`: every update created new keys and logged out all users. To add it, see [Upgrade YAF.NET v4 - Docker](Upgrade-YAF.NET-v4.x.x#compose-files-before-v423). Anyone who has these keys can create a valid login cookie, so don't share this volume.
+
 ### Database backup
 
 All compose files mount the named volume `yaf-backups` to `/app/App_Data/Backups`: the backups of **Host > Database > Database Backup** (the database with the uploads and images) are stored there and survive container updates. With SQL Server the volume is also mounted into `sql-server-db` (`/var/opt/mssql/backup`, set as `BoardConfiguration__SqlServerBackupFolder`), because SQL Server writes the backup file itself; the service `sql-server-backup-init` runs once and gives SQL Server write access to the volume. See [Database Backup](Database-Backup).
 
 The volume is on the same server as the forum: download the backups regularly or copy them somewhere else.
+
+## Health check
+
+Since v4.2.3 the images check every 30 seconds if the forum works, `docker ps` shows the state (`healthy` or `unhealthy`). The check opens `/health`:
+
+| Answer | Status code | Meaning |
+|---|---|---|
+| `Healthy` | 200 | The forum runs and the database answers. A forum that is not installed yet is healthy too. |
+| `Unhealthy` | 503 | The database doesn't answer, the reason is in the log of the container. |
+
+A load balancer or a monitor can use `/health` as well, also if the forum runs without Docker. Docker itself only shows the state, it doesn't restart an unhealthy container.
+
+The check in the container asks for the host `localhost`: if you limit `AllowedHosts`, add `localhost` to it.
 
 ## Common commands
 

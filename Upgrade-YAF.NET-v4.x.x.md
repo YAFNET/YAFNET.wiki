@@ -72,12 +72,29 @@ See [Hosting on Linux with nginx - Updating](Hosting-on-Linux-with-nginx#updatin
 
 ### Docker
 
-An update pulls the new image and recreates the container. Everything in a volume is kept: the database (`mssql-data`, `mysql-data`, `postgresql-data` or `sqlite-data`), the uploads (`yaf-uploads`), the images (`yaf-images`) and the backups (`yaf-backups`). The environment variables in the compose file are kept as well. An update is:
+An update pulls the new image and recreates the container. Everything in a volume is kept: the database (`mssql-data`, `mysql-data`, `postgresql-data` or `sqlite-data`), the uploads (`yaf-uploads`), the images (`yaf-images`), the backups (`yaf-backups`) and the keys of the login cookies (`yaf-keys`, since v4.2.3). The environment variables in the compose file are kept as well. An update is:
 
 ```bash
 docker compose -f docker-compose-SqlServer.yml pull
 docker compose -f docker-compose-SqlServer.yml up -d
 ```
+
+#### Compose files before v4.2.3
+
+They don't store the keys that protect the login cookies, so every update logs out all users. Add the volume `yaf-keys` to the `yafnet` service and to the `volumes` section at the end of the compose file:
+
+```yaml
+services:
+  yafnet:
+    volumes:
+      - yaf-keys:/root/.aspnet/DataProtection-Keys
+      ...
+volumes:
+  yaf-keys:
+  ...
+```
+
+The users have to log in one last time after this change.
 
 #### Compose files before v4.1.0
 
@@ -122,7 +139,7 @@ docker compose -f docker-compose-SqlServer.yml pull
 docker compose -f docker-compose-SqlServer.yml up -d
 ```
 
-See [Docker](Docker#common-commands). Users have to log in again after an update of the container, see [Troubleshooting](Troubleshooting#users-are-logged-out-after-every-restart).
+See [Docker](Docker#common-commands). Without the volume `yaf-keys` users have to log in again after an update of the container, see [Troubleshooting](Troubleshooting#users-are-logged-out-after-every-restart).
 
 ### Integrated into your own ASP.NET Core application
 
