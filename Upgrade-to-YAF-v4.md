@@ -6,6 +6,9 @@
 YAF.NET v4 runs on ASP.NET Core (.NET 10 or .NET 11) instead of the .NET Framework. The database is upgraded automatically, but the files are completely different, and the settings move from the `web.config` to the `appsettings.json`.
 
 > [!IMPORTANT]
+> From 3.0.0 to 3.1.2 you need **v4.2.4 or newer**, the upgrade of the database stops with an error in older v4 versions.
+
+> [!IMPORTANT]
 > To run YAF.NET under IIS, the [ASP.NET Core Module / Hosting Bundle](https://learn.microsoft.com/aspnet/core/host-and-deploy/iis/hosting-bundle?view=aspnetcore-11.0) must be installed on the server, and the application pool must be set to **No Managed Code**.
 
 ## STEP 1. Backup

@@ -8,8 +8,8 @@ You can upgrade **directly** to v4, you don't have to install v3 first. The firs
 | Your version | What to do |
 |--------------|------------|
 | 2.x | Follow this page. |
-| 1.9.1 to 1.9.6 | Follow this page. |
-| Older than 1.9.1 | The direct upgrade isn't tested. [Upgrade to v2.31.16](Upgrade-(from-Version-1.9.1.8-or-earlier)) first, then follow this page. |
+| 0.9.9 to 1.9.6 | Follow this page. Before 1.9.1 you need **v4.2.4 or newer**. |
+| Older than 0.9.9 | A direct upgrade isn't possible. [Upgrade to v2.31.16](Upgrade-(from-Version-1.9.1.8-or-earlier)) first, then follow this page. |
 
 > [!IMPORTANT]
 > Use **v4.2.2 or newer**. Older v4 versions have errors in the upgrade from 1.x and 2.x, and before v4.2.0 the default [password settings](#step-5-check-the-password-settings) didn't match the passwords of 2.x.
