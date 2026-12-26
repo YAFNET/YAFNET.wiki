@@ -89,4 +89,5 @@ public class MenuItems : IForumMenuItemProvider
 
 - [BoardConfiguration Settings](BoardConfiguration-Settings) - `PluginsFolder`
 - [Integration into an existing ASP.NET Core application](YAF.NET-Integration-in-to-an-existing-ASP.NET-Core-Application)
+- [BB code extensions](BBCode-Extensions) - a BB code with a module in a plugin
 - [Themes](Customization)

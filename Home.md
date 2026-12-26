@@ -53,6 +53,7 @@ Tasks:
 * [Build with the command line](Build-with-Command-Line)
 * [Build with Visual Studio](Build-with-Visual-Studio)
 * [Plugins](Plugins) - add your own pages and menu links without changing the forum
+* [BB code extensions](BBCode-Extensions) - write your own BB codes, with or without a module
 
 ## Legacy: YAF.NET v3 and older
 

@@ -45,6 +45,7 @@
 * [Build with command line](Build-with-Command-Line)
 * [Build with Visual Studio](Build-with-Visual-Studio)
 * [Plugins](Plugins)
+* [BB code extensions](BBCode-Extensions)
 
 **Legacy (v3 and older)**
 * [Installation v3](Installation-YAF.NET-v3.x.x)

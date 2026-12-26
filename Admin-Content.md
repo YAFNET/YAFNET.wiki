@@ -85,7 +85,7 @@ A BB code is a **search** regular expression and either a **replace** text or a 
 |---|---|
 | **Search RegEx:** | Required. The regular expression (.NET syntax) that finds the code in the post, including the brackets, e.g. `\[note\](?<inner>.+?)\[/note\]`. Name the parts you need with `(?<name>...)`. The content between the tags is usually the group `inner`. An invalid expression is not saved. This is for BB codes; to replace plain words use [Replace Words](#replace-words). |
 | **Use Module:** | Off: the match is replaced with the **Replace RegEx:**. On: a server-side class (module) creates the HTML. |
-| **Module Class Name:** | Only with **Use Module:**: the full class name with namespace and assembly, e.g. `YAF.Web.BBCodes.SpoilerBBCodeModule, YAF.Web`. The class must inherit from `YAF.Core.BBCode.BBCodeControl` (see `YAF.Web/BBCodes/ExampleBBCodeModule.cs`). If the class is not found, the code is left as text and the event log shows a message. |
+| **Module Class Name:** | Only with **Use Module:**: the full class name with namespace and assembly, e.g. `YAF.Web.BBCodes.SpoilerBBCodeModule, YAF.Web`. The class must inherit from `YAF.Core.BBCode.BBCodeControl` (see [Write your own BB codes](BBCode-Extensions#with-a-module)). If the class is not found, the code is left as text and the event log shows a message. |
 | **Replace RegEx:** | The HTML that replaces the match. `${inner}` inserts the group `inner`, `${name}` a group listed in **Replace Variables:**. |
 | **Replace Variables:** | The names of the other groups used in the replace text, separated by `;` (no spaces), e.g. `id;prefix`. Add `:encode` or `:decode` to HTML-encode or decode the value, e.g. `url:encode`. A module gets these groups too, as parameters. |
 
@@ -113,6 +113,8 @@ A BB code is a **search** regular expression and either a **replace** text or a 
 | **Replace RegEx:** | `<div class="alert alert-info">${inner}</div>` |
 
 Users write `[note]Please read the rules first.[/note]` and see the text in a blue box. The code is listed in the **More BBCode** menu of the editor.
+
+More examples, also with a module in C#: [Write your own BB codes](BBCode-Extensions).
 
 ### Import and export
 
