@@ -8,6 +8,8 @@ The forum has two kinds of BB codes: the built-in ones (`[b]`, `[url]`, `[quote]
 | Good for | Fixed HTML around the text: boxes, collapsible text, embedded players | Everything that needs code: dates, data of the forum, content that depends on the reader |
 | Restart | No | Once, to load the dll |
 
+This page describes YAF.NET 4.x. Extensions without a module are the same in YAF.NET 3.x, for a module see [With a module in YAF.NET 3.x](#with-a-module-in-yafnet-3x).
+
 Both are added in **Admin > Settings > BBCode Extensions > Add new BBCode**. All fields of that page are explained in [Content: BBCode Extensions](Admin-Content#edit-a-bb-code).
 
 ## Without a module
@@ -41,6 +43,8 @@ How it works:
 - Values inside of an HTML tag (e.g. `<a href="${url}">`) are encoded by the forum, they can't leave the attribute. The forum does not check where a link goes: allow only what you expect, e.g. `(?<url>https://example\.com/[^\[\]\s]+)`.
 
 ## With a module
+
+*(YAF.NET 4.x, for 3.x see [below](#with-a-module-in-yafnet-3x))*
 
 A module is a class that inherits from `YAF.Core.BBCode.BBCodeControl` and writes the HTML. The best place for it is a [plugin](Plugins) (4.2.0+), so nothing in the forum has to be changed or rebuilt.
 
@@ -178,6 +182,111 @@ public class PostCountModule : BBCodeControl
 
 More examples are the [modules of the forum](https://github.com/YAFNET/YAFNET/tree/master/yafsrc/YAFNET.Web/BBCodes), e.g. `SpoilerBBCodeModule` (collapsible text), `UserLinkBBCodeModule` (services and links) and `HideReplyModule` (content that depends on the reader).
 
+## With a module in YAF.NET 3.x
+
+In YAF.NET 3.x (.NET Framework) a module also inherits from `YAF.Core.BBCode.BBCodeControl`, but it is a Web Forms control: it writes the HTML in `Render(HtmlTextWriter writer)` instead of `RenderAsync`. There is no `Plugins` folder, the dll belongs into the `bin` folder of the forum.
+
+The example is the same: `[countdown=2027-01-01]New Year[/countdown]`.
+
+**1. The project** `MyPlugin.csproj`, with the path of your forum:
+
+```xml
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net481</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System.Web" />
+    <!-- the dlls of your forum -->
+    <Reference Include="C:\inetpub\wwwroot\forum\bin\YAF.Core.dll" Private="false" />
+    <Reference Include="C:\inetpub\wwwroot\forum\bin\YAF.Types.dll" Private="false" />
+  </ItemGroup>
+</Project>
+```
+
+**2. The class** `CountdownModule.cs`:
+
+```csharp
+using System;
+using System.Globalization;
+using System.Web.UI;
+
+using YAF.Core.BBCode;
+using YAF.Core.Extensions;
+
+namespace MyPlugin
+{
+    /// <summary>
+    /// [countdown=2027-01-01]New Year[/countdown]: the days until a date.
+    /// </summary>
+    public class CountdownModule : BBCodeControl
+    {
+        protected override void Render(HtmlTextWriter writer)
+        {
+            // the text between the tags, it is finished HTML
+            var text = this.Parameters["inner"];
+
+            if (!DateTime.TryParseExact(
+                    this.Parameters["date"], "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out var date))
+            {
+                // e.g. 2027-02-31: show only the text
+                writer.Write(text);
+
+                return;
+            }
+
+            var days = Math.Max((date - DateTime.UtcNow.Date).Days, 0);
+            var label = this.HtmlEncode(this.LocalizedString("COUNTDOWN_DAYS", "days"));
+
+            writer.Write($"<span class=\"badge text-bg-info\">{days} {label}</span> {text}");
+        }
+    }
+}
+```
+
+**3. Install the module:** build the project and copy `MyPlugin.dll` into the `bin` folder of the forum. ASP.NET restarts the application by itself. Keep the dll when you upgrade the forum, and build it again with the dlls of the new version.
+
+**4. Add the BB code** in **BBCode Extensions** with the same values as [above](#4-add-the-bb-code).
+
+These members have another name than in 4.x:
+
+| 4.x | 3.x |
+|---|---|
+| `RenderAsync(StringBuilder stringBuilder)` | `Render(HtmlTextWriter writer)` |
+| `PageContext` | `PageBoardContext` |
+| `HtmlEncode(value)` | `this.HtmlEncode(value)` with `using YAF.Core.Extensions;` |
+| `GetUniqueId("prefix_")` | `this.GetUniqueID("prefix_")` with `using YAF.Core.Extensions;` |
+| `await ...GetSingleAsync(...)` | `...GetSingle(...)` |
+
+`Parameters`, `MessageID`, `DisplayUserID`, `LocalizedString`, `this.Get<T>()` and `this.GetRepository<T>()` are the same. The number of posts of the author (`[postcount]`) in 3.x:
+
+```csharp
+using System.Web.UI;
+
+using YAF.Core.BBCode;
+using YAF.Core.Extensions;
+using YAF.Types.Extensions;
+using YAF.Types.Interfaces;
+using YAF.Types.Models;
+
+namespace MyPlugin
+{
+    public class PostCountModule : BBCodeControl
+    {
+        protected override void Render(HtmlTextWriter writer)
+        {
+            var author = this.GetRepository<User>().GetSingle(u => u.ID == this.DisplayUserID);
+
+            writer.Write(author?.NumPosts ?? 0);
+        }
+    }
+}
+```
+
+The [rules for the output](#rules-for-the-output) are the same. Before 3.2.23 a post with the code of a module that was not found (e.g. the dll is missing) showed an error instead of the page, and `inner` must not be listed in **Replace Variables:**.
+
+More examples are the [modules of the forum](https://github.com/YAFNET/YAFNET/tree/netfx/yafsrc/YAF.Web/BBCodes).
+
 ## Copy a BB code to another board or forum
 
 **Export Selected to XML** and **Import from XML** on the page **BBCode Extensions** copy the codes (see [Import and export](Admin-Content#import-and-export)). The file of the countdown:
@@ -207,7 +316,7 @@ The dll of a module is not in the file, install the plugin on the other forum to
 ## The code is shown as text
 
 - The search expression does not match: test it with the text of the post, e.g. on [regex101.com](https://regex101.com) with the flavor .NET.
-- The module was not found: **Admin > Event Log** has the entry "The module ... was not found". Check the class name, the assembly name, and that the dll is in the `Plugins` folder and the application was restarted.
+- The module was not found: **Admin > Event Log** has the entry "The module ... was not found". Check the class name, the assembly name, and that the dll is in the `Plugins` folder (3.x: `bin`) and the application was restarted.
 - A built-in code has the same name (e.g. `[note=...]`): use another name.
 
 ## See also
